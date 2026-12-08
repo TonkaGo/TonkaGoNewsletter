@@ -1,0 +1,54 @@
+# TonkaGoNewsletter
+
+Newsletter-Bundle für TonkaGo — eigenständiges Git-Repo wie TonkaGoShop.
+Das Bundle wird als kompiliertes Go-Modul in das Projekt-Binary (Skeleton,
+`cmd/tonkago`) eingebaut und über `tonkago.WithBundle(...)` registriert
+(kompiliertes Bundle, kein dynamisches Laden).
+
+## Stand
+
+- **Manifest** (`manifest.go`): Navigation im Studio unter
+  `/admin/plugins/newsletter`, Route- und Klassenangaben.
+- **Admin-Handler** (`admin_handler.go`): Statusseite unter
+  `/admin/plugins/newsletter` (Übersicht, Empfänger, Kampagnen, Warteschlange).
+- **Klassen** (`classes/`): Empfänger-/Einwilligungsklassen für
+  projektspezifische Felddefinitionen.
+
+## Roadmap (Übergabe)
+
+Die Newsletter-Mechanik liegt derzeit im Core (Consent-Service mit
+Double-Opt-in, Empfängerauswahl, Kampagnenservice, Warteschlange mit
+eingefrorenen Snapshots + Drosselung, Admin-API). Das Bundle übernimmt sie
+schrittweise, sobald das Bundle-SDK im Core die dafür nötigen
+Erweiterungspunkte liefert (Host-Injection für Datenbank/Mail-Dienste,
+Worker-Lebenszyklus, eigene Migrationen, öffentliche Routen für
+Bestätigung/Abmeldung):
+
+1. Kampagnenverwaltung + Empfängerauswahl in den Admin-Handler des Bundles
+   verschieben (Rechte: `newsletters.manage`, Dokument-/Klassen-/Objektzugriff).
+2. Versand-Worker (Dispatcher, ENV-Drosselung Standard 60/h, Pause bei
+   SMTP-Fehlern, expliziter Retry mit Duplikatwarnung) in den
+   Bundle-Lebenszyklus.
+3. Öffentliche Bestätigungs-/Abmeldungs-Routen in das Bundle.
+4. Core behält danach die generische Infrastruktur: SMTP-Sender, E-Mail-
+   Dokumente, Mail-Log, Einwilligungs-Speicher.
+
+Tests ausschließlich mit isoliertem PostgreSQL und Mailpit (synthetische
+Daten), wie im Skeleton-Workflow.
+
+## Verwendung (Skeleton)
+
+```go
+import newsletter "github.com/TonkaGo/TonkaGoNewsletter"
+
+tonkago.Run(os.Args[1:], os.Stdout,
+    tonkago.WithBundle(newsletter.Bundle()),
+)
+```
+
+`go.mod` des Projekts: `replace github.com/TonkaGo/TonkaGoNewsletter => ../TonkaGoNewsletter`
+(lokal; für Releases ersetzt durch die Version).
+
+## Lizenz
+
+MIT — siehe LICENSE.
