@@ -114,6 +114,8 @@
       } catch {
         throw new Error("Der Objekt-Filter ist kein gültiges JSON.");
       }
+    } else {
+      selection.data = {};
     }
     return { documentID, selection };
   }
@@ -144,6 +146,9 @@
 
   function renderPreview(preview) {
     element("preview-card").hidden = false;
+    element("recipient-count").textContent = preview.recipients.length;
+    element("excluded-count").textContent = preview.excluded.length;
+    element("duplicate-count").textContent = preview.duplicates.length;
     element("preview-summary").textContent =
       "Site " + preview.site_id + " · " + preview.recipients.length + " Empfänger, " +
       preview.excluded.length + " ausgeschlossen, " + preview.duplicates.length + " Dubletten.";
