@@ -16,8 +16,15 @@ Das Bundle wird als kompiliertes Go-Modul in das Projekt-Binary (Skeleton,
   Sidebar-Button öffnet den Newsletter direkt, auch beim Iframe-Rückfall.
 - **Manifest** (`manifest.go`): Navigation im Studio unter
   `/admin/plugins/newsletter`, Route- und Klassenangaben.
-- **Admin-Handler** (`admin_handler.go`): Statusseite unter
-  `/admin/plugins/newsletter` (Übersicht, Empfänger, Kampagnen, Warteschlange).
+- **Admin-Handler** (`admin_handler.go`): Arbeitsbereich unter
+  `/admin/plugins/newsletter` mit vier funktionsfähigen Iframe-Seiten:
+  Übersicht (Ablauf und Voraussetzungen), Empfänger (Klassen-/Feldauswahl
+  mit Vorschau inklusive Dubletten- und Einwilligungsbericht, Kampagnenstart
+  an den Vorschau-Fingerabdruck gebunden), Kampagnen (Liste je E-Mail-
+  Dokument mit Pause/Fortsetzen) und Warteschlange (Versandhistorie je
+  Kampagne, Retry nur mit bestätigtem Duplikatrisiko). Die Seiten rufen
+  die Core-Admin-API same-origin auf (`admin/static/admin.js`, CSRF aus
+  `/auth/me`).
 - **Klassen** (`classes/`): Empfänger-/Einwilligungsklassen für
   projektspezifische Felddefinitionen.
 
@@ -42,6 +49,26 @@ Bestätigung/Abmeldung):
 
 Tests ausschließlich mit isoliertem PostgreSQL und Mailpit (synthetische
 Daten), wie im Skeleton-Workflow.
+
+## Lokale Tests
+
+`scripts/e2e-newsletter.sh` läuft gegen eine lokale Instanz mit Mailpit
+(docker-compose.mailpit.yml) und legt synthetische Testdaten an
+(`e2e-*`-Präfix; die Einwilligungen werden für den lokalen Lauf direkt
+in der Testdatenbank bestätigt, Produktionsdaten bleiben unberührt):
+
+```bash
+TONKAGO_E2E_USER=e2e-admin2 TONKAGO_E2E_PASS=... \\
+  bash scripts/e2e-newsletter.sh
+```
+
+Der Lauf prüft: Anmeldung, Klasse mit E-Mail-Feld, Empfängerobjekte mit
+bestätigten Einwilligungen, E-Mail-Dokument, Vorschau (Dubletten- und
+Ausschluss-Report), Start mit veraltetem Fingerabdruck (409), Start und
+sofortiges Pausieren, Fortsetzen, Versand durch den Dispatcher über
+Mailpit inklusive Abmelde-Link im gerenderten Mail und den Endstatus
+`completed`. Der Dispatcher läuft im Core-Binary und hängt ab von
+`TONKAGO_NEWSLETTER_HOURLY_LIMIT` (Standard 60/h; 0 = aus).
 
 ## Verwendung (Skeleton)
 
