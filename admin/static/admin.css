@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light;
+  --ink: #30251e;
+  --ink-soft: #786a5f;
+  --surface: #ffffff;
+  --page: #f5f2ed;
+  --line: #e8dfd7;
+  --accent: #c07a2d;
+  --danger: #b3342e;
+  --ok: #2e7d4f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, "Segoe UI", Arial, sans-serif;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 17px; margin: 0 0 10px; }
+h3 { font-size: 15px; margin: 16px 0 6px; }
+.page-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.page-header .version { color: var(--ink-soft); font-size: 13px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.hint { color: var(--ink-soft); margin-top: -4px; }
+.steps { padding-left: 20px; }
+.steps li { margin-bottom: 8px; }
+code { background: var(--page); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+label { display: block; font-size: 13px; color: var(--ink-soft); }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+}
+textarea { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.field-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.field-row > label { flex: 1 1 150px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font: inherit;
+  cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:disabled { opacity: .55; cursor: default; }
+button.secondary:hover { border-color: var(--accent); }
+.button-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.notice {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+.notice.error { border-color: var(--danger); color: var(--danger); }
+.notice.success { border-color: var(--ok); color: var(--ok); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th { color: var(--ink-soft); font-weight: 600; }
+.fingerprint code { word-break: break-all; }
+.campaign-list .campaign { margin-bottom: 12px; }
+.campaign-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.campaign-header h3 { margin: 0; }
+.campaign .meta { color: var(--ink-soft); font-size: 13px; margin: 4px 0; }
+.status-counts { font-size: 13px; margin: 4px 0 8px; }
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--page);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.badge.running, .badge.sending { background: #e3f0e8; border-color: var(--ok); color: var(--ok); }
+.badge.completed, .badge.sent { background: #e7eefb; border-color: #4c6ea8; color: #35558a; }
+.badge.paused { background: #fdf0e3; border-color: var(--accent); color: #8a5a1d; }
+.badge.failed { background: #f9e5e4; border-color: var(--danger); color: var(--danger); }
+.badge.unknown { background: #faf3d9; border-color: #b18f2e; color: #7a611b; }
+.badge.skipped, .badge.draft, .badge.pending { color: var(--ink-soft); }
+.delivery { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.delivery header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.delivery .meta { color: var(--ink-soft); font-size: 13px; }
+.attempts { margin: 8px 0 4px; padding-left: 18px; font-size: 13px; color: var(--ink-soft); }
+.attempts .error { color: var(--danger); }
+.retry-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.retry-check { font-size: 13px; display: flex; align-items: center; gap: 6px; color: var(--ink); }
+.retry-check input { width: auto; margin: 0; }
+.empty { color: var(--ink-soft); }
+.paused-flag { color: var(--accent); }

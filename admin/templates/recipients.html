@@ -1,0 +1,44 @@
+{{ define "content" }}
+<section class="card">
+  <h2>Empfänger auswählen</h2>
+  <p class="hint">Die Vorschau liest nur Objekte, auf die du Zugriff hast, und prüft die Einwilligungen der Site des E-Mail-Dokuments. Es wird nichts gesendet.</p>
+  <form id="selection-form">
+    <div class="field-row">
+      <label>E-Mail-Dokument-ID
+        <input type="number" id="document-id" min="1" required placeholder="z. B. 22">
+      </label>
+      <label>Objektklasse
+        <select id="class-id" required><option value="">– laden –</option></select>
+      </label>
+      <label>E-Mail-Feld
+        <select id="email-field" required><option value="">– Klasse wählen –</option></select>
+      </label>
+      <label>Veröffentlichungsstatus
+        <select id="published">
+          <option value="">alle</option>
+          <option value="true">veröffentlicht</option>
+          <option value="false">unveröffentlicht</option>
+        </select>
+      </label>
+    </div>
+    <label>Objekt-Filter (JSON, optional)
+      <textarea id="data-filter" rows="2" placeholder='{"active": true}'></textarea>
+    </label>
+    <div class="actions">
+      <button type="submit" class="primary">Vorschau laden</button>
+      <button type="button" id="start-campaign" class="primary" disabled>Kampagne starten</button>
+    </div>
+  </form>
+</section>
+<section class="card" id="preview-card" hidden>
+  <h2>Vorschau</h2>
+  <p id="preview-summary"></p>
+  <p class="fingerprint">Fingerabdruck: <code id="fingerprint"></code></p>
+  <h3>Empfänger (<span id="recipient-count">0</span>)</h3>
+  <table id="recipients-table"><thead><tr><th>Objekt</th><th>Pfad</th><th>E-Mail</th></tr></thead><tbody></tbody></table>
+  <h3>Ausgeschlossene (<span id="excluded-count">0</span>)</h3>
+  <table id="excluded-table"><thead><tr><th>Objekt</th><th>Pfad</th><th>Grund</th></tr></thead><tbody></tbody></table>
+  <h3>Dubletten (<span id="duplicate-count">0</span>)</h3>
+  <table id="duplicates-table"><thead><tr><th>E-Mail</th><th>Objekte</th></tr></thead><tbody></tbody></table>
+</section>
+{{ end }}

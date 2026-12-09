@@ -9,12 +9,13 @@ import (
 // BundleManifest is the immutable public description of the newsletter
 // bundle (TonkaGoShop pattern: compiled bundle, no dynamic loading).
 var BundleManifest = tonkago.BundleManifest{
-	Key:         "newsletter",
-	Name:        "TonkaGoNewsletter",
-	Version:     "0.1.0",
-	Description: "Newsletter bundle: campaigns, recipients, queue and dispatch",
+	Key:          "newsletter",
+	Name:         "TonkaGoNewsletter",
+	Version:      "0.1.0",
+	Description:  "Newsletter bundle: campaigns, recipients, queue and dispatch",
+	StudioModule: "/studio-module.js",
 	Navigation: []tonkago.BundleNavigationItem{
-		{Key: "newsletter", Label: "Newsletter", Icon: "mark_email_read", Route: "/admin/plugins/newsletter"},
+		{Key: "newsletter", Label: "Newsletter", Icon: "mail", Route: "/admin/plugins/newsletter", Sidebar: true},
 		{Key: "newsletter-recipients", Label: "Empfänger", Parent: "newsletter", Route: "/admin/plugins/newsletter/recipients"},
 		{Key: "newsletter-campaigns", Label: "Kampagnen", Parent: "newsletter", Route: "/admin/plugins/newsletter/campaigns"},
 		{Key: "newsletter-queue", Label: "Warteschlange", Parent: "newsletter", Route: "/admin/plugins/newsletter/queue"},

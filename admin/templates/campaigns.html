@@ -1,0 +1,30 @@
+{{ define "content" }}
+<section class="card">
+  <h2>Kampagnen eines E-Mail-Dokuments</h2>
+  <form id="campaign-form" class="field-row">
+    <label>E-Mail-Dokument-ID
+      <input type="number" id="document-id" min="1" required placeholder="z. B. 22">
+    </label>
+    <div class="actions">
+      <button type="submit" class="primary">Kampagnen laden</button>
+    </div>
+  </form>
+</section>
+<section id="campaign-list" class="campaign-list"></section>
+<template id="campaign-template">
+  <article class="card campaign">
+    <header class="campaign-header">
+      <h3>Kampagne #<span class="campaign-id"></span></h3>
+      <span class="badge"></span>
+      <span class="pause-reason"></span>
+    </header>
+    <p class="meta"></p>
+    <p class="status-counts"></p>
+    <div class="actions">
+      <button type="button" class="secondary action-pause">Pausieren</button>
+      <button type="button" class="secondary action-resume">Fortsetzen</button>
+      <a class="button-link" href="#">Warteschlange öffnen</a>
+    </div>
+  </article>
+</template>
+{{ end }}

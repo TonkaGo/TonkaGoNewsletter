@@ -7,6 +7,13 @@ Das Bundle wird als kompiliertes Go-Modul in das Projekt-Binary (Skeleton,
 
 ## Stand
 
+- **Studio:** Ein Newsletter-Arbeitsbereich enthält die Untertabs
+  Übersicht, Empfänger, Kampagnen und Warteschlange. Das Bundle liefert
+  das native Studio-Modul; die bestehenden Statusseiten bleiben im Iframe
+  und über ihre bisherigen Routen erreichbar. Die Untertabs nutzen dieselbe
+  Symbolnavigation wie Dokumente, mit Text beim aktiven Tab. Falls das Modul nicht lädt,
+  bleibt die bisherige Iframe-Navigation verfügbar. Ein eigener
+  Sidebar-Button öffnet den Newsletter direkt, auch beim Iframe-Rückfall.
 - **Manifest** (`manifest.go`): Navigation im Studio unter
   `/admin/plugins/newsletter`, Route- und Klassenangaben.
 - **Admin-Handler** (`admin_handler.go`): Statusseite unter

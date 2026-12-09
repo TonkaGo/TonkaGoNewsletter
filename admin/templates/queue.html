@@ -1,0 +1,29 @@
+{{ define "content" }}
+<section class="card">
+  <h2>Kampagnen-Warteschlange</h2>
+  <form id="queue-form" class="field-row">
+    <label>Kampagnen-ID
+      <input type="number" id="campaign-id" min="1" required placeholder="z. B. 3">
+    </label>
+    <div class="actions">
+      <button type="submit" class="primary">Laden</button>
+      <button type="button" id="refresh" class="secondary">Aktualisieren</button>
+    </div>
+  </form>
+</section>
+<section id="campaign-details" class="campaign-list"></section>
+<template id="delivery-template">
+  <article class="delivery">
+    <header>
+      <strong class="recipient"></strong>
+      <span class="badge"></span>
+      <span class="meta"></span>
+    </header>
+    <ul class="attempts"></ul>
+    <div class="retry-row">
+      <label class="retry-check"><input type="checkbox" class="ack-duplicate"> Duplikatrisiko bestätigt (ein unklarer Versand kann bereits angekommen sein)</label>
+      <button type="button" class="secondary action-retry" disabled>Erneut senden</button>
+    </div>
+  </article>
+</template>
+{{ end }}
