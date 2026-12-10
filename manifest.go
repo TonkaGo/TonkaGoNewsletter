@@ -14,6 +14,7 @@ var BundleManifest = tonkago.BundleManifest{
 	Version:      "0.1.0",
 	Description:  "Newsletter bundle: campaigns, recipients, queue and dispatch",
 	StudioModule: "/studio-module.js",
+	Permissions:  []string{"newsletters.manage"},
 	Navigation: []tonkago.BundleNavigationItem{
 		{Key: "newsletter", Label: "Newsletter", Icon: "mail", Route: "/admin/plugins/newsletter", Sidebar: true},
 		{Key: "newsletter-recipients", Label: "Empfänger", Parent: "newsletter", Route: "/admin/plugins/newsletter/recipients"},
