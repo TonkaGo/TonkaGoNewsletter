@@ -70,6 +70,23 @@ Mailpit inklusive Abmelde-Link im gerenderten Mail und den Endstatus
 `completed`. Der Dispatcher läuft im Core-Binary und hängt ab von
 `TONKAGO_NEWSLETTER_HOURLY_LIMIT` (Standard 60/h; 0 = aus).
 
+## Umbau auf versionierte Bundles (nach der Beta, wenn die Repos öffentlich sind)
+
+Voraussetzung: TonkaGoNewsletter und TonkaGoShop sind öffentlich und
+getaggt (v0.1.0 existiert bereits).
+
+1. Im Skeleton die zwei Bundle-`replace`-Zeilen entfernen:
+   `replace github.com/TonkaGo/TonkaGoNewsletter => ../TonkaGoNewsletter`
+   `replace github.com/TonkaGo/TonkaGoShop => ../TonkaGoShop`
+2. Versionen pinnen und auflösen:
+   `go get github.com/TonkaGo/TonkaGoNewsletter@v0.1.0 github.com/TonkaGo/TonkaGoShop@v0.1.0`
+   `go mod tidy`
+3. Bauen: `go build -o /var/www/tonkago/bin/tonkago ./cmd/tonkago`
+4. Update-Ablauf danach:
+   `go get -u github.com/TonkaGo/TonkaGoNewsletter && go mod tidy`
+   (der Core bleibt vorerst über `replace ../tonkago` lokal verbunden;
+   für Releases analog taggen.)
+
 ## Verwendung (Skeleton)
 
 ```go
