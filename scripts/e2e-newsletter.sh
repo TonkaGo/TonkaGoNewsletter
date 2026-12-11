@@ -20,6 +20,18 @@ PASSWORD="${TONKAGO_E2E_PASS:-e2e-local-test-1}"
 MAILPIT="${TONKAGO_MAILPIT_API:-http://localhost:18025}"
 PG_CONTAINER="${TONKAGO_PG:-tonkago-postgres-1}"
 
+# The E2E run mutates the target instance (synthetic rows only);
+# non-loopback targets need an explicit opt-out.
+case "$BASE" in
+  http://localhost:*|http://127.0.0.1:*|http://[::1]:*) ;;
+  *)
+    if [ "${TONKAGO_E2E_ALLOW_REMOTE:-}" != "1" ]; then
+      echo "[newsletter-e2e] refusing non-loopback TONKAGO_BASE=$BASE (set TONKAGO_E2E_ALLOW_REMOTE=1 to override)" >&2
+      exit 1
+    fi
+    ;;
+esac
+
 JAR=$(mktemp)
 trap 'rm -f "$JAR"' EXIT
 STAMP=$(date +%s)

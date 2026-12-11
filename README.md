@@ -25,7 +25,8 @@ Das Bundle wird als kompiliertes Go-Modul in das Projekt-Binary (Skeleton,
   Kampagne, Retry nur mit bestätigtem Duplikatrisiko). Die Seiten rufen
   die Core-Admin-API same-origin auf (`admin/static/admin.js`, CSRF aus
   `/auth/me`).
-- **Klassen** (`classes/`): Empfänger-/Einwilligungsklassen für
+- **Klassen** (werden mit `scripts/e2e-newsletter.sh` bzw. im
+  Studio angelegt): Empfänger-/Einwilligungsklassen für
   projektspezifische Felddefinitionen.
 
 ## Roadmap (Übergabe)
