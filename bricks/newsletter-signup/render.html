@@ -1,0 +1,16 @@
+{{ $action := "" }}
+{{ if and .action (not (contains .action "://")) (not (contains .action "//")) }}{{ $action = .action }}{{ end }}
+{{ $label := "Subscribe" }}
+{{ if .button_label }}{{ $label = .button_label }}{{ end }}
+{{ $consent := "I would like to receive the newsletter and can unsubscribe at any time." }}
+{{ if .consent_text }}{{ $consent = .consent_text }}{{ end }}
+<div class="tonkago-newsletter-signup">
+  {{ if .heading }}<h2>{{ .heading }}</h2>{{ end }}
+  {{ if .intro }}<div>{{ .Doc.Editable.Wysiwyg "intro" }}</div>{{ end }}
+  <form method="post"{{ if $action }} action="{{ $action }}"{{ end }}>
+    <input type="hidden" name="_csrf" value="{{ .Form.Token }}">
+    <p><label>{{ .Doc.Translation.Translate "Email" }} <input type="email" name="email" maxlength="254" required value="{{ .Form.Values.Get "email" }}"></label> {{ index .Form.Errors "email" }}</p>
+    <p><label><input type="checkbox" name="consent" value="yes" required {{ if eq (.Form.Values.Get "consent") "yes" }}checked{{ end }}> {{ $consent }}</label> {{ index .Form.Errors "consent" }}</p>
+    <button type="submit">{{ $label }}</button>
+  </form>
+</div>

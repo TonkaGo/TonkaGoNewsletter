@@ -1,0 +1,12 @@
+{
+  "key": "newsletter-signup",
+  "label": "Newsletter signup",
+  "description": "Newsletter subscription form (email + consent). Posts to the page itself; the page form controller handles the subscription (Double-Opt-in).",
+  "fields": [
+    { "name": "heading", "type": "input", "label": "Heading" },
+    { "name": "intro", "type": "wysiwyg", "label": "Intro text" },
+    { "name": "consent_text", "type": "textarea", "label": "Consent text" },
+    { "name": "button_label", "type": "input", "label": "Button label" },
+    { "name": "action", "type": "input", "label": "Form action (page path, optional)" }
+  ]
+}
