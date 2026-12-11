@@ -14,6 +14,11 @@ Das Bundle wird als kompiliertes Go-Modul in das Projekt-Binary (Skeleton,
   Symbolnavigation wie Dokumente, mit Text beim aktiven Tab. Falls das Modul nicht lädt,
   bleibt die bisherige Iframe-Navigation verfügbar. Ein eigener
   Sidebar-Button öffnet den Newsletter direkt, auch beim Iframe-Rückfall.
+- **Signup-Brick** (`bricks/newsletter-signup`): Das Formular
+  (E-Mail + Einwilligung) wird im Bundle-Binary mitgeliefert und
+  postet auf die Seite; der Formular-Controller des Projekts löst
+  die Double-Opt-in-Anmeldung aus. Ein Projekt-Ordner
+  `bricks/newsletter-signup` überschreibt den Brick.
 - **Manifest** (`manifest.go`): Navigation im Studio unter
   `/admin/plugins/newsletter`, Route- und Klassenangaben.
 - **Admin-Handler** (`admin_handler.go`): Arbeitsbereich unter
