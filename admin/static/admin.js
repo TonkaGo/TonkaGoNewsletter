@@ -239,6 +239,13 @@
     card.querySelector(".meta").textContent =
       "Site " + campaign.site_id + " · Dokument " + (campaign.document_id || "gelöscht") +
       " · angelegt " + formatTime(campaign.created_at) + " · geändert " + formatTime(campaign.updated_at);
+    if (campaign.mirror_object_id) {
+      const link = document.createElement("a");
+      link.href = "/admin/objects/" + campaign.mirror_object_id;
+      link.target = "_blank";
+      link.textContent = "Kampagnen-Objekt #" + campaign.mirror_object_id + " öffnen";
+      card.querySelector(".meta").after(link);
+    }
     const counts = {};
     for (const delivery of campaign.deliveries || []) {
       counts[delivery.status] = (counts[delivery.status] || 0) + 1;
