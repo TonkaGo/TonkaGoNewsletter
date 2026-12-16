@@ -5,6 +5,12 @@ Das Bundle wird als kompiliertes Go-Modul in das Projekt-Binary (Skeleton,
 `cmd/tonkago`) eingebaut und über `tonkago.WithBundle(...)` registriert
 (kompiliertes Bundle, kein dynamisches Laden).
 
+## Dokumentation
+
+- [E-Mail-Templates](docs/email-templates.md): Aufbau einer Newsletter-Vorlage
+  mit Beispiel, Platzhaltern und den Regeln des Versands (Abmeldelink,
+  absolute Links).
+
 ## Stand
 
 - **Studio:** Ein Newsletter-Arbeitsbereich enthält die Untertabs
