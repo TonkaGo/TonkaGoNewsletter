@@ -1,13 +1,13 @@
 {{ define "content" }}
-<section class="card">
-  <h2>Kampagnen-Warteschlange</h2>
-  <form id="queue-form" class="field-row">
-    <label>Kampagnen-ID
+<section class="studio-card">
+  <header><span class="material-symbol" aria-hidden="true">history</span><h2>Kampagnen-Warteschlange</h2></header>
+  <form id="queue-form" class="plugin-inline">
+    <label class="studio-field"><span>Kampagnen-ID</span>
       <input type="number" id="campaign-id" min="1" required placeholder="z. B. 3">
     </label>
-    <div class="actions">
+    <div class="plugin-actions">
       <button type="submit" class="primary">Laden</button>
-      <button type="button" id="refresh" class="secondary">Aktualisieren</button>
+      <button type="button" id="refresh">Aktualisieren</button>
     </div>
   </form>
 </section>
@@ -21,8 +21,8 @@
     </header>
     <ul class="attempts"></ul>
     <div class="retry-row">
-      <label class="retry-check"><input type="checkbox" class="ack-duplicate"> Duplikatrisiko bestätigt (ein unklarer Versand kann bereits angekommen sein)</label>
-      <button type="button" class="secondary action-retry" disabled>Erneut senden</button>
+      <label class="checkbox retry-check"><input type="checkbox" class="ack-duplicate"> Duplikatrisiko bestätigt (ein unklarer Versand kann bereits angekommen sein)</label>
+      <button type="button" class="is-small action-retry" disabled>Erneut senden</button>
     </div>
   </article>
 </template>

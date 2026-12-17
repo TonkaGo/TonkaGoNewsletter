@@ -1,6 +1,6 @@
 {{ define "content" }}
-<section class="card">
-  <h2>Ablauf</h2>
+<section class="studio-card">
+  <header><span class="material-symbol" aria-hidden="true">route</span><h2>Ablauf</h2></header>
   <ol class="steps">
     <li><strong>E-Mail-Dokument</strong> anlegen und veröffentlichen (Dokumenttyp „E-Mail", Vorlage <code>site/emails/newsletter.html</code>, Betreff und Absender gesetzt). Die Dokument-ID steht in der Studio-URL des Editors.</li>
     <li><strong>Empfänger</strong> im Tab „Empfänger" auswählen: Objektklasse mit E-Mail-Feld, optional JSON-Filter. Nur Objekte mit bestätigter Einwilligung derselben Site werden versendet.</li>
@@ -8,9 +8,9 @@
     <li><strong>Warteschlange</strong> beobachten: der Dispatcher sendet im Hintergrund mit Drosselung (Standard 60 Mails pro Stunde). Pausen, Fortsetzen und Retry gibt es in den Kampagnen.</li>
   </ol>
 </section>
-<section class="card">
-  <h2>Voraussetzungen</h2>
-  <ul>
+<section class="studio-card">
+  <header><span class="material-symbol" aria-hidden="true">checklist</span><h2>Voraussetzungen</h2></header>
+  <ul class="steps">
     <li>SMTP ist konfiguriert (<code>TONKAGO_SMTP_*</code>); ohne SMTP startet keine Kampagne.</li>
     <li>Die Site des E-Mail-Dokuments braucht eine Hauptdomain für die Abmeldelinks.</li>
     <li>Empfängerobjekte brauchen eine bestätigte Einwilligung (<code>newsletter_consents</code> per Anmeldeformular mit Double-Opt-in).</li>

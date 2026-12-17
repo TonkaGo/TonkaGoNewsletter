@@ -1,19 +1,19 @@
 {{ define "content" }}
-<section class="card">
-  <h2>Empfänger auswählen</h2>
+<section class="studio-card">
+  <header><span class="material-symbol" aria-hidden="true">group</span><h2>Empfänger auswählen</h2></header>
   <p class="hint">Die Vorschau liest nur Objekte, auf die du Zugriff hast, und prüft die Einwilligungen der Site des E-Mail-Dokuments. Es wird nichts gesendet.</p>
-  <form id="selection-form">
-    <div class="field-row">
-      <label>E-Mail-Dokument-ID
+  <form id="selection-form" class="plugin-stack">
+    <div class="plugin-inline">
+      <label class="studio-field"><span>E-Mail-Dokument-ID</span>
         <input type="number" id="document-id" min="1" required placeholder="z. B. 22">
       </label>
-      <label>Objektklasse
+      <label class="studio-field"><span>Objektklasse</span>
         <select id="class-id" required><option value="">– laden –</option></select>
       </label>
-      <label>E-Mail-Feld
+      <label class="studio-field"><span>E-Mail-Feld</span>
         <select id="email-field" required><option value="">– Klasse wählen –</option></select>
       </label>
-      <label>Veröffentlichungsstatus
+      <label class="studio-field"><span>Veröffentlichungsstatus</span>
         <select id="published">
           <option value="">alle</option>
           <option value="true">veröffentlicht</option>
@@ -21,19 +21,19 @@
         </select>
       </label>
     </div>
-    <label>Objekt-Filter (JSON, optional)
+    <label class="studio-field"><span>Objekt-Filter (JSON, optional)</span>
       <textarea id="data-filter" rows="2" placeholder='{"active": true}'></textarea>
     </label>
-    <div class="actions">
+    <div class="plugin-actions">
       <button type="submit" class="primary">Vorschau laden</button>
       <button type="button" id="start-campaign" class="primary" disabled>Kampagne starten</button>
     </div>
   </form>
 </section>
-<section class="card" id="preview-card" hidden>
-  <h2>Vorschau</h2>
+<section class="studio-card" id="preview-card" hidden>
+  <header><span class="material-symbol" aria-hidden="true">preview</span><h2>Vorschau</h2></header>
   <p id="preview-summary"></p>
-  <p class="fingerprint">Fingerabdruck: <code id="fingerprint"></code></p>
+  <p class="fingerprint hint">Fingerabdruck: <code id="fingerprint"></code></p>
   <h3>Empfänger (<span id="recipient-count">0</span>)</h3>
   <table id="recipients-table"><thead><tr><th>Objekt</th><th>Pfad</th><th>E-Mail</th></tr></thead><tbody></tbody></table>
   <h3>Ausgeschlossene (<span id="excluded-count">0</span>)</h3>

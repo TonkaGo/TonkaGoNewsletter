@@ -14,7 +14,7 @@
       return;
     }
     box.hidden = false;
-    box.className = "notice" + (kind ? " " + kind : "");
+    box.className = "plugin-notice is-" + (kind || "info");
     box.textContent = message;
   }
 
@@ -368,7 +368,7 @@
     const list = element("campaign-details");
     list.textContent = "";
     const header = document.createElement("article");
-    header.className = "card campaign";
+    header.className = "studio-card campaign";
     const title = document.createElement("h3");
     title.textContent = "Kampagne #" + campaign.id + " ";
     title.appendChild(badge(campaign.status));
