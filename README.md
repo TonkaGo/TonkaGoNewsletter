@@ -22,9 +22,15 @@ Das Bundle wird als kompiliertes Go-Modul in das Projekt-Binary (Skeleton,
   Sidebar-Button öffnet den Newsletter direkt, auch beim Iframe-Rückfall.
 - **Signup-Brick** (`bricks/newsletter-signup`): Das Formular
   (E-Mail + Einwilligung) wird im Bundle-Binary mitgeliefert und
-  postet auf die Seite; der Formular-Controller des Projekts löst
-  die Double-Opt-in-Anmeldung aus. Ein Projekt-Ordner
-  `bricks/newsletter-signup` überschreibt den Brick.
+  verarbeitet sein Formular selbst über einen Brick-Controller
+  (`brick_controller.go`, `bundle.BrickControllerProvider`): CSRF,
+  Rate-Limit und Body-Limits übernimmt der Core, der Controller prüft
+  E-Mail und Einwilligung und startet die Double-Opt-in-Anmeldung mit
+  der in den Brick-Einstellungen gewählten Bestätigungs-E-Mail
+  (veröffentlichtes E-Mail-Dokument derselben Site). Ein Seiten-
+  Formular-Controller ist nicht nötig; mehrere Signup-Bricks auf einer
+  Seite melden Fehler und Erfolg nur im abgeschickten Brick. Ein
+  Projekt-Ordner `bricks/newsletter-signup` überschreibt das Template.
 - **Manifest** (`manifest.go`): Navigation im Studio unter
   `/admin/plugins/newsletter`, Route- und Klassenangaben.
 - **Admin-Handler** (`admin_handler.go`): Arbeitsbereich unter

@@ -1,16 +1,19 @@
-{{ $action := "" }}
-{{ if and .action (not (contains .action "://")) (not (contains .action "//")) }}{{ $action = .action }}{{ end }}
 {{ $label := "Subscribe" }}
 {{ if .button_label }}{{ $label = .button_label }}{{ end }}
 {{ $consent := "I would like to receive the newsletter and can unsubscribe at any time." }}
 {{ if .consent_text }}{{ $consent = .consent_text }}{{ end }}
-<div class="tonkago-newsletter-signup">
+<div class="tonkago-newsletter-signup" id="newsletter-{{ .BrickID }}">
   {{ if .heading }}<h2>{{ .heading }}</h2>{{ end }}
   {{ if .intro }}<div>{{ .Doc.Editable.Wysiwyg "intro" }}</div>{{ end }}
-  <form method="post"{{ if $action }} action="{{ $action }}"{{ end }}>
-    <input type="hidden" name="_csrf" value="{{ .Form.Token }}">
-    <p><label>{{ .Doc.Translation.Translate "Email" }} <input type="email" name="email" maxlength="254" required value="{{ .Form.Values.Get "email" }}"></label> {{ with .Form.Errors }}{{ index . "email" }}{{ end }}</p>
-    <p><label><input type="checkbox" name="consent" value="yes" required {{ if eq (.Form.Values.Get "consent") "yes" }}checked{{ end }}> {{ $consent }}</label> {{ with .Form.Errors }}{{ index . "consent" }}{{ end }}</p>
+  {{ with .Form.Flash }}
+  <p class="tonkago-newsletter-signup__success" role="status">{{ . }}</p>
+  {{ else }}
+  <form method="post" action="#newsletter-{{ .BrickID }}">
+    {{ .Form.Hidden }}
+    {{ with .Form.Error "_form" }}<p class="tonkago-newsletter-signup__error" role="alert">{{ . }}</p>{{ end }}
+    <p><label>{{ .Doc.Translation.Translate "Email" }} <input type="email" name="email" maxlength="254" required value="{{ .Form.Value "email" }}"></label> {{ .Form.Error "email" }}</p>
+    <p><label><input type="checkbox" name="consent" value="yes" required {{ if eq (.Form.Value "consent") "yes" }}checked{{ end }}> {{ $consent }}</label> {{ .Form.Error "consent" }}</p>
     <button type="submit">{{ $label }}</button>
   </form>
+  {{ end }}
 </div>
