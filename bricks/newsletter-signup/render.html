@@ -9,8 +9,8 @@
   {{ if .intro }}<div>{{ .Doc.Editable.Wysiwyg "intro" }}</div>{{ end }}
   <form method="post"{{ if $action }} action="{{ $action }}"{{ end }}>
     <input type="hidden" name="_csrf" value="{{ .Form.Token }}">
-    <p><label>{{ .Doc.Translation.Translate "Email" }} <input type="email" name="email" maxlength="254" required value="{{ .Form.Values.Get "email" }}"></label> {{ index .Form.Errors "email" }}</p>
-    <p><label><input type="checkbox" name="consent" value="yes" required {{ if eq (.Form.Values.Get "consent") "yes" }}checked{{ end }}> {{ $consent }}</label> {{ index .Form.Errors "consent" }}</p>
+    <p><label>{{ .Doc.Translation.Translate "Email" }} <input type="email" name="email" maxlength="254" required value="{{ .Form.Values.Get "email" }}"></label> {{ with .Form.Errors }}{{ index . "email" }}{{ end }}</p>
+    <p><label><input type="checkbox" name="consent" value="yes" required {{ if eq (.Form.Values.Get "consent") "yes" }}checked{{ end }}> {{ $consent }}</label> {{ with .Form.Errors }}{{ index . "consent" }}{{ end }}</p>
     <button type="submit">{{ $label }}</button>
   </form>
 </div>
