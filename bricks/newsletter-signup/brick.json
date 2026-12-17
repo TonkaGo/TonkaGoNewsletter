@@ -1,12 +1,72 @@
 {
   "key": "newsletter-signup",
   "label": "Newsletter signup",
+  "icon": "mark_email_read",
+  "category": "form",
   "description": "Newsletter subscription form (email + consent). Posts to the page itself; the page form controller handles the subscription (Double-Opt-in).",
   "fields": [
-    { "name": "heading", "type": "input", "label": "Heading" },
-    { "name": "intro", "type": "wysiwyg", "label": "Intro text" },
-    { "name": "consent_text", "type": "textarea", "label": "Consent text" },
-    { "name": "button_label", "type": "input", "label": "Button label" },
-    { "name": "action", "type": "input", "label": "Form action (page path, optional)" }
-  ]
+    {
+      "name": "heading",
+      "type": "input",
+      "label": "Heading"
+    },
+    {
+      "name": "intro",
+      "type": "wysiwyg",
+      "label": "Intro text"
+    },
+    {
+      "name": "consent_text",
+      "type": "textarea",
+      "label": "Consent text"
+    },
+    {
+      "name": "button_label",
+      "type": "input",
+      "label": "Button label"
+    },
+    {
+      "name": "action",
+      "type": "input",
+      "label": "Form action (page path, optional)"
+    }
+  ],
+  "translations": {
+    "de": {
+      "label": "Newsletter-Anmeldung",
+      "description": "Anmeldeformular für den Newsletter (E-Mail und Einwilligung). Sendet an die Seite selbst; der Formular-Controller der Seite übernimmt die Anmeldung (Double-Opt-in).",
+      "fields.heading.label": "Überschrift",
+      "fields.intro.label": "Einleitungstext",
+      "fields.consent_text.label": "Einwilligungstext",
+      "fields.button_label.label": "Button-Beschriftung",
+      "fields.action.label": "Formular-Ziel (Seitenpfad, optional)"
+    },
+    "fr": {
+      "label": "Inscription à la newsletter",
+      "description": "Formulaire d'inscription à la newsletter (e-mail et consentement). Envoie vers la page elle-même ; le contrôleur de formulaire de la page gère l'inscription (double opt-in).",
+      "fields.heading.label": "Titre",
+      "fields.intro.label": "Texte d'introduction",
+      "fields.consent_text.label": "Texte de consentement",
+      "fields.button_label.label": "Libellé du bouton",
+      "fields.action.label": "Cible du formulaire (chemin de page, optionnel)"
+    },
+    "es": {
+      "label": "Suscripción al boletín",
+      "description": "Formulario de suscripción al boletín (correo y consentimiento). Envía a la propia página; el controlador de formularios de la página gestiona la suscripción (doble opt-in).",
+      "fields.heading.label": "Título",
+      "fields.intro.label": "Texto de introducción",
+      "fields.consent_text.label": "Texto de consentimiento",
+      "fields.button_label.label": "Texto del botón",
+      "fields.action.label": "Destino del formulario (ruta de página, opcional)"
+    },
+    "it": {
+      "label": "Iscrizione alla newsletter",
+      "description": "Modulo di iscrizione alla newsletter (e-mail e consenso). Invia alla pagina stessa; il controller del modulo della pagina gestisce l'iscrizione (double opt-in).",
+      "fields.heading.label": "Titolo",
+      "fields.intro.label": "Testo introduttivo",
+      "fields.consent_text.label": "Testo del consenso",
+      "fields.button_label.label": "Testo del pulsante",
+      "fields.action.label": "Destinazione del modulo (percorso pagina, facoltativo)"
+    }
+  }
 }
