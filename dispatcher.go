@@ -138,6 +138,7 @@ func (s *service) deliver(ctx context.Context, item claimed) (status string, log
 	mail := bundle.RenderedMail{
 		From: item.Sender, To: item.Recipient, ReplyTo: item.ReplyTo, Subject: item.Subject,
 		HTML: html, ListUnsubscribe: link.String(),
+		Data: map[string]any{"campaign": item.CampaignID, "delivery": item.ID},
 	}
 	if item.DocumentID != nil {
 		mail.DocumentID = *item.DocumentID
