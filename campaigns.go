@@ -222,7 +222,7 @@ func (s *service) start(ctx context.Context, access bundle.Access, chosen select
 	if sendAt != nil {
 		state, event = statusScheduled, "scheduled"
 	}
-	s.createMirror(ctx, id, state, document, snapshots)
+	s.createMirror(ctx, id, state, document, len(snapshots))
 	s.campaignChanged(ctx, id, event)
 	return id, nil
 }

@@ -128,8 +128,9 @@ eine Kampagne öffnet, muss alle ihre Empfängerobjekte sehen dürfen.
 | `store.go`, `store_queue.go`, `migrations/` | Datenbank |
 | `admin_api.go`, `admin/`, `studio-module.js` | API und Oberfläche |
 
-Jede Kampagne hat zusätzlich ein Objekt der Klasse `newsletter_campaign` mit
-Status und Empfängern. Massgebend sind die Tabellen.
+Jede Kampagne hat zusätzlich ein Objekt der Klasse `newsletter_campaign` im
+Ordner `/newsletter-campaigns` mit Status, Betreff und Zählern. Empfänger und
+Absender stehen nur in den Tabellen, sie sind massgebend.
 
 ## Tests
 

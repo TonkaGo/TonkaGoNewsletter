@@ -22,6 +22,7 @@ type coreHost interface {
 	Can(ctx context.Context, access bundle.Access, kind, path, right string) (bool, error)
 	SystemAccess(reason string) bundle.Access
 	GetObject(ctx context.Context, access bundle.Access, id int64) (*bundle.Object, error)
+	EnsureFolder(ctx context.Context, access bundle.Access, path string) (int64, error)
 	CreateObject(ctx context.Context, access bundle.Access, newObject bundle.NewObject) (bundle.CreatedObject, error)
 	UpdateObject(ctx context.Context, access bundle.Access, id int64, data map[string]any) error
 	SendMail(ctx context.Context, message site.EmailMessage) (site.EmailReceipt, error)
@@ -91,22 +92,29 @@ func (s *service) campaignChanged(ctx context.Context, id int64, event string) {
 }
 
 // mirrorClass is the class of the campaign objects: every campaign is
-// mirrored as one object with state, e-mail document and recipients, so
-// it can be inspected with the normal object tools. The newsletter
-// tables stay the source of truth.
-const mirrorClass = "newsletter_campaign"
+// mirrored as one object with state, e-mail document and counts, so it
+// can be inspected with the normal object tools. Recipients and sender
+// stay in the newsletter tables (the source of truth): object rights
+// know nothing about newsletter rights. The folder lets roles exclude
+// the campaigns by path.
+const (
+	mirrorClass  = "newsletter_campaign"
+	mirrorFolder = "/newsletter-campaigns"
+)
 
-func (s *service) createMirror(ctx context.Context, id int64, status string, document *bundle.MailDocument, snapshots []snapshot) {
-	recipients := make([]any, 0, len(snapshots))
-	for _, item := range snapshots {
-		recipients = append(recipients, map[string]any{"type": bundle.KindObject, "id": item.ObjectID})
+func (s *service) createMirror(ctx context.Context, id int64, status string, document *bundle.MailDocument, count int) {
+	access := s.host.SystemAccess("campaign object")
+	folder, err := s.host.EnsureFolder(ctx, access, mirrorFolder)
+	if err != nil {
+		slog.WarnContext(ctx, "newsletter campaign object not created", "campaign", id, "error", err)
+		return
 	}
-	created, err := s.host.CreateObject(ctx, s.host.SystemAccess("campaign object"), bundle.NewObject{
-		Key: fmt.Sprintf("newsletter-campaign-%d", id), ClassKey: mirrorClass,
+	created, err := s.host.CreateObject(ctx, access, bundle.NewObject{
+		ParentID: &folder, Key: fmt.Sprintf("newsletter-campaign-%d", id), ClassKey: mirrorClass,
 		Data: map[string]any{
-			"campaign_id": id, "status": status, "subject": document.Subject, "sender": document.From,
-			"email_document": map[string]any{"type": bundle.KindDocument, "id": document.ID},
-			"recipients":     recipients, "recipient_count": len(snapshots), "sent_count": 0, "failed_count": 0,
+			"campaign_id": id, "status": status, "subject": document.Subject,
+			"email_document":  map[string]any{"type": bundle.KindDocument, "id": document.ID},
+			"recipient_count": count, "sent_count": 0, "failed_count": 0,
 		},
 	})
 	if err == nil {

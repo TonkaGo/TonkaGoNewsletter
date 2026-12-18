@@ -53,6 +53,12 @@ func (h *testHost) GetObject(_ context.Context, _ bundle.Access, id int64) (*bun
 	err := h.pool.QueryRow(context.Background(), `SELECT data FROM objects WHERE id = $1`, id).Scan(&object.Data)
 	return object, err
 }
+func (h *testHost) EnsureFolder(ctx context.Context, _ bundle.Access, path string) (int64, error) {
+	var id int64
+	err := h.pool.QueryRow(ctx, `INSERT INTO objects (key, path, type, data) VALUES ($1, $2, 'folder', '{}')
+		ON CONFLICT (path) DO UPDATE SET key = EXCLUDED.key RETURNING id`, strings.TrimPrefix(path, "/"), path).Scan(&id)
+	return id, err
+}
 func (h *testHost) CreateObject(ctx context.Context, _ bundle.Access, object bundle.NewObject) (bundle.CreatedObject, error) {
 	var id int64
 	err := h.pool.QueryRow(ctx, `INSERT INTO objects (key, path, type, class_id, data)
@@ -249,6 +255,12 @@ func TestCampaignSendsFrozenMails(t *testing.T) {
 	object, err := f.GetObject(t.Context(), f.admin, *item.MirrorObjectID)
 	if err != nil || object.Data["status"] != statusCompleted || object.Data["sent_count"] != float64(2) {
 		t.Fatalf("mirror = %+v, %v", object, err)
+	}
+	// Object rights know nothing about newsletter rights.
+	for _, field := range []string{"recipients", "sender"} {
+		if _, exists := object.Data[field]; exists {
+			t.Fatalf("mirror exposes %s: %v", field, object.Data)
+		}
 	}
 }
 
