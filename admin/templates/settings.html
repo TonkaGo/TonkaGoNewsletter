@@ -1,0 +1,44 @@
+{{ define "content" }}
+<section class="studio-card">
+  <header><span class="material-symbol" aria-hidden="true">monitoring</span><h2>Aktueller Versand</h2></header>
+  <p id="queue-state">…</p>
+  <p id="sent-day" class="hint"></p>
+</section>
+<section class="studio-card">
+  <header><span class="material-symbol" aria-hidden="true">speed</span><h2>Versandtempo</h2></header>
+  <p class="hint">Gilt für alle Kampagnen zusammen. Die Mails gehen einzeln und in gleichmässigem Abstand hinaus, nie als Stoss. Starte mit einer neuen Absenderadresse langsam (z. B. 50 pro Stunde, 500 pro Tag) und steigere das Tempo über einige Wochen.</p>
+  <form id="settings-form" class="plugin-stack">
+    <div class="plugin-inline">
+      <label class="studio-field"><span>Mails pro Stunde</span>
+        <input type="number" id="hourly-limit" min="1" max="100000" required>
+      </label>
+      <label class="studio-field"><span>Mails in 24 Stunden (0 = kein Limit)</span>
+        <input type="number" id="daily-limit" min="0" max="10000000" required>
+      </label>
+    </div>
+    <p id="speed-hint" class="hint"></p>
+    <div class="plugin-inline">
+      <label class="studio-field"><span>Versenden ab</span><input type="time" id="window-from"></label>
+      <label class="studio-field"><span>bis</span><input type="time" id="window-to"></label>
+      <label class="studio-field"><span>Zeitzone</span>
+        <input type="text" id="timezone" list="timezones" required>
+        <datalist id="timezones"></datalist>
+      </label>
+      <label class="checkbox"><input type="checkbox" id="weekdays-only"> Nur Montag bis Freitag</label>
+    </div>
+    <p class="hint">Beide Zeiten leer: rund um die Uhr. Ausserhalb des Fensters warten die Mails.</p>
+    <label class="studio-field"><span>Kampagne pausieren nach so vielen Fehlern in Folge</span>
+      <input type="number" id="failure-limit" min="1" max="1000" required>
+    </label>
+    <div class="plugin-actions"><button type="submit" class="primary">Speichern</button></div>
+  </form>
+</section>
+<section class="studio-card">
+  <header><span class="material-symbol" aria-hidden="true">verified_user</span><h2>Damit die Mails ankommen</h2></header>
+  <ul class="steps">
+    <li><strong>SPF, DKIM und DMARC</strong> für die Absenderdomain einrichten (DNS-Einträge, beim Mailanbieter nachsehen). Ohne sie landen Massenmails fast sicher im Spam.</li>
+    <li>Jede Mail trägt den Abmeldeknopf für Gmail, Yahoo und Apple Mail (List-Unsubscribe). Dafür muss die Website über <strong>https</strong> erreichbar sein.</li>
+    <li>Die Limits deines Mailanbieters gelten zusätzlich. Stelle das Tempo hier tiefer ein als dort erlaubt.</li>
+  </ul>
+</section>
+{{ end }}

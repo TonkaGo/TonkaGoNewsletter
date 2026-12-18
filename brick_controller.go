@@ -62,7 +62,7 @@ func signupMessage(language, key string) string {
 // BrickControllers implements bundle.BrickControllerProvider: the
 // signup brick handles its own form (Double-Opt-in), no page form
 // controller is needed.
-func (newsletterBundle) BrickControllers() map[string]site.BrickController {
+func (*newsletterBundle) BrickControllers() map[string]site.BrickController {
 	return map[string]site.BrickController{
 		"newsletter-signup": {Submit: submitSignup},
 	}

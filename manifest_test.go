@@ -15,7 +15,7 @@ func TestBundleImplementsContract(t *testing.T) {
 	if bundle.Manifest().Key != "newsletter" {
 		t.Fatalf("key = %q", bundle.Manifest().Key)
 	}
-	if len(bundle.Manifest().Navigation) != 4 {
+	if len(bundle.Manifest().Navigation) != 5 {
 		t.Fatalf("navigation = %+v", bundle.Manifest().Navigation)
 	}
 }
@@ -32,7 +32,7 @@ func TestAdminHandlerRendersFeature(t *testing.T) {
 	}
 	recorder = httptest.NewRecorder()
 	handler.ServeHTTP(recorder, httptest.NewRequest("GET", "/admin/plugins/newsletter/queue", nil))
-	if !strings.Contains(recorder.Body.String(), "Kampagnen-Warteschlange") {
+	if !strings.Contains(recorder.Body.String(), "Mails einer Kampagne") {
 		t.Fatalf("body = %q", recorder.Body.String())
 	}
 }

@@ -1,15 +1,12 @@
 {{ define "content" }}
 <section class="studio-card">
-  <header><span class="material-symbol" aria-hidden="true">history</span><h2>Kampagnen-Warteschlange</h2></header>
-  <form id="queue-form" class="plugin-inline">
-    <label class="studio-field"><span>Kampagnen-ID</span>
-      <input type="number" id="campaign-id" min="1" required placeholder="z. B. 3">
+  <header><span class="material-symbol" aria-hidden="true">history</span><h2>Mails einer Kampagne</h2></header>
+  <div class="plugin-inline">
+    <label class="studio-field"><span>Kampagne</span>
+      <select id="campaign-id"><option value="">– laden –</option></select>
     </label>
-    <div class="plugin-actions">
-      <button type="submit" class="primary">Laden</button>
-      <button type="button" id="refresh">Aktualisieren</button>
-    </div>
-  </form>
+    <button type="button" id="refresh">Aktualisieren</button>
+  </div>
 </section>
 <section id="campaign-details" class="campaign-list"></section>
 <template id="delivery-template">
@@ -21,7 +18,7 @@
     </header>
     <ul class="attempts"></ul>
     <div class="retry-row">
-      <label class="checkbox retry-check"><input type="checkbox" class="ack-duplicate"> Duplikatrisiko bestätigt (ein unklarer Versand kann bereits angekommen sein)</label>
+      <label class="checkbox retry-check"><input type="checkbox" class="ack-duplicate"> Duplikatrisiko bestätigt (eine Mail mit unklarem Ergebnis kann bereits angekommen sein)</label>
       <button type="button" class="is-small action-retry" disabled>Erneut senden</button>
     </div>
   </article>

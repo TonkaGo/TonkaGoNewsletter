@@ -13,8 +13,26 @@
   font-size: var(--tonkago-font-size-sm);
 }
 
-.fingerprint code {
-  word-break: break-all;
+.start-form,
+.queue-head {
+  align-items: center;
+}
+
+.plugin-actions form.schedule-form {
+  display: flex;
+  flex-flow: row nowrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+
+.campaign progress {
+  width: 100%;
+  accent-color: var(--tonkago-color-primary);
+}
+
+.schedule-info {
+  font-size: var(--tonkago-font-size-sm);
 }
 
 /* Campaign cards and delivery rows */
@@ -115,6 +133,15 @@
 .badge.unknown {
   background: var(--tonkago-color-warning-surface);
   color: var(--tonkago-color-warning);
+}
+
+.badge.scheduled {
+  background: var(--tonkago-color-primary-soft);
+  color: var(--tonkago-color-primary);
+}
+
+.badge.cancelled {
+  text-decoration: line-through;
 }
 
 .badge.failed {

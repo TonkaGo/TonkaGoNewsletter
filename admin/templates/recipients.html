@@ -1,11 +1,11 @@
 {{ define "content" }}
 <section class="studio-card">
   <header><span class="material-symbol" aria-hidden="true">group</span><h2>Empfänger auswählen</h2></header>
-  <p class="hint">Die Vorschau liest nur Objekte, auf die du Zugriff hast, und prüft die Einwilligungen der Site des E-Mail-Dokuments. Es wird nichts gesendet.</p>
+  <p class="hint">Die Vorschau liest nur Objekte, auf die du Zugriff hast, und prüft die Einwilligungen der Website des E-Mail-Dokuments. Es wird nichts gesendet.</p>
   <form id="selection-form" class="plugin-stack">
     <div class="plugin-inline">
-      <label class="studio-field"><span>E-Mail-Dokument-ID</span>
-        <input type="number" id="document-id" min="1" required placeholder="z. B. 22">
+      <label class="studio-field"><span>E-Mail-Dokument</span>
+        <select id="document-id" required><option value="">– laden –</option></select>
       </label>
       <label class="studio-field"><span>Objektklasse</span>
         <select id="class-id" required><option value="">– laden –</option></select>
@@ -13,32 +13,35 @@
       <label class="studio-field"><span>E-Mail-Feld</span>
         <select id="email-field" required><option value="">– Klasse wählen –</option></select>
       </label>
-      <label class="studio-field"><span>Veröffentlichungsstatus</span>
+      <label class="studio-field"><span>Objekte</span>
         <select id="published">
           <option value="">alle</option>
-          <option value="true">veröffentlicht</option>
-          <option value="false">unveröffentlicht</option>
+          <option value="true">nur veröffentlichte</option>
+          <option value="false">nur unveröffentlichte</option>
         </select>
       </label>
     </div>
     <label class="studio-field"><span>Objekt-Filter (JSON, optional)</span>
       <textarea id="data-filter" rows="2" placeholder='{"active": true}'></textarea>
     </label>
-    <div class="plugin-actions">
-      <button type="submit" class="primary">Vorschau laden</button>
-      <button type="button" id="start-campaign" class="primary" disabled>Kampagne starten</button>
-    </div>
+    <div class="plugin-actions"><button type="submit" class="primary">Vorschau laden</button></div>
   </form>
 </section>
 <section class="studio-card" id="preview-card" hidden>
   <header><span class="material-symbol" aria-hidden="true">preview</span><h2>Vorschau</h2></header>
   <p id="preview-summary"></p>
-  <p class="fingerprint hint">Fingerabdruck: <code id="fingerprint"></code></p>
+  <form id="start-form" class="plugin-inline start-form">
+    <label class="checkbox"><input type="radio" name="send-mode" value="now" checked> Sofort</label>
+    <label class="checkbox"><input type="radio" name="send-mode" value="later"> Zu einem Zeitpunkt</label>
+    <input type="datetime-local" id="send-at" aria-label="Versandzeitpunkt" disabled>
+    <button type="submit" id="start-campaign" class="primary">Jetzt starten</button>
+  </form>
+  <p class="hint">Inhalt und Empfänger werden beim Anlegen festgehalten. Wer sich bis zum Versand abmeldet, bekommt keine Mail.</p>
   <h3>Empfänger (<span id="recipient-count">0</span>)</h3>
   <table id="recipients-table"><thead><tr><th>Objekt</th><th>Pfad</th><th>E-Mail</th></tr></thead><tbody></tbody></table>
-  <h3>Ausgeschlossene (<span id="excluded-count">0</span>)</h3>
+  <h3>Ausgeschlossen (<span id="excluded-count">0</span>)</h3>
   <table id="excluded-table"><thead><tr><th>Objekt</th><th>Pfad</th><th>Grund</th></tr></thead><tbody></tbody></table>
-  <h3>Dubletten (<span id="duplicate-count">0</span>)</h3>
+  <h3>Doppelte Adressen (<span id="duplicate-count">0</span>)</h3>
   <table id="duplicates-table"><thead><tr><th>E-Mail</th><th>Objekte</th></tr></thead><tbody></tbody></table>
 </section>
 {{ end }}

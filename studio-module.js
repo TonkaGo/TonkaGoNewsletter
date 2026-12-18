@@ -7,6 +7,7 @@ export function init(sdk) {
     { key: "recipients", label: "Empfänger", icon: "category", route: "/admin/plugins/newsletter/recipients" },
     { key: "campaigns", label: "Kampagnen", icon: "mail", route: "/admin/plugins/newsletter/campaigns" },
     { key: "queue", label: "Warteschlange", icon: "history", route: "/admin/plugins/newsletter/queue" },
+    { key: "settings", label: "Versand", icon: "speed", route: "/admin/plugins/newsletter/settings" },
   ];
 
   function NewsletterPage() {
@@ -29,6 +30,6 @@ export function init(sdk) {
   sdk.registerTab({ kind: "newsletter-admin", title: "Newsletter", render: () => sdk.h(NewsletterPage) });
   sdk.registerNav({
     key: "newsletter-admin", label: "Newsletter", icon: "mail",
-    module: "newsletter-admin", replacesPlugin: "newsletter", sidebar: true,
+    module: "newsletter-admin", group: "communication", replacesPlugin: "newsletter", sidebar: true,
   });
 }

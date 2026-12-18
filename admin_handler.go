@@ -14,13 +14,15 @@ import (
 //go:embed studio-module.js
 var studioModule string
 
-// serveAdmin serves the plugin pages under /admin/plugins/newsletter:
-// the native studio module, the shared static assets and one HTML page
-// per workspace section (overview, recipients, campaigns, queue). All
-// data flows through the core admin API called from the browser, so
-// the pages stay stateless.
-func serveAdmin(w http.ResponseWriter, r *http.Request) {
+// serveAdmin serves the plugin area under /admin/plugins/newsletter: the
+// API (admin_api.go), the native studio module, the static assets and
+// one HTML page per section. The pages load their data from the API.
+func (b *newsletterBundle) serveAdmin(w http.ResponseWriter, r *http.Request) {
 	path := r.URL.Path
+	if strings.HasPrefix(path, apiPrefix+"/") {
+		b.api.ServeHTTP(w, r)
+		return
+	}
 	if path == "/admin/plugins/newsletter/studio-module.js" {
 		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
@@ -60,6 +62,8 @@ func serveAdmin(w http.ResponseWriter, r *http.Request) {
 		section = "campaigns"
 	case strings.HasPrefix(path, "/admin/plugins/newsletter/queue"):
 		section = "queue"
+	case strings.HasPrefix(path, "/admin/plugins/newsletter/settings"):
+		section = "settings"
 	}
 	tmpl, err := template.ParseFS(newsletteradmin.Files,
 		"templates/layout.html", "templates/"+section+".html")

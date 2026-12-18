@@ -16,7 +16,7 @@ import (
 var bundleBricks embed.FS
 
 // Bricks implements bundle.BrickProvider.
-func (newsletterBundle) Bricks() bundle.BrickSource {
+func (*newsletterBundle) Bricks() bundle.BrickSource {
 	sub, err := fs.Sub(bundleBricks, "bricks")
 	if err != nil {
 		return bundle.BrickSource{}

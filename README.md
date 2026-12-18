@@ -1,122 +1,146 @@
 # TonkaGoNewsletter
 
-Newsletter-Bundle für TonkaGo — eigenständiges Git-Repo wie TonkaGoShop.
-Das Bundle wird als kompiliertes Go-Modul in das Projekt-Binary (Skeleton,
-`cmd/tonkago`) eingebaut und über `tonkago.WithBundle(...)` registriert
-(kompiliertes Bundle, kein dynamisches Laden).
+Newsletter für TonkaGo: Anmeldung mit Double-Opt-in, Empfängerauswahl,
+geplante Kampagnen und ein gedrosselter Versand, der Spam-Listen vermeidet.
 
-## Dokumentation
+Das Bundle wird als Go-Modul in das Projekt-Binary eingebaut. Der Core
+verschickt nur einzelne Mails, alles rund um Newsletter liegt hier.
 
-- [E-Mail-Templates](docs/email-templates.md): Aufbau einer Newsletter-Vorlage
-  mit Beispiel, Platzhaltern und den Regeln des Versands (Abmeldelink,
-  absolute Links).
+## Funktionen
 
-## Stand
+- **Anmeldung:** Der Brick `newsletter-signup` enthält Formular und Logik.
+  Wer sich anmeldet, bestätigt über einen Link, erst danach gilt die
+  Einwilligung. Eigene Formulare nutzen `c.Newsletter.Subscribe`.
+- **Empfänger:** Objekte einer Klasse mit E-Mail-Feld, bei Bedarf gefiltert.
+  Die Vorschau zeigt Empfänger, Dubletten und Ausgeschlossene. Ohne bestätigte
+  Einwilligung bekommt niemand eine Mail.
+- **Kampagnen:** sofort starten oder auf einen Zeitpunkt planen, pausieren,
+  fortsetzen, neu planen, Planung aufheben, abbrechen.
+- **Versand:** einzeln und in gleichmässigem Abstand, mit Stundenlimit,
+  Tageslimit, Versandfenster und Pause bei Fehlern.
+- **Abmeldung:** Link in jeder Mail und Abmeldeknopf der Mailprogramme
+  (List-Unsubscribe, One-Click nach RFC 8058).
 
-- **Studio:** Ein Newsletter-Arbeitsbereich enthält die Untertabs
-  Übersicht, Empfänger, Kampagnen und Warteschlange. Das Bundle liefert
-  das native Studio-Modul; die bestehenden Statusseiten bleiben im Iframe
-  und über ihre bisherigen Routen erreichbar. Die Untertabs nutzen dieselbe
-  Symbolnavigation wie Dokumente, mit Text beim aktiven Tab. Falls das Modul nicht lädt,
-  bleibt die bisherige Iframe-Navigation verfügbar. Ein eigener
-  Sidebar-Button öffnet den Newsletter direkt, auch beim Iframe-Rückfall.
-- **Signup-Brick** (`bricks/newsletter-signup`): Das Formular
-  (E-Mail + Einwilligung) wird im Bundle-Binary mitgeliefert und
-  verarbeitet sein Formular selbst über einen Brick-Controller
-  (`brick_controller.go`, `bundle.BrickControllerProvider`): CSRF,
-  Rate-Limit und Body-Limits übernimmt der Core, der Controller prüft
-  E-Mail und Einwilligung und startet die Double-Opt-in-Anmeldung mit
-  der in den Brick-Einstellungen gewählten Bestätigungs-E-Mail
-  (veröffentlichtes E-Mail-Dokument derselben Site). Ein Seiten-
-  Formular-Controller ist nicht nötig; mehrere Signup-Bricks auf einer
-  Seite melden Fehler und Erfolg nur im abgeschickten Brick. Ein
-  Projekt-Ordner `bricks/newsletter-signup` überschreibt das Template.
-- **Manifest** (`manifest.go`): Navigation im Studio unter
-  `/admin/plugins/newsletter`, Route- und Klassenangaben.
-- **Admin-Handler** (`admin_handler.go`): Arbeitsbereich unter
-  `/admin/plugins/newsletter` mit vier funktionsfähigen Iframe-Seiten:
-  Übersicht (Ablauf und Voraussetzungen), Empfänger (Klassen-/Feldauswahl
-  mit Vorschau inklusive Dubletten- und Einwilligungsbericht, Kampagnenstart
-  an den Vorschau-Fingerabdruck gebunden), Kampagnen (Liste je E-Mail-
-  Dokument mit Pause/Fortsetzen) und Warteschlange (Versandhistorie je
-  Kampagne, Retry nur mit bestätigtem Duplikatrisiko). Die Seiten rufen
-  die Core-Admin-API same-origin auf (`admin/static/admin.js`, CSRF aus
-  `/auth/me`).
-- **Klassen** (werden mit `scripts/e2e-newsletter.sh` bzw. im
-  Studio angelegt): Empfänger-/Einwilligungsklassen für
-  projektspezifische Felddefinitionen.
-
-## Roadmap (Übergabe)
-
-Die Newsletter-Mechanik liegt derzeit im Core (Consent-Service mit
-Double-Opt-in, Empfängerauswahl, Kampagnenservice, Warteschlange mit
-eingefrorenen Snapshots + Drosselung, Admin-API). Das Bundle übernimmt sie
-schrittweise, sobald das Bundle-SDK im Core die dafür nötigen
-Erweiterungspunkte liefert (Host-Injection für Datenbank/Mail-Dienste,
-Worker-Lebenszyklus, eigene Migrationen, öffentliche Routen für
-Bestätigung/Abmeldung):
-
-1. Kampagnenverwaltung + Empfängerauswahl in den Admin-Handler des Bundles
-   verschieben (Rechte: `newsletters.manage`, Dokument-/Klassen-/Objektzugriff).
-2. Versand-Worker (Dispatcher, ENV-Drosselung Standard 60/h, Pause bei
-   SMTP-Fehlern, expliziter Retry mit Duplikatwarnung) in den
-   Bundle-Lebenszyklus.
-3. Öffentliche Bestätigungs-/Abmeldungs-Routen in das Bundle.
-4. Core behält danach die generische Infrastruktur: SMTP-Sender, E-Mail-
-   Dokumente, Mail-Log, Einwilligungs-Speicher.
-
-Tests ausschließlich mit isoliertem PostgreSQL und Mailpit (synthetische
-Daten), wie im Skeleton-Workflow.
-
-## Lokale Tests
-
-`scripts/e2e-newsletter.sh` läuft gegen eine lokale Instanz mit Mailpit
-(docker-compose.mailpit.yml) und legt synthetische Testdaten an
-(`e2e-*`-Präfix; die Einwilligungen werden für den lokalen Lauf direkt
-in der Testdatenbank bestätigt, Produktionsdaten bleiben unberührt):
-
-```bash
-TONKAGO_E2E_USER=e2e-admin2 TONKAGO_E2E_PASS=... \\
-  bash scripts/e2e-newsletter.sh
-```
-
-Der Lauf prüft: Anmeldung, Klasse mit E-Mail-Feld, Empfängerobjekte mit
-bestätigten Einwilligungen, E-Mail-Dokument, Vorschau (Dubletten- und
-Ausschluss-Report), Start mit veraltetem Fingerabdruck (409), Start und
-sofortiges Pausieren, Fortsetzen, Versand durch den Dispatcher über
-Mailpit inklusive Abmelde-Link im gerenderten Mail und den Endstatus
-`completed`. Der Dispatcher läuft im Core-Binary und hängt ab von
-`TONKAGO_NEWSLETTER_HOURLY_LIMIT` (Standard 60/h; 0 = aus).
-
-## Umbau auf versionierte Bundles (nach der Beta, wenn die Repos öffentlich sind)
-
-Voraussetzung: TonkaGoNewsletter und TonkaGoShop sind öffentlich und
-getaggt (v0.1.0 existiert bereits).
-
-1. Im Skeleton die zwei Bundle-`replace`-Zeilen entfernen:
-   `replace github.com/TonkaGo/TonkaGoNewsletter => ../TonkaGoNewsletter`
-   `replace github.com/TonkaGo/TonkaGoShop => ../TonkaGoShop`
-2. Versionen pinnen und auflösen:
-   `go get github.com/TonkaGo/TonkaGoNewsletter@v0.1.0 github.com/TonkaGo/TonkaGoShop@v0.1.0`
-   `go mod tidy`
-3. Bauen: `go build -o /var/www/tonkago/bin/tonkago ./cmd/tonkago`
-4. Update-Ablauf danach:
-   `go get -u github.com/TonkaGo/TonkaGoNewsletter && go mod tidy`
-   (der Core bleibt vorerst über `replace ../tonkago` lokal verbunden;
-   für Releases analog taggen.)
-
-## Verwendung (Skeleton)
+## Installation
 
 ```go
 import newsletter "github.com/TonkaGo/TonkaGoNewsletter"
 
 tonkago.Run(os.Args[1:], os.Stdout,
-    tonkago.WithBundle(newsletter.Bundle()),
+	tonkago.WithBundle(newsletter.Bundle()),
 )
 ```
 
-`go.mod` des Projekts: `replace github.com/TonkaGo/TonkaGoNewsletter => ../TonkaGoNewsletter`
-(lokal; für Releases ersetzt durch die Version).
+Lokal neben dem Projekt in `go.mod`:
+`replace github.com/TonkaGo/TonkaGoNewsletter => ../TonkaGoNewsletter`
+
+Die Migrationen laufen beim Start. Danach steht **Newsletter** im Studio unter
+**Kommunikation**. Nötig ist das Recht „Newsletter verwalten“
+(`newsletters.manage`).
+
+| Voraussetzung | Warum |
+|---|---|
+| `TONKAGO_SMTP_*` | Versand |
+| Hauptdomain der Website | steht in Bestätigungs- und Abmeldelinks |
+| `TONKAGO_PUBLIC_SCHEME` | Protokoll der Links, Standard `https`, lokal `http` |
+| `TONKAGO_NEWSLETTER_HOURLY_LIMIT` | Standard für das Stundenlimit (60); `0` schaltet den Versand ab |
+
+## Eine Kampagne verschicken
+
+1. E-Mail-Dokument anlegen, Betreff und Absender setzen, veröffentlichen
+   ([E-Mail-Templates](docs/email-templates.md)).
+2. Im Tab **Empfänger** Dokument, Klasse und E-Mail-Feld wählen, Vorschau laden.
+3. **Sofort** oder **Zu einem Zeitpunkt** wählen und starten.
+4. Im Tab **Kampagnen** den Fortschritt verfolgen, in der **Warteschlange**
+   jede einzelne Mail.
+
+Inhalt und Empfänger werden beim Anlegen festgehalten. Spätere Änderungen am
+Dokument wirken nicht mehr, neue Abonnenten kommen nicht dazu. Die Einwilligung
+wird vor jeder Mail noch einmal geprüft.
+
+| Status | Bedeutung |
+|---|---|
+| geplant | startet zum gewählten Zeitpunkt von selbst |
+| läuft | die Mails gehen nacheinander hinaus |
+| pausiert | von Hand, nach aufgehobener Planung oder nach Fehlern |
+| abgeschlossen | keine Mail mehr offen |
+| abgebrochen | offene Mails verworfen, endgültig |
+
+Eine unterbrochene oder unklare Mail wird nie von selbst wiederholt, sie könnte
+schon angekommen sein. „Erneut senden“ verlangt deshalb eine Bestätigung.
+
+## Nicht im Spam landen
+
+Der Tab **Versand** steuert das Tempo für alle Kampagnen zusammen:
+
+| Einstellung | Standard | Wirkung |
+|---|---|---|
+| Mails pro Stunde | 60 | eine Mail pro Minute, nie ein Stoss |
+| Mails in 24 Stunden | kein Limit | hält an, bis wieder Platz ist |
+| Versandfenster, Wochentage, Zeitzone | immer | ausserhalb warten die Mails |
+| Fehler in Folge | 3 | danach pausiert die Kampagne |
+
+Ausserdem nötig, aber ausserhalb von TonkaGo:
+
+- **SPF, DKIM und DMARC** für die Absenderdomain einrichten.
+- Mit einer neuen Absenderadresse langsam beginnen, zum Beispiel 50 Mails pro
+  Stunde und 500 pro Tag, und über Wochen steigern.
+- Unter den Limits des Mailanbieters bleiben.
+
+Das Tempo gilt auch bei mehreren Server-Instanzen nur einmal, sie teilen sich
+die Sperre in der Datenbank.
+
+## Ereignisse
+
+Das Bundle meldet jeden Statuswechsel auf dem Event-Bus, zum Beispiel für
+Automationen im KI-Studio: `newsletter.confirmed`, `newsletter.unsubscribed`
+und `newsletter.campaign.scheduled`, `.started`, `.paused`, `.resumed`,
+`.completed`, `.cancelled`, `.failed`.
+
+Daten der Kampagnen-Events: `campaign_id`, `site_id`, `document_id`, `status`,
+`subject`, `recipients`, `sent`, `failed`, bei Pausen `reason`, bei geplanten
+`scheduled_at`. E-Mail-Adressen sind nie enthalten.
+
+## Admin-API
+
+Unter `/admin/plugins/newsletter/api`, mit Studio-Session und CSRF-Token. Wer
+eine Kampagne öffnet, muss alle ihre Empfängerobjekte sehen dürfen.
+
+| Aufruf | Zweck |
+|---|---|
+| `GET /documents` | E-Mail-Dokumente |
+| `POST /preview` | Empfänger prüfen, liefert den `fingerprint` |
+| `GET /campaigns`, `POST /campaigns` | auflisten, anlegen (`fingerprint`, optional `send_at`) |
+| `GET /campaigns/{id}` | Kampagne mit allen Mails |
+| `POST /campaigns/{id}/{action}` | `pause`, `resume`, `schedule` (`send_at`), `unschedule`, `cancel` |
+| `POST /campaigns/{id}/deliveries/{delivery}/retry` | erneut senden (`acknowledge_duplicate`) |
+| `GET /settings`, `PUT /settings` | Versandtempo und Zustand der Warteschlange |
+
+## Aufbau
+
+| Datei | Inhalt |
+|---|---|
+| `manifest.go` | Bundle, Navigation, Rechte, Cron-Job |
+| `campaigns.go` | Vorschau, Start, Statuswechsel |
+| `dispatcher.go` | Versandlauf `newsletter:dispatch`, alle 10 Sekunden |
+| `consent.go`, `links.go` | Anmeldung, Bestätigung, Abmeldung (`/b/newsletter/…`) |
+| `settings.go` | Limits und Versandfenster |
+| `store.go`, `store_queue.go`, `migrations/` | Datenbank |
+| `admin_api.go`, `admin/`, `studio-module.js` | API und Oberfläche |
+
+Jede Kampagne hat zusätzlich ein Objekt der Klasse `newsletter_campaign` mit
+Status und Empfängern. Massgebend sind die Tabellen.
+
+## Tests
+
+```bash
+go test ./...                                  # ohne Datenbank
+TEST_DATABASE_URL=postgres://… go test ./...   # mit Wegwerf-Datenbanken
+bash scripts/e2e-newsletter.sh                 # gegen eine lokale Instanz mit Mailpit
+```
+
+Das E2E-Skript schreibt Testdaten (`e2e-*`) in die Instanz, also nur lokal
+verwenden. Variablen stehen am Anfang des Skripts.
 
 ## Lizenz
 

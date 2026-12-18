@@ -2,19 +2,19 @@
 <section class="studio-card">
   <header><span class="material-symbol" aria-hidden="true">route</span><h2>Ablauf</h2></header>
   <ol class="steps">
-    <li><strong>E-Mail-Dokument</strong> anlegen und veröffentlichen (Dokumenttyp „E-Mail", Vorlage <code>site/emails/newsletter.html</code>, Betreff und Absender gesetzt). Die Dokument-ID steht in der Studio-URL des Editors.</li>
-    <li><strong>Empfänger</strong> im Tab „Empfänger" auswählen: Objektklasse mit E-Mail-Feld, optional JSON-Filter. Nur Objekte mit bestätigter Einwilligung derselben Site werden versendet.</li>
-    <li><strong>Kampagne starten</strong>: die Vorschau friert jeden Empfänger samt Abmeldelink ein; danach ändert der Versand den Inhalt nicht mehr.</li>
-    <li><strong>Warteschlange</strong> beobachten: der Dispatcher sendet im Hintergrund mit Drosselung (Standard 60 Mails pro Stunde). Pausen, Fortsetzen und Retry gibt es in den Kampagnen.</li>
+    <li><strong>E-Mail-Dokument</strong> anlegen und veröffentlichen (Dokumenttyp „E-Mail“, z. B. mit der Vorlage <code>site/emails/newsletter.html</code>, Betreff und Absender gesetzt).</li>
+    <li><strong>Empfänger</strong> auswählen: Objektklasse mit E-Mail-Feld, bei Bedarf mit Filter. Die Vorschau zeigt, wer die Mail bekommt und wer nicht.</li>
+    <li><strong>Starten oder planen</strong>: sofort oder zu einem Zeitpunkt. Inhalt und Empfänger sind ab dann festgehalten.</li>
+    <li><strong>Kampagnen</strong> verfolgen: pausieren, fortsetzen, neu planen oder abbrechen. Unter „Warteschlange“ siehst du jede einzelne Mail.</li>
   </ol>
 </section>
 <section class="studio-card">
   <header><span class="material-symbol" aria-hidden="true">checklist</span><h2>Voraussetzungen</h2></header>
   <ul class="steps">
-    <li>SMTP ist konfiguriert (<code>TONKAGO_SMTP_*</code>); ohne SMTP startet keine Kampagne.</li>
-    <li>Die Site des E-Mail-Dokuments braucht eine Hauptdomain für die Abmeldelinks.</li>
-    <li>Empfängerobjekte brauchen eine bestätigte Einwilligung (<code>newsletter_consents</code> per Anmeldeformular mit Double-Opt-in).</li>
-    <li>Recht <code>newsletters.manage</code> (Administratoren haben es automatisch).</li>
+    <li>SMTP ist konfiguriert (<code>TONKAGO_SMTP_*</code>).</li>
+    <li>Die Website des E-Mail-Dokuments hat eine Hauptdomain, sie steht in den Abmeldelinks.</li>
+    <li>Die Empfänger haben ihre Anmeldung bestätigt (Brick „Newsletter-Anmeldung“ oder ein eigenes Formular).</li>
+    <li>Das Versandtempo passt zu deinem Mailanbieter (Tab „Versand“).</li>
   </ul>
 </section>
 {{ end }}
