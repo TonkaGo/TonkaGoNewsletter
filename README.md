@@ -120,4 +120,4 @@ tonkago.Run(os.Args[1:], os.Stdout,
 
 ## Lizenz
 
-MIT — siehe LICENSE.
+PolyForm Shield 1.0.0 – siehe [LICENSE](LICENSE). Der Name "TonkaGo" ist Marke, siehe [TRADEMARK.md](TRADEMARK.md).
