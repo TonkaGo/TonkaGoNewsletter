@@ -95,11 +95,23 @@ func (s store) Stats(ctx context.Context) (sendStats, error) {
 // RequestConsent stores a pending consent; false when the address is
 // already confirmed or was asked within the last 15 minutes.
 func (s store) RequestConsent(ctx context.Context, siteID int64, email, consentText string, digest []byte, lifetime time.Duration) (bool, error) {
-	// The cooldown limits confirmation mails per address and site,
-	// whatever the client address is.
-	return s.consentChange(ctx, `WITH consent AS (
+	// The cooldown limits confirmation mails per mailbox and site,
+	// whatever the client address is. Mail servers ignore the case of an
+	// address, so anna@ and Anna@ count as one mailbox; the lock keeps
+	// parallel requests for it in line.
+	created := false
+	err := s.inTx(ctx, func(tx pgx.Tx) error {
+		if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended('newsletter-consent:' || $1::bigint || ':' || lower($2::text), 0))`, siteID, email); err != nil {
+			return fmt.Errorf("lock newsletter address: %w", err)
+		}
+		var err error
+		created, err = consentChange(ctx, tx, `WITH consent AS (
 			INSERT INTO newsletter_consents (site_id, email, status, consent_text, confirmation_digest, confirmation_expires_at)
-			VALUES ($1, $2, 'pending', $3, $4, now() + make_interval(secs => $5::int))
+			SELECT $1::bigint, $2::text, 'pending', $3::text, $4::bytea, now() + make_interval(secs => $5::int)
+			WHERE NOT EXISTS (
+				SELECT 1 FROM newsletter_consents AS other
+				WHERE other.site_id = $1 AND lower(other.email) = lower($2::text) AND other.email <> $2
+					AND (other.status = 'confirmed' OR other.updated_at >= now() - interval '15 minutes'))
 			ON CONFLICT (site_id, email) DO UPDATE SET
 				status = 'pending', consent_text = EXCLUDED.consent_text,
 				confirmation_digest = EXCLUDED.confirmation_digest,
@@ -109,11 +121,14 @@ func (s store) RequestConsent(ctx context.Context, siteID int64, email, consentT
 				AND newsletter_consents.updated_at < now() - interval '15 minutes'
 			RETURNING id, consent_text
 		)`, "requested", siteID, email, consentText, digest, int(lifetime.Seconds()))
+		return err
+	})
+	return created && err == nil, err
 }
 
 // Confirm redeems a confirmation token.
 func (s store) Confirm(ctx context.Context, digest []byte) (bool, error) {
-	return s.consentChange(ctx, `WITH consent AS (
+	return consentChange(ctx, s.db, `WITH consent AS (
 			UPDATE newsletter_consents SET status = 'confirmed', confirmation_digest = NULL,
 				confirmation_expires_at = NULL, confirmed_at = now(), updated_at = now()
 			WHERE confirmation_digest = $1 AND status = 'pending' AND confirmation_expires_at > now()
@@ -123,7 +138,7 @@ func (s store) Confirm(ctx context.Context, digest []byte) (bool, error) {
 
 // Unsubscribe redeems an unsubscribe token.
 func (s store) Unsubscribe(ctx context.Context, digest []byte) (bool, error) {
-	return s.consentChange(ctx, `WITH consent AS (
+	return consentChange(ctx, s.db, `WITH consent AS (
 			UPDATE newsletter_consents SET status = 'unsubscribed', confirmation_digest = NULL,
 				confirmation_expires_at = NULL, updated_at = now()
 			WHERE id = (SELECT consent_id FROM newsletter_unsubscribe_tokens WHERE digest = $1) AND status <> 'unsubscribed'
@@ -133,9 +148,9 @@ func (s store) Unsubscribe(ctx context.Context, digest []byte) (bool, error) {
 
 // consentChange runs one consent update, records it in the history and
 // drops the unsubscribe tokens of the former state.
-func (s store) consentChange(ctx context.Context, update, event string, args ...any) (bool, error) {
+func consentChange(ctx context.Context, db querier, update, event string, args ...any) (bool, error) {
 	var id int64
-	err := s.db.QueryRow(ctx, update+`, cleanup AS (
+	err := db.QueryRow(ctx, update+`, cleanup AS (
 			DELETE FROM newsletter_unsubscribe_tokens WHERE consent_id IN (SELECT id FROM consent)
 		), history AS (
 			INSERT INTO newsletter_consent_events (consent_id, event, consent_text)

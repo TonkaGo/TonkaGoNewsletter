@@ -26,6 +26,7 @@ import (
 
 // testHost is a core host on a real database; mails are recorded.
 type testHost struct {
+	sendMail func() error // result of SendMail, nil = success
 	bundle.Host
 	t        *testing.T
 	pool     *pgxpool.Pool
@@ -70,8 +71,12 @@ func (h *testHost) UpdateObject(ctx context.Context, _ bundle.Access, id int64, 
 	return err
 }
 func (h *testHost) SendMail(_ context.Context, message site.EmailMessage) (site.EmailReceipt, error) {
+	var err error
+	if h.sendMail != nil {
+		err = h.sendMail()
+	}
 	h.messages = append(h.messages, message)
-	return site.EmailReceipt{}, nil
+	return site.EmailReceipt{}, err
 }
 func (h *testHost) MailStatus(context.Context) (bundle.MailStatus, error) { return h.status, nil }
 func (h *testHost) MailDocument(_ context.Context, _ bundle.Access, id int64) (*bundle.MailDocument, error) {
@@ -499,6 +504,13 @@ func TestDoubleOptInAndUnsubscribe(t *testing.T) {
 	}
 	subscribe()
 	subscribe() // cooldown: no second mail
+	// The same mailbox in another spelling.
+	for _, variant := range []string{"carla@example.test", "CARLA@example.test"} {
+		if err := f.bundle.NewsletterSubscriber(1).Subscribe(ctx, site.NewsletterSubscription{Email: variant, ConsentText: "Ja", ConfirmationDocumentID: f.document.ID}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	f.service.confirmations.Wait()
 	if len(f.messages) != 1 || f.messages[0].Recipients[0] != "Carla@example.test" {
 		t.Fatalf("messages = %+v", f.messages)
 	}
@@ -557,6 +569,23 @@ func TestDoubleOptInAndUnsubscribe(t *testing.T) {
 	f.status.DebugRedirect = []string{"debug@example.test"}
 	if err := f.bundle.NewsletterSubscriber(1).Subscribe(ctx, site.NewsletterSubscription{Email: "x@example.test", ConsentText: "Ja", ConfirmationDocumentID: f.document.ID}); !errors.Is(err, bundle.ErrInvalid) {
 		t.Fatalf("debug redirect = %v", err)
+	}
+}
+
+// The answer of the signup form is the same whether the mail goes out or
+// not: it neither waits for the mail nor reports its errors.
+func TestSignupDoesNotWaitForTheMail(t *testing.T) {
+	f := newFixture(t)
+	release := make(chan struct{})
+	f.sendMail = func() error {
+		<-release
+		return errors.New("smtp down")
+	}
+	err := f.bundle.NewsletterSubscriber(1).Subscribe(t.Context(), site.NewsletterSubscription{Email: "new@example.test", ConsentText: "Ja", ConfirmationDocumentID: f.document.ID})
+	close(release)
+	f.service.confirmations.Wait()
+	if err != nil || len(f.messages) != 1 {
+		t.Fatalf("subscribe = %v, %d mails", err, len(f.messages))
 	}
 }
 

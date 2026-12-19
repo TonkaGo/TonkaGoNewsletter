@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"sync"
 	"time"
 
 	"github.com/tonkago/tonkago/bundle"
@@ -40,6 +41,10 @@ type service struct {
 	store store
 	// defaultLimit is the operator's hourly limit (0 = sending is off).
 	defaultLimit int
+	// confirmations are the double opt-in mails that are being sent;
+	// confirmationSlots bounds how many go out at once.
+	confirmations     sync.WaitGroup
+	confirmationSlots chan struct{}
 }
 
 func newService(host bundle.Host) (*service, error) {
@@ -47,7 +52,7 @@ func newService(host bundle.Host) (*service, error) {
 	if !ok || full.DB() == nil {
 		return nil, errNoHost
 	}
-	return &service{host: full, store: store{db: full.DB()}, defaultLimit: envHourlyLimit()}, nil
+	return &service{host: full, store: store{db: full.DB()}, defaultLimit: envHourlyLimit(), confirmationSlots: make(chan struct{}, 4)}, nil
 }
 
 // may checks a path right; a missing right is ErrForbidden.

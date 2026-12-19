@@ -3,7 +3,6 @@ package tonkagonewsletter
 import (
 	"context"
 	"errors"
-	"fmt"
 	"html/template"
 	"log/slog"
 	"maps"
@@ -30,7 +29,8 @@ type subscriber struct {
 // Subscribe stores a pending consent and sends the confirmation mail
 // (double opt-in). An address that is already confirmed, or was asked
 // within the last 15 minutes, gets no mail and no error: the form must
-// not reveal who is subscribed.
+// not reveal who is subscribed. For the same reason the mail goes out
+// after the answer: neither its duration nor its errors may differ.
 func (s subscriber) Subscribe(ctx context.Context, input site.NewsletterSubscription) error {
 	email, err := normalizeAddress(input.Email)
 	if err != nil {
@@ -84,9 +84,16 @@ func (s subscriber) Subscribe(ctx context.Context, input site.NewsletterSubscrip
 		data = map[string]any{}
 	}
 	data["ConfirmationURL"] = link
-	if _, err := host.SendMail(ctx, site.EmailMessage{DocumentID: document.ID, Recipients: []string{email}, Data: data}); err != nil {
-		return fmt.Errorf("send newsletter confirmation: %w", err)
-	}
+	message := site.EmailMessage{DocumentID: document.ID, Recipients: []string{email}, Data: data}
+	s.service.confirmations.Go(func() {
+		s.service.confirmationSlots <- struct{}{}
+		defer func() { <-s.service.confirmationSlots }()
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), sendTimeout)
+		defer cancel()
+		if _, err := host.SendMail(ctx, message); err != nil {
+			slog.ErrorContext(ctx, "newsletter confirmation mail failed", "document", message.DocumentID, "err", err)
+		}
+	})
 	return nil
 }
 
