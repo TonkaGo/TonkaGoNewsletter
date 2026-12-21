@@ -1,26 +1,26 @@
-# Newsletter-E-Mail-Templates
+# Newsletter e-mail templates
 
-Ein Newsletter ist ein E-Mail-Dokument mit einer Vorlage unter
-`site/emails/<name>.html`. Die Vorlage bestimmt das Aussehen, der Inhalt
-kommt aus den Editables des Dokuments. Dieses Dokument zeigt den Aufbau an
-einem Beispiel, erklärt alle Platzhalter und die Regeln, die der Versand
-prüft.
+A newsletter is an e-mail document with a template under
+`site/emails/<name>.html`. The template decides how it looks, the content
+comes from the editables of the document. This page shows the structure with
+an example and explains all placeholders and the rules that sending checks.
 
-## Aufbau in einem Satz
+## The structure in one sentence
 
-Das Dokument liefert die Editables (z. B. Text, Bild, Button), die Vorlage
-ordnet sie an, und der Versand setzt pro Empfänger die Platzhalter ein.
+The document provides the editables (for example text and links), the
+template arranges them, and sending fills in the placeholders for every
+recipient.
 
-## Die Vorlage (Beispiel)
+## The template (example)
 
-Die Datei liegt unter `templates/site/emails/newsletter-monatlich.html`.
-Sie ist ein vollständiges HTML-Dokument mit Go-Template-Syntax und darf die
-Inky-Tags (`<container>`, `<row>`, `<columns>`) verwenden; sie werden vor
-dem Versand in HTML umgewandelt.
+The file is `templates/site/emails/newsletter-monthly.html`. It is a
+complete HTML document with Go template syntax and may use the Inky tags
+(`<container>`, `<row>`, `<columns>`); they are converted to HTML before
+sending.
 
 ```html
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <title>{{ .Subject }}</title>
@@ -29,18 +29,18 @@ dem Versand in HTML umgewandelt.
   <container>
     <row>
       <columns>
+        <img src="https://www.example.com/static/newsletter-header.jpg" alt="" width="600">
         <h1 style="font-size:22px;">{{ .SiteName }}</h1>
-        <p>Hallo {{ with .Data.Object.vorname }}{{ . }}{{ else }}liebe Leserin, lieber Leser{{ end }},</p>
-        {{ .Doc.Editable.Wysiwyg "inhalt" (dict "placeholder" "Newsletter-Text …") }}
-        {{ .Doc.Editable.Image "titelbild" (dict "thumbnail" "teaser") }}
-        <p><a href="https://www.beispiel.ch/aktionen">Zu den Aktionen</a></p>
+        <p>Hello {{ with .Data.Object.first_name }}{{ . }}{{ else }}dear reader{{ end }},</p>
+        {{ .Doc.Editable.Wysiwyg "content" (dict "placeholder" "Newsletter text …") }}
+        <p><a href="https://www.example.com/offers">See the offers</a></p>
       </columns>
     </row>
     <row>
       <columns>
         <p style="font-size:12px;color:#666;">
-          Sie erhalten diese E-Mail, weil Sie sich angemeldet haben.
-          <a href="{{ .Data.UnsubscribeURL }}">Newsletter abbestellen</a>
+          You receive this e-mail because you signed up for it.
+          <a href="{{ .Data.UnsubscribeURL }}">Unsubscribe</a>
         </p>
       </columns>
     </row>
@@ -49,50 +49,55 @@ dem Versand in HTML umgewandelt.
 </html>
 ```
 
-## Platzhalter
+## Placeholders
 
-| Platzhalter | Bedeutung |
+| Placeholder | Meaning |
 |---|---|
-| `{{ .Subject }}` | Betreff des E-Mail-Dokuments |
-| `{{ .SiteName }}` | Name der Website (Einstellung `site_name`) |
-| `{{ .Data.Email }}` | Empfängeradresse |
-| `{{ .Data.Object.<feld> }}` | Felder des Empfängerobjekts, z. B. `vorname`. Der Feldname ist der Schlüssel der Empfänger-Klasse. Fehlt das Feld, bleibt die Ausgabe leer. |
-| `{{ .Data.UnsubscribeURL }}` | Abmeldelink dieses Empfängers. Pflicht, siehe Regeln. |
-| `{{ .Doc.Editable.Wysiwyg "name" }}` | Formatierter Text aus dem Dokument (Editable `name`) |
-| `{{ .Doc.Editable.Image "name" (dict "thumbnail" "teaser") }}` | Bild aus dem Dokument mit Vorschaubild `teaser` |
-| `{{ .Doc.Editable.Link "name" }}` | Link-Feld (Ziel wird beim Speichern als absolute URL gesetzt) |
+| `{{ .Subject }}` | Subject of the e-mail document |
+| `{{ .SiteName }}` | Name of the site (setting `site_name`) |
+| `{{ .Data.Email }}` | Address of the recipient |
+| `{{ .Data.Object.<field> }}` | Fields of the recipient object, for example `first_name`. The field name is the key in the recipient class. If the field is missing, the output stays empty. |
+| `{{ .Data.UnsubscribeURL }}` | Unsubscribe link of this recipient. Required, see the rules. |
+| `{{ .Doc.Editable.Wysiwyg "name" }}` | Formatted text from the document (editable `name`) |
+| `{{ .Doc.Editable.Link "name" }}` | Link field. Enter the target as `https://…`, see the rules. |
+| `{{ .Doc.Editable.Image "name" }}` | Image from the document. It outputs the relative address of the asset, which sending rejects, see the rules. |
 
-Die Editable-Namen (`inhalt`, `titelbild`) legst du in der Vorlage fest. Sie
-erscheinen im Studio als Felder des E-Mail-Dokuments.
+You choose the names of the editables (`content`) in the template. They
+appear in the studio as fields of the e-mail document.
 
-## Regeln, die der Versand prüft
+## Rules that sending checks
 
-- **Genau ein Abmeldelink** mit `{{ .Data.UnsubscribeURL }}`. Ohne ihn wird
-  der Versand abgelehnt, weil Abmeldungen sonst nicht funktionieren.
-- **Absolute Links.** Relative Adressen wie `/aktionen` funktionieren in
-  E-Mails nicht. Links im Editor-Feld werden automatisch absolut gesetzt;
-  feste Links im Template schreibst du als `https://…`.
-- **Keine Skripte.** `<script>`, Event-Attribute und `javascript:`-Links
-  werden nicht ausgeliefert.
-- **Jeder Empfänger bekommt sein eigenes HTML**, daher die Platzhalter
-  pro Empfänger. Die Vorschau im Studio zeigt die Ausgabe für einen
-  Beispiel-Empfänger.
+- **Exactly one unsubscribe link** with `{{ .Data.UnsubscribeURL }}`.
+  Without it the campaign is refused, because unsubscribing would not work.
+- **Absolute addresses.** Every `<a href>` and `<img src>` needs an address
+  with `https://` or `http://`; links may also be `mailto:`, `tel:` or
+  `#anchor`. Relative addresses such as `/offers`, links to internal
+  documents and images from the assets are not converted: sending stops with
+  an error. This also applies to links in the text of the editor. Put images
+  into the template with their full address.
+- **No scripts.** `<script>`, event attributes and `javascript:` links are
+  removed from the text of the editor. Do not write any into the template
+  either: it is sent as it is.
+- **Every recipient gets their own HTML**, which is why the placeholders
+  exist. The preview in the studio and the test mail have no recipient:
+  everything under `.Data` is empty there, including the unsubscribe link.
 
-## Vorgehen
+## Steps
 
-1. Vorlage als Datei unter `templates/site/emails/` anlegen (Name
-   frei wählbar, Endung `.html`).
-2. Im Studio ein E-Mail-Dokument anlegen und diese Vorlage wählen.
-3. Editables füllen, Betreff setzen.
-4. Vorschau öffnen und den Abmeldelink prüfen.
-5. Test an ein Postfach senden (z. B. Mailpit in der Entwicklung) und
-   Darstellung in mehreren Clients ansehen.
-6. Kampagne im Newsletter-Arbeitsbereich starten. Der Versand gleicht
-   die Vorschau mit dem Startzeitpunkt ab.
+1. Create the template as a file under `templates/site/emails/` (any name,
+   ending in `.html`).
+2. Create an e-mail document in the studio and choose this template.
+3. Fill in the editables, set the subject.
+4. Open the preview and check the layout.
+5. Send a test to a mailbox (for example Mailpit during development) and
+   look at the result in several mail clients.
+6. Publish the document and start the campaign in the newsletter workspace.
+   The unsubscribe link is checked for every recipient at this point. If the
+   recipients have changed since the preview, the start is refused and the
+   preview has to be loaded again.
 
-## Eigene Felder im Empfänger
+## Your own recipient fields
 
-`.Data.Object.<feld>` greift auf die Felder der Empfänger-Klasse zu. Neue
-Felder legst du im Studio in der Klasse an, dann stehen sie im Template
-zur Verfügung. Namen wie `vorname` müssen mit dem Klassenfeld
-übereinstimmen.
+`.Data.Object.<field>` reads the fields of the recipient class. Add new
+fields to the class in the studio, and they are available in the template.
+Names such as `first_name` must match the field in the class.

@@ -1,25 +1,31 @@
 # TonkaGoNewsletter
 
-Newsletter für TonkaGo: Anmeldung mit Double-Opt-in, Empfängerauswahl,
-geplante Kampagnen und ein gedrosselter Versand, der Spam-Listen vermeidet.
+Newsletters for TonkaGo: signup with double opt-in, recipient selection, scheduled
+campaigns, and throttled sending that stays off spam lists.
 
-Das Bundle wird als Go-Modul in das Projekt-Binary eingebaut. Der Core
-verschickt nur einzelne Mails, alles rund um Newsletter liegt hier.
+The bundle is compiled into the project binary as a Go module. The core only sends
+single mails; everything about newsletters lives here.
 
-## Funktionen
+The pages of the bundle in the studio are in German. This readme names the labels as
+they appear there, with the English meaning in brackets.
 
-- **Anmeldung:** Der Brick `newsletter-signup` enthält Formular und Logik.
-  Wer sich anmeldet, bestätigt über einen Link, erst danach gilt die
-  Einwilligung. Eigene Formulare nutzen `c.Newsletter.Subscribe`.
-- **Empfänger:** Objekte einer Klasse mit E-Mail-Feld, bei Bedarf gefiltert.
-  Die Vorschau zeigt Empfänger, Dubletten und Ausgeschlossene. Ohne bestätigte
-  Einwilligung bekommt niemand eine Mail.
-- **Kampagnen:** sofort starten oder auf einen Zeitpunkt planen, pausieren,
-  fortsetzen, neu planen, Planung aufheben, abbrechen.
-- **Versand:** einzeln und in gleichmässigem Abstand, mit Stundenlimit,
-  Tageslimit, Versandfenster und Pause bei Fehlern.
-- **Abmeldung:** Link in jeder Mail und Abmeldeknopf der Mailprogramme
-  (List-Unsubscribe, One-Click nach RFC 8058).
+## Features
+
+- **Signup:** the brick `newsletter-signup` contains the form and its logic. Whoever
+  signs up confirms through a link that works for 48 hours; only then does the consent
+  count. One mailbox gets at most one confirmation mail in 15 minutes, whatever the
+  spelling of the address. The form answers the same way for every address and does not
+  wait for the mail, so it does not reveal who is subscribed. Mail errors are in the
+  log. Your own forms use `c.Newsletter.Subscribe`.
+- **Recipients:** objects of a class with an e-mail field, filtered if needed. The
+  preview shows recipients, duplicates and excluded objects. Nobody gets a mail without
+  a confirmed consent.
+- **Campaigns:** start now or schedule for a time, pause, resume, reschedule,
+  unschedule, cancel.
+- **Sending:** one by one at an even pace, with an hourly limit, a daily limit, a
+  sending window, and a pause after errors.
+- **Unsubscribing:** a link in every mail and the unsubscribe button of mail programs
+  (List-Unsubscribe, one-click as in RFC 8058).
 
 ## Installation
 
@@ -31,118 +37,129 @@ tonkago.Run(os.Args[1:], os.Stdout,
 )
 ```
 
-Lokal neben dem Projekt in `go.mod`:
+For a local checkout next to the project, in `go.mod`:
 `replace github.com/TonkaGo/TonkaGoNewsletter => ../TonkaGoNewsletter`
 
-Die Migrationen laufen beim Start. Danach steht **Newsletter** im Studio unter
-**Kommunikation**. Nötig ist das Recht „Newsletter verwalten“
-(`newsletters.manage`).
+The migrations run at startup. After that **Newsletter** appears in the studio under
+**Communication**. It needs the right "Newsletter verwalten" (manage newsletters,
+`newsletters.manage`).
 
-| Voraussetzung | Warum |
+| Requirement | Why |
 |---|---|
-| `TONKAGO_SMTP_*` | Versand |
-| Hauptdomain der Website | steht in Bestätigungs- und Abmeldelinks |
-| `TONKAGO_PUBLIC_SCHEME` | Protokoll der Links, Standard `https`, lokal `http` |
-| `TONKAGO_NEWSLETTER_HOURLY_LIMIT` | Standard für das Stundenlimit (60); `0` schaltet den Versand ab |
+| `TONKAGO_SMTP_*` | sending |
+| Main domain of the site | used in the confirmation and unsubscribe links |
+| `TONKAGO_PUBLIC_SCHEME` | protocol of the links, default `https`, locally `http` |
+| `TONKAGO_NEWSLETTER_HOURLY_LIMIT` | default of the hourly limit (60); `0` turns sending off |
 
-## Eine Kampagne verschicken
+## Sending a campaign
 
-1. E-Mail-Dokument anlegen, Betreff und Absender setzen, veröffentlichen
-   ([E-Mail-Templates](docs/email-templates.md)).
-2. Im Tab **Empfänger** Dokument, Klasse und E-Mail-Feld wählen, Vorschau laden.
-3. **Sofort** oder **Zu einem Zeitpunkt** wählen und starten.
-4. Im Tab **Kampagnen** den Fortschritt verfolgen, in der **Warteschlange**
-   jede einzelne Mail.
+1. Create an e-mail document, set subject and sender, publish it
+   ([e-mail templates](docs/email-templates.md)).
+2. In the tab **Empfänger** (recipients), choose document, class and e-mail field, and
+   load the preview.
+3. Choose **Sofort** (now) or **Zu einem Zeitpunkt** (at a given time) and start.
+4. Follow the progress in the tab **Kampagnen** (campaigns), and every single mail in
+   the **Warteschlange** (queue).
 
-Inhalt und Empfänger werden beim Anlegen festgehalten. Spätere Änderungen am
-Dokument wirken nicht mehr, neue Abonnenten kommen nicht dazu. Die Einwilligung
-wird vor jeder Mail noch einmal geprüft.
+Content and recipients are fixed when the campaign is created. Later changes to the
+document have no effect, and new subscribers are not added. The consent is checked
+again before every mail.
 
-| Status | Bedeutung |
+| Status | Meaning |
 |---|---|
-| geplant | startet zum gewählten Zeitpunkt von selbst |
-| läuft | die Mails gehen nacheinander hinaus |
-| pausiert | von Hand, nach aufgehobener Planung oder nach Fehlern |
-| abgeschlossen | keine Mail mehr offen |
-| abgebrochen | offene Mails verworfen, endgültig |
+| geplant (scheduled) | starts by itself at the chosen time |
+| läuft (running) | the mails go out one after the other |
+| pausiert (paused) | by hand, after unscheduling, or after errors |
+| abgeschlossen (completed) | no mail is left |
+| abgebrochen (cancelled) | open mails are discarded, final |
 
-Eine unterbrochene oder unklare Mail wird nie von selbst wiederholt, sie könnte
-schon angekommen sein. „Erneut senden“ verlangt deshalb eine Bestätigung.
+A mail that was interrupted or has an unclear result is never repeated automatically,
+because it may have arrived already. "Erneut senden" (send again) therefore asks for a
+confirmation.
 
-## Nicht im Spam landen
+## Staying out of the spam folder
 
-Der Tab **Versand** steuert das Tempo für alle Kampagnen zusammen:
+The tab **Versand** (sending) controls the pace of all campaigns together:
 
-| Einstellung | Standard | Wirkung |
+| Setting | Default | Effect |
 |---|---|---|
-| Mails pro Stunde | 60 | eine Mail pro Minute, nie ein Stoss |
-| Mails in 24 Stunden | kein Limit | hält an, bis wieder Platz ist |
-| Versandfenster, Wochentage, Zeitzone | immer | ausserhalb warten die Mails |
-| Fehler in Folge | 3 | danach pausiert die Kampagne |
+| Mails per hour | 60 | one mail per minute, never a burst |
+| Mails in 24 hours | no limit | stops until there is room again |
+| Sending window, weekdays, time zone | always | outside of it the mails wait |
+| Errors in a row | 3 | after that the campaign pauses |
 
-Ausserdem nötig, aber ausserhalb von TonkaGo:
+Also necessary, but outside of TonkaGo:
 
-- **SPF, DKIM und DMARC** für die Absenderdomain einrichten.
-- Mit einer neuen Absenderadresse langsam beginnen, zum Beispiel 50 Mails pro
-  Stunde und 500 pro Tag, und über Wochen steigern.
-- Unter den Limits des Mailanbieters bleiben.
+- Set up **SPF, DKIM and DMARC** for the sender domain.
+- Start slowly with a new sender address, for example 50 mails per hour and 500 per
+  day, and increase over weeks.
+- Stay below the limits of your mail provider.
 
-Das Tempo gilt auch bei mehreren Server-Instanzen nur einmal, sie teilen sich
-die Sperre in der Datenbank.
+With several server instances the pace still applies only once: they share a lock in
+the database.
 
-## Ereignisse
+## Events
 
-Das Bundle meldet jeden Statuswechsel auf dem Event-Bus, zum Beispiel für
-Automationen im KI-Studio: `newsletter.confirmed`, `newsletter.unsubscribed`
-und `newsletter.campaign.scheduled`, `.started`, `.paused`, `.resumed`,
-`.completed`, `.cancelled`, `.failed`.
+The bundle reports every status change on the event bus, for example for automations
+in the AI studio: `newsletter.confirmed`, `newsletter.unsubscribed`, and
+`newsletter.campaign.scheduled`, `.started`, `.paused`, `.resumed`, `.completed`,
+`.cancelled`, `.failed`.
 
-Daten der Kampagnen-Events: `campaign_id`, `site_id`, `document_id`, `status`,
-`subject`, `recipients`, `sent`, `failed`, bei Pausen `reason`, bei geplanten
-`scheduled_at`. E-Mail-Adressen sind nie enthalten.
+Data of the campaign events: `campaign_id`, `site_id`, `document_id`, `status`,
+`subject`, `recipients`, `sent`, `failed`, for pauses `reason`, for scheduled campaigns
+`scheduled_at`. E-mail addresses are never included.
 
-## Admin-API
+## Admin API
 
-Unter `/admin/plugins/newsletter/api`, mit Studio-Session und CSRF-Token. Wer
-eine Kampagne öffnet, muss alle ihre Empfängerobjekte sehen dürfen.
+Under `/admin/plugins/newsletter/api`, with a studio session and a CSRF token. Whoever
+opens a campaign must be allowed to see all of its recipient objects.
 
-| Aufruf | Zweck |
+| Call | Purpose |
 |---|---|
-| `GET /documents` | E-Mail-Dokumente |
-| `POST /preview` | Empfänger prüfen, liefert den `fingerprint` |
-| `GET /campaigns`, `POST /campaigns` | auflisten, anlegen (`fingerprint`, optional `send_at`) |
-| `GET /campaigns/{id}` | Kampagne mit allen Mails |
+| `GET /documents` | e-mail documents |
+| `POST /preview` | check the recipients, returns the `fingerprint` |
+| `GET /campaigns`, `POST /campaigns` | list, create (`fingerprint`, optional `send_at`) |
+| `GET /campaigns/{id}` | campaign with all mails |
 | `POST /campaigns/{id}/{action}` | `pause`, `resume`, `schedule` (`send_at`), `unschedule`, `cancel` |
-| `POST /campaigns/{id}/deliveries/{delivery}/retry` | erneut senden (`acknowledge_duplicate`) |
-| `GET /settings`, `PUT /settings` | Versandtempo und Zustand der Warteschlange |
+| `POST /campaigns/{id}/deliveries/{delivery}/retry` | send again (`acknowledge_duplicate`) |
+| `GET /settings`, `PUT /settings` | sending pace and state of the queue |
 
-## Aufbau
+## Structure
 
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| `manifest.go` | Bundle, Navigation, Rechte, Cron-Job |
-| `campaigns.go` | Vorschau, Start, Statuswechsel |
-| `dispatcher.go` | Versandlauf `newsletter:dispatch`, alle 10 Sekunden |
-| `consent.go`, `links.go` | Anmeldung, Bestätigung, Abmeldung (`/b/newsletter/…`) |
-| `settings.go` | Limits und Versandfenster |
-| `store.go`, `store_queue.go`, `migrations/` | Datenbank |
-| `admin_api.go`, `admin/`, `studio-module.js` | API und Oberfläche |
+| `manifest.go` | bundle, navigation, rights, cron job |
+| `campaigns.go` | preview, start, status changes |
+| `dispatcher.go` | sending run `newsletter:dispatch`, every 10 seconds |
+| `consent.go`, `links.go` | signup, confirmation, unsubscribing (`/b/newsletter/…`) |
+| `settings.go` | limits and sending window |
+| `store.go`, `store_queue.go`, `migrations/` | database |
+| `admin_api.go`, `admin/`, `studio-module.js` | API and user interface |
 
-Jede Kampagne hat zusätzlich ein Objekt der Klasse `newsletter_campaign` im
-Ordner `/newsletter-campaigns` mit Status, Betreff und Zählern. Empfänger und
-Absender stehen nur in den Tabellen, sie sind massgebend.
+Every campaign also has an object of the class `newsletter_campaign` in the folder
+`/newsletter-campaigns`, with status, subject and counters. Recipients and sender are
+only in the tables, which are authoritative.
+
+## Verify delivery locally
+
+1. Configure the primary site domain and point SMTP at Mailpit in the local demo.
+2. Publish an [email document](docs/email-templates.md) and send a preview to a test address.
+3. Use a list with one confirmed test subscriber. Check the campaign schedule, sending window and hourly limit before starting the campaign.
+4. Inspect the message in Mailpit, including the rendered links. Compare the campaign counters with the Studio email log.
+
+If the queue does not advance, check whether the campaign is paused and whether the next sending window has opened. A zero hourly limit disables delivery. A preview only exercises rendering and SMTP.
 
 ## Tests
 
 ```bash
-go test ./...                                  # ohne Datenbank
-TEST_DATABASE_URL=postgres://… go test ./...   # mit Wegwerf-Datenbanken
-bash scripts/e2e-newsletter.sh                 # gegen eine lokale Instanz mit Mailpit
+go test ./...                                  # without a database
+TEST_DATABASE_URL=postgres://… go test ./...   # with throwaway databases
+bash scripts/e2e-newsletter.sh                 # against a local instance with Mailpit
 ```
 
-Das E2E-Skript schreibt Testdaten (`e2e-*`) in die Instanz, also nur lokal
-verwenden. Variablen stehen am Anfang des Skripts.
+The E2E script writes test data (`e2e-*`) into the instance, so use it only locally.
+Its variables are listed at the top of the script.
 
-## Lizenz
+## License
 
-PolyForm Shield 1.0.0 – siehe [LICENSE](LICENSE). Der Name "TonkaGo" ist Marke, siehe [TRADEMARK.md](TRADEMARK.md).
+PolyForm Shield 1.0.0, see [LICENSE](LICENSE). The name "TonkaGo" is a trademark, see [TRADEMARK.md](TRADEMARK.md).
