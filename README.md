@@ -189,3 +189,7 @@ Studio edits survive this command. Edit the bundle’s entries in Studio under
 Translations. Keep any named placeholders unchanged. The signed-in user’s
 language determines the message language. Technical diagnostics and external
 service responses can retain their original language.
+
+## Error handling
+
+Studio delivery history hides raw mail server errors, including previously stored failures. A delivery with unknown status may already have reached its recipient. Check the mail log before retrying. Validation and conflict responses expose only catalog messages.

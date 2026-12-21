@@ -86,9 +86,14 @@ func writeError(w http.ResponseWriter, r *http.Request, err error) {
 // messageAfter cuts the technical prefix up to the sentinel text.
 func messageAfter(err, sentinel error) string {
 	if _, message, found := strings.Cut(err.Error(), sentinel.Error()+": "); found {
-		return message
+		if _, ok := adminLabels[message]; ok {
+			return message
+		}
 	}
-	return err.Error()
+	if sentinel == bundle.ErrConflict {
+		return "Please reload and try again."
+	}
+	return "Invalid request."
 }
 
 func readJSON(r *http.Request, target any) error {
@@ -191,6 +196,17 @@ func apiCampaign(s *service, access bundle.Access, r *http.Request) (any, error)
 	deliveries, err := s.deliveries(r.Context(), access, id)
 	if err != nil {
 		return nil, err
+	}
+	for _, d := range deliveries {
+		for i, a := range d.Attempts {
+			if a.Error != "" {
+				label := "Delivery failed."
+				if a.Status == "unknown" {
+					label = "Delivery status unknown."
+				}
+				d.Attempts[i].Error = bundle.Translator(r)(label)
+			}
+		}
 	}
 	return struct {
 		campaign

@@ -694,5 +694,29 @@
     "Envois par heure entre 1 et {max}.",
     "Invii orari tra 1 e {max}.",
     "Envíos por hora entre 1 y {max}."
+  ],
+  "Delivery failed.": [
+    "Zustellung fehlgeschlagen.",
+    "Échec de la livraison.",
+    "Consegna non riuscita.",
+    "Error de entrega."
+  ],
+  "Delivery status unknown.": [
+    "Zustellstatus unbekannt.",
+    "État de livraison inconnu.",
+    "Stato di consegna sconosciuto.",
+    "Estado de entrega desconocido."
+  ],
+  "Invalid request.": [
+    "Ungültige Anfrage.",
+    "Requête invalide.",
+    "Richiesta non valida.",
+    "Solicitud no válida."
+  ],
+  "Please reload and try again.": [
+    "Bitte neu laden und erneut versuchen.",
+    "Rechargez et réessayez.",
+    "Ricarica e riprova.",
+    "Recarga y vuelve a intentarlo."
   ]
 }
