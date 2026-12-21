@@ -1,11 +1,11 @@
 {{ define "content" }}
 <section class="studio-card">
-  <header><span class="material-symbol" aria-hidden="true">mail</span><h2>Kampagnen</h2></header>
+  <header><span class="material-symbol" aria-hidden="true">mail</span><h2>{{ t "Campaigns" }}</h2></header>
   <div class="plugin-inline">
-    <label class="studio-field"><span>E-Mail-Dokument</span>
-      <select id="document-id"><option value="">Alle E-Mail-Dokumente</option></select>
+    <label class="studio-field"><span>{{ t "Email document" }}</span>
+      <select id="document-id"><option value="">{{ t "All email documents" }}</option></select>
     </label>
-    <button type="button" id="refresh">Aktualisieren</button>
+    <button type="button" id="refresh">{{ t "Refresh" }}</button>
   </div>
 </section>
 <section id="campaign-list" class="campaign-list"></section>
@@ -17,20 +17,20 @@
       <span class="pause-reason paused-flag"></span>
       <span class="schedule-info"></span>
     </header>
-    <progress aria-label="Fortschritt"></progress>
+    <progress aria-label="{{ t "Progress" }}"></progress>
     <p class="status-counts"></p>
     <p class="meta"></p>
     <div class="plugin-actions">
-      <button type="button" class="action-resume primary">Fortsetzen</button>
-      <button type="button" class="action-pause">Pausieren</button>
-      <button type="button" class="action-unschedule">Planung aufheben</button>
+      <button type="button" class="action-resume primary">{{ t "Resume" }}</button>
+      <button type="button" class="action-pause">{{ t "Pause" }}</button>
+      <button type="button" class="action-unschedule">{{ t "Cancel schedule" }}</button>
       <form class="schedule-form plugin-inline">
-        <input type="datetime-local" required aria-label="Versandzeitpunkt">
-        <button type="submit">Planen</button>
+        <input type="datetime-local" required aria-label="{{ t "Delivery time" }}">
+        <button type="submit">{{ t "Schedule" }}</button>
       </form>
-      <button type="button" class="action-cancel danger">Abbrechen</button>
-      <a class="button button-link queue-link">Mails ansehen</a>
-      <a class="button button-link mirror-link" target="_blank" rel="noopener">Objekt öffnen</a>
+      <button type="button" class="action-cancel danger">{{ t "Cancel" }}</button>
+      <a class="button button-link queue-link">{{ t "View messages" }}</a>
+      <a class="button button-link mirror-link" target="_blank" rel="noopener">{{ t "Open object" }}</a>
     </div>
   </article>
 </template>

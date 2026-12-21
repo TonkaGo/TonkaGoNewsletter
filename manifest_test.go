@@ -27,12 +27,12 @@ func TestAdminHandlerRendersFeature(t *testing.T) {
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status = %d", recorder.Code)
 	}
-	if !strings.Contains(recorder.Body.String(), "Empfänger auswählen") {
+	if !strings.Contains(recorder.Body.String(), "Select recipients") {
 		t.Fatalf("body = %q", recorder.Body.String())
 	}
 	recorder = httptest.NewRecorder()
 	handler.ServeHTTP(recorder, httptest.NewRequest("GET", "/admin/plugins/newsletter/queue", nil))
-	if !strings.Contains(recorder.Body.String(), "Mails einer Kampagne") {
+	if !strings.Contains(recorder.Body.String(), "Mails from a campaign") {
 		t.Fatalf("body = %q", recorder.Body.String())
 	}
 }

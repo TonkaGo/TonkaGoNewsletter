@@ -3,6 +3,7 @@ package tonkagonewsletter
 import (
 	"bytes"
 	_ "embed"
+	"github.com/tonkago/tonkago/bundle"
 	"html/template"
 	"io/fs"
 	"net/http"
@@ -65,7 +66,15 @@ func (b *newsletterBundle) serveAdmin(w http.ResponseWriter, r *http.Request) {
 	case strings.HasPrefix(path, "/admin/plugins/newsletter/settings"):
 		section = "settings"
 	}
-	tmpl, err := template.ParseFS(newsletteradmin.Files,
+	t := bundle.Translator(r)
+	lang := func() string {
+		if lang := r.Header.Get("X-Tonkago-Language"); lang != "" {
+			return lang
+		}
+		return "en"
+	}
+	w.Header().Set("Cache-Control", "private, no-store")
+	tmpl, err := template.New("layout.html").Funcs(template.FuncMap{"t": t, "lang": lang}).ParseFS(newsletteradmin.Files,
 		"templates/layout.html", "templates/"+section+".html")
 	if err != nil {
 		http.Error(w, "failed to load newsletter template", http.StatusInternalServerError)

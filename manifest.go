@@ -25,14 +25,14 @@ var BundleManifest = tonkago.BundleManifest{
 	Permissions:     []string{permissionManage},
 	PermissionGroup: "Newsletter",
 	PermissionCatalog: []tonkago.BundlePermission{
-		{Key: permissionManage, Label: "Newsletter verwalten"},
+		{Key: permissionManage, Label: "Manage newsletters"},
 	},
 	Navigation: []tonkago.BundleNavigationItem{
 		{Key: "newsletter", Label: "Newsletter", Icon: "mail", Route: "/admin/plugins/newsletter", Sidebar: true, Group: "communication"},
-		{Key: "newsletter-recipients", Label: "Empfänger", Parent: "newsletter", Route: "/admin/plugins/newsletter/recipients"},
-		{Key: "newsletter-campaigns", Label: "Kampagnen", Parent: "newsletter", Route: "/admin/plugins/newsletter/campaigns"},
-		{Key: "newsletter-queue", Label: "Warteschlange", Parent: "newsletter", Route: "/admin/plugins/newsletter/queue"},
-		{Key: "newsletter-settings", Label: "Versand", Parent: "newsletter", Route: "/admin/plugins/newsletter/settings"},
+		{Key: "newsletter-recipients", Label: "Recipients", Parent: "newsletter", Route: "/admin/plugins/newsletter/recipients"},
+		{Key: "newsletter-campaigns", Label: "Campaigns", Parent: "newsletter", Route: "/admin/plugins/newsletter/campaigns"},
+		{Key: "newsletter-queue", Label: "Queue", Parent: "newsletter", Route: "/admin/plugins/newsletter/queue"},
+		{Key: "newsletter-settings", Label: "Delivery", Parent: "newsletter", Route: "/admin/plugins/newsletter/settings"},
 	},
 	Routes: []tonkago.BundleRoute{
 		{Method: "GET", Path: "/admin/plugins/newsletter"},

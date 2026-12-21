@@ -1,11 +1,11 @@
 {{ define "content" }}
 <section class="studio-card">
-  <header><span class="material-symbol" aria-hidden="true">history</span><h2>Mails einer Kampagne</h2></header>
+  <header><span class="material-symbol" aria-hidden="true">history</span><h2>{{ t "Mails from a campaign" }}</h2></header>
   <div class="plugin-inline">
-    <label class="studio-field"><span>Kampagne</span>
-      <select id="campaign-id"><option value="">– laden –</option></select>
+    <label class="studio-field"><span>{{ t "Campaign" }}</span>
+      <select id="campaign-id"><option value="">{{ t "– Loading –" }}</option></select>
     </label>
-    <button type="button" id="refresh">Aktualisieren</button>
+    <button type="button" id="refresh">{{ t "Refresh" }}</button>
   </div>
 </section>
 <section id="campaign-details" class="campaign-list"></section>
@@ -18,8 +18,8 @@
     </header>
     <ul class="attempts"></ul>
     <div class="retry-row">
-      <label class="checkbox retry-check"><input type="checkbox" class="ack-duplicate"> Duplikatrisiko bestätigt (eine Mail mit unklarem Ergebnis kann bereits angekommen sein)</label>
-      <button type="button" class="is-small action-retry" disabled>Erneut senden</button>
+      <label class="checkbox retry-check"><input type="checkbox" class="ack-duplicate"> {{ t "Duplicate risk confirmed (a mail with unclear result may have already arrived)" }}</label>
+      <button type="button" class="is-small action-retry" disabled>{{ t "Send again" }}</button>
     </div>
   </article>
 </template>
