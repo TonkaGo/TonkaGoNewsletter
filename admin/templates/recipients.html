@@ -1,4 +1,5 @@
 {{ define "content" }}
+  <script type="module" src="/admin/plugin-ui/controls-v1.js"></script>
 <section class="studio-card">
   <header><span class="material-symbol" aria-hidden="true">group</span><h2>{{ t "Select recipients" }}</h2></header>
   <p class="hint">{{ t "The preview only reads objects that you have access to and checks the consent of the email document website." }}</p>
@@ -24,7 +25,7 @@
     <label class="studio-field"><span>{{ t "Object filter (JSON, optional)" }}</span>
       <textarea id="data-filter" rows="2" placeholder='{"active": true}'></textarea>
     </label>
-    <div class="plugin-actions"><button type="submit" class="primary">{{ t "Load preview" }}</button></div>
+    <div class="plugin-actions"><button data-studio-submit type="submit" class="primary">{{ t "Load preview" }}</button></div>
   </form>
 </section>
 <section class="studio-card" id="preview-card" hidden>
@@ -38,10 +39,10 @@
   </form>
   <p class="hint">{{ t "Content and recipients are held at the time of creation. Anyone who unsubscribes until dispatch receives no mail." }}</p>
   <h3>{{ t "Recipients (" }}<span id="recipient-count">0</span>)</h3>
-  <table id="recipients-table"><thead><tr><th>{{ t "Object" }}</th><th>{{ t "Path" }}</th><th>{{ t "E-mail" }}</th></tr></thead><tbody></tbody></table>
+  <table data-studio-grid id="recipients-table"><thead><tr><th>{{ t "Object" }}</th><th>{{ t "Path" }}</th><th>{{ t "E-mail" }}</th></tr></thead><tbody></tbody></table>
   <h3>{{ t "Excluded (" }}<span id="excluded-count">0</span>)</h3>
-  <table id="excluded-table"><thead><tr><th>{{ t "Object" }}</th><th>{{ t "Path" }}</th><th>{{ t "Reason" }}</th></tr></thead><tbody></tbody></table>
+  <table data-studio-grid id="excluded-table"><thead><tr><th>{{ t "Object" }}</th><th>{{ t "Path" }}</th><th>{{ t "Reason" }}</th></tr></thead><tbody></tbody></table>
   <h3>{{ t "Duplicate addresses (" }}<span id="duplicate-count">0</span>)</h3>
-  <table id="duplicates-table"><thead><tr><th>{{ t "E-mail" }}</th><th>{{ t "Objects" }}</th></tr></thead><tbody></tbody></table>
+  <table data-studio-grid id="duplicates-table"><thead><tr><th>{{ t "E-mail" }}</th><th>{{ t "Objects" }}</th></tr></thead><tbody></tbody></table>
 </section>
 {{ end }}

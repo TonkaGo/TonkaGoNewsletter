@@ -173,3 +173,9 @@ The bundle embeds `translations/studio.json`. Each English key maps to German, F
 ## Website roles
 
 Scoped `newsletters.manage` requires access to the campaign site and the email document. Existing recipient object checks and publication rights still apply. Confirm that the email document belongs to the intended site. Saving shared delivery settings requires an unrestricted management grant.
+
+## Shared Studio controls
+
+The campaign queue uses the Studio campaign selector. Recipient, exclusion and duplicate previews use sortable grids. Preview and settings forms use Studio submit buttons with native browser validation. Sorting a preview leaves the recipient fingerprint, consent checks and send order unchanged.
+
+The [Studio iframe controls](https://github.com/TonkaGo/TonkaGoStudio/blob/main/docs/sdk-ui.md#controls-in-bundle-pages) load from the installed Studio build. Update Studio alongside this bundle to enable them. Older installations keep the HTML controls. No new permission or database migration is required.

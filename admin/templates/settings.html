@@ -1,4 +1,5 @@
 {{ define "content" }}
+  <script type="module" src="/admin/plugin-ui/controls-v1.js"></script>
 <section class="studio-card">
   <header><span class="material-symbol" aria-hidden="true">monitoring</span><h2>{{ t "Current delivery" }}</h2></header>
   <p id="queue-state">…</p>
@@ -30,7 +31,7 @@
     <label class="studio-field"><span>{{ t "Campaign pause after so many errors in a row" }}</span>
       <input type="number" id="failure-limit" min="1" max="1000" required>
     </label>
-    <div class="plugin-actions"><button type="submit" class="primary">{{ t "Save" }}</button></div>
+    <div class="plugin-actions"><button data-studio-submit type="submit" class="primary">{{ t "Save" }}</button></div>
   </form>
 </section>
 <section class="studio-card">

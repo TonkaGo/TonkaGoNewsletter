@@ -1,9 +1,10 @@
 {{ define "content" }}
+  <script type="module" src="/admin/plugin-ui/controls-v1.js"></script>
 <section class="studio-card">
   <header><span class="material-symbol" aria-hidden="true">history</span><h2>{{ t "Mails from a campaign" }}</h2></header>
   <div class="plugin-inline">
     <label class="studio-field"><span>{{ t "Campaign" }}</span>
-      <select id="campaign-id"><option value="">{{ t "– Loading –" }}</option></select>
+      <select id="campaign-id" data-studio-filter="{{ t "Campaign" }}"><option value="">{{ t "– Loading –" }}</option></select>
     </label>
     <button type="button" id="refresh">{{ t "Refresh" }}</button>
   </div>
