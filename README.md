@@ -179,3 +179,13 @@ Scoped `newsletters.manage` requires access to the campaign site and the email d
 The campaign queue uses the Studio campaign selector. Recipient, exclusion and duplicate previews use sortable grids. Preview and settings forms use Studio submit buttons with native browser validation. Sorting a preview leaves the recipient fingerprint, consent checks and send order unchanged.
 
 The [Studio iframe controls](https://github.com/TonkaGo/TonkaGoStudio/blob/main/docs/sdk-ui.md#controls-in-bundle-pages) load from the installed Studio build. Update Studio alongside this bundle to enable them. Older installations keep the HTML controls. No new permission or database migration is required.
+
+## Studio error messages
+
+The bundle ships Studio messages in `translations/studio.json`. Each English
+label maps to German, French, Italian and Spanish, in that order. Rebuild the
+host and run `tonkago translations install` to add missing entries. Existing
+Studio edits survive this command. Edit the bundle’s entries in Studio under
+Translations. Keep any named placeholders unchanged. The signed-in user’s
+language determines the message language. Technical diagnostics and external
+service responses can retain their original language.

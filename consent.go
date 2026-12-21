@@ -37,7 +37,7 @@ func (s subscriber) Subscribe(ctx context.Context, input site.NewsletterSubscrip
 		return err
 	}
 	if strings.TrimSpace(input.ConsentText) == "" || len(input.ConsentText) > 4096 {
-		return invalid("Der Einwilligungstext fehlt oder ist zu lang.")
+		return invalid("Consent text missing or too long.")
 	}
 	host := s.service.host
 	siteInfo, err := host.Site(ctx, s.siteID)
@@ -52,20 +52,20 @@ func (s subscriber) Subscribe(ctx context.Context, input site.NewsletterSubscrip
 		return err
 	}
 	if !status.Enabled {
-		return invalid("SMTP ist nicht konfiguriert.")
+		return invalid("SMTP is not configured.")
 	}
 	// With a debug redirect the confirmation goes to somebody else, who
 	// could then confirm a real address: only the redirect address itself
 	// may subscribe.
 	if redirect := status.DebugRedirect; len(redirect) > 0 && (len(redirect) != 1 || redirect[0] != email) {
-		return invalid("Mail-Umleitung aktiv: anmelden kann sich nur die Debug-Adresse.")
+		return invalid("Mail redirection active. Only the debug address can subscribe.")
 	}
 	document, err := host.MailDocument(ctx, host.SystemAccess("newsletter confirmation"), input.ConfirmationDocumentID)
 	if err != nil {
 		return err
 	}
 	if document == nil || document.SiteID != s.siteID || !document.Published {
-		return invalid("Die Bestätigungs-E-Mail muss auf dieser Website veröffentlicht sein.")
+		return invalid("Publish the confirmation email on this site.")
 	}
 	token, digest, err := newToken()
 	if err != nil {

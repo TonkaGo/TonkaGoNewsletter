@@ -65,7 +65,7 @@ func (p preview) fingerprint() (string, error) {
 func (s *service) preview(ctx context.Context, access bundle.Access, chosen selection) (preview, *bundle.MailDocument, error) {
 	var result preview
 	if chosen.DocumentID < 1 || chosen.ClassID < 1 {
-		return result, nil, invalid("Bitte E-Mail-Dokument und Objektklasse wählen.")
+		return result, nil, invalid("Select an email document and object class.")
 	}
 	if !access.Has(permissionManage) {
 		return result, nil, bundle.ErrForbidden
@@ -84,7 +84,7 @@ func (s *service) preview(ctx context.Context, access bundle.Access, chosen sele
 		return result, nil, bundle.ErrForbidden
 	}
 	if !document.Published || document.SiteID < 1 {
-		return result, nil, invalid("Das E-Mail-Dokument ist nicht veröffentlicht.")
+		return result, nil, invalid("The email document is unpublished.")
 	}
 	result.SiteID = document.SiteID
 	class, err := s.host.ClassDetail(ctx, access, chosen.ClassID)
@@ -97,7 +97,7 @@ func (s *service) preview(ctx context.Context, access bundle.Access, chosen sele
 	if !slices.ContainsFunc(class.Fields, func(field bundle.ClassField) bool {
 		return field.Name == chosen.EmailField && field.Type == "email" && !field.Localized
 	}) {
-		return result, nil, invalid("Bitte ein nicht lokalisiertes E-Mail-Feld wählen.")
+		return result, nil, invalid("Select a non-localized email field.")
 	}
 	confirmed, err := s.store.ConfirmedConsents(ctx, document.SiteID)
 	if err != nil {
@@ -146,7 +146,7 @@ const maxScheduleAhead = 366 * 24 * time.Hour
 
 func checkSendAt(sendAt time.Time) error {
 	if now := time.Now(); !sendAt.After(now) || sendAt.After(now.Add(maxScheduleAhead)) {
-		return invalid("Der Versandzeitpunkt muss in der Zukunft liegen (höchstens ein Jahr).")
+		return invalid("Schedule delivery within the next year.")
 	}
 	return nil
 }
@@ -174,17 +174,17 @@ func (s *service) start(ctx context.Context, access bundle.Access, chosen select
 		return 0, err
 	}
 	if expected == "" || expected != current {
-		return 0, conflict("Die Empfängerliste hat sich geändert. Bitte die Vorschau neu laden.")
+		return 0, conflict("Recipients changed. Reload the preview.")
 	}
 	if len(audience.Recipients) == 0 {
-		return 0, invalid("Keine Empfänger mit bestätigter Einwilligung.")
+		return 0, invalid("No recipients with confirmed consent.")
 	}
 	status, err := s.host.MailStatus(ctx)
 	if err != nil {
 		return 0, err
 	}
 	if !status.Enabled {
-		return 0, invalid("SMTP ist nicht konfiguriert.")
+		return 0, invalid("SMTP is not configured.")
 	}
 	siteInfo, err := s.host.Site(ctx, audience.SiteID)
 	if err != nil {
@@ -210,7 +210,7 @@ func (s *service) start(ctx context.Context, access bundle.Access, chosen select
 			return 0, fmt.Errorf("render newsletter for object %d: %w", person.Object.ID, err)
 		}
 		if !hasExactLink(html, token, link) {
-			return 0, invalid("Die E-Mail-Vorlage braucht genau einen Abmeldelink ({{ .Data.UnsubscribeURL }}).")
+			return 0, invalid("The template needs exactly one unsubscribe link ({{ .Data.UnsubscribeURL }}).")
 		}
 		snapshots = append(snapshots, snapshot{
 			ConsentID: person.ConsentID, ObjectID: person.Object.ID, Recipient: person.Email,
@@ -362,11 +362,11 @@ type campaignAction struct {
 }
 
 var campaignActions = map[string]campaignAction{
-	"pause":      {[]string{statusRunning}, statusPaused, reasonManual, "paused", "Nur eine laufende Kampagne lässt sich pausieren."},
-	"resume":     {[]string{statusPaused, statusScheduled}, statusRunning, "", "resumed", "Die Kampagne lässt sich nicht fortsetzen."},
-	"schedule":   {[]string{statusPaused, statusScheduled}, statusScheduled, "", "scheduled", "Die Kampagne lässt sich nicht planen."},
-	"unschedule": {[]string{statusScheduled}, statusPaused, reasonUnscheduled, "paused", "Die Kampagne ist nicht geplant."},
-	"cancel":     {[]string{"draft", statusScheduled, statusRunning, statusPaused}, statusCancelled, "", "cancelled", "Die Kampagne ist bereits beendet."},
+	"pause":      {[]string{statusRunning}, statusPaused, reasonManual, "paused", "Only running campaigns can be paused."},
+	"resume":     {[]string{statusPaused, statusScheduled}, statusRunning, "", "resumed", "Cannot resume campaign."},
+	"schedule":   {[]string{statusPaused, statusScheduled}, statusScheduled, "", "scheduled", "Cannot schedule campaign."},
+	"unschedule": {[]string{statusScheduled}, statusPaused, reasonUnscheduled, "paused", "Campaign not scheduled."},
+	"cancel":     {[]string{"draft", statusScheduled, statusRunning, statusPaused}, statusCancelled, "", "cancelled", "Campaign already ended."},
 }
 
 // change runs a campaign action; sendAt is the new time of "schedule".
@@ -380,7 +380,7 @@ func (s *service) change(ctx context.Context, access bundle.Access, id int64, na
 	}
 	if name == "schedule" {
 		if sendAt == nil {
-			return invalid("Bitte einen Versandzeitpunkt angeben.")
+			return invalid("Specify a delivery time.")
 		}
 		if err := checkSendAt(*sendAt); err != nil {
 			return err
@@ -415,14 +415,14 @@ func (s *service) retry(ctx context.Context, access bundle.Access, campaignID, d
 		return err
 	}
 	if !acknowledged {
-		return invalid("Bitte das Duplikatrisiko bestätigen.")
+		return invalid("Confirm the risk of duplicates.")
 	}
 	changed, err := s.store.Retry(ctx, campaignID, deliveryID)
 	if err != nil {
 		return err
 	}
 	if !changed {
-		return conflict("Erneut senden geht nur bei fehlgeschlagenen Mails einer pausierten oder abgeschlossenen Kampagne.")
+		return conflict("Only failed emails from paused or completed campaigns can be retried.")
 	}
 	return nil
 }

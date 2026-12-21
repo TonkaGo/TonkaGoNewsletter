@@ -82,7 +82,7 @@ func scanCampaign(row pgx.Row) (campaign, error) {
 // running without sendAt, otherwise scheduled.
 func (s store) Create(ctx context.Context, siteID, documentID, userID int64, sendAt *time.Time, snapshots []snapshot) (int64, error) {
 	if len(snapshots) == 0 {
-		return 0, invalid("Keine Empfänger ausgewählt.")
+		return 0, invalid("No recipients selected.")
 	}
 	var id int64
 	err := s.inTx(ctx, func(tx pgx.Tx) error {
@@ -96,7 +96,7 @@ func (s store) Create(ctx context.Context, siteID, documentID, userID int64, sen
 		}
 		for _, item := range snapshots {
 			if _, ok := unsubscribeLink(item.HTML, item.Placeholder); !ok {
-				return invalid("Die E-Mail braucht genau einen Abmeldelink.")
+				return invalid("The email needs exactly one unsubscribe link.")
 			}
 			replyTo := item.ReplyTo
 			if replyTo == nil {
@@ -111,7 +111,7 @@ func (s store) Create(ctx context.Context, siteID, documentID, userID int64, sen
 				return fmt.Errorf("add newsletter delivery: %w", err)
 			}
 			if tag.RowsAffected() != 1 {
-				return conflict("Eine Einwilligung hat sich geändert. Bitte die Vorschau neu laden.")
+				return conflict("Consent changed. Reload the preview.")
 			}
 		}
 		return nil

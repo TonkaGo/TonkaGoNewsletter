@@ -38,7 +38,7 @@ func newToken() (string, []byte, error) {
 func tokenDigest(token string) ([]byte, error) {
 	raw, err := base64.RawURLEncoding.DecodeString(token)
 	if err != nil || len(raw) != 32 || base64.RawURLEncoding.EncodeToString(raw) != token {
-		return nil, invalid("Link ungültig.")
+		return nil, invalid("Invalid link.")
 	}
 	digest := sha256.Sum256(raw)
 	return digest[:], nil
@@ -58,7 +58,7 @@ func validMailbox(value string) bool {
 func normalizeAddress(email string) (string, error) {
 	email = strings.TrimSpace(email)
 	if !validMailbox(email) {
-		return "", invalid("Ungültige E-Mail-Adresse.")
+		return "", invalid("Invalid email address.")
 	}
 	at := strings.LastIndexByte(email, '@')
 	return email[:at+1] + strings.ToLower(email[at+1:]), nil
@@ -125,7 +125,7 @@ func unsubscribeAnchor(element html.Token, token string) (*url.URL, bool) {
 func publicLink(baseURL, path, token string) (string, error) {
 	base, err := url.Parse(baseURL)
 	if err != nil || base.Host == "" || base.User != nil || base.Path != "" || base.RawQuery != "" {
-		return "", invalid("Die Website braucht eine Hauptdomain für die Links in der E-Mail.")
+		return "", invalid("Email links require a primary site domain.")
 	}
 	base.Path = path
 	base.RawQuery = url.Values{"token": {token}}.Encode()

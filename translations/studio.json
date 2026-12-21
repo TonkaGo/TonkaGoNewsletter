@@ -460,5 +460,239 @@
     "SPF, DKIM et DMARC",
     "SPF, DKIM e DMARC",
     "SPF, DKIM y DMARC"
+  ],
+  "Internal error.": [
+    "Interner Fehler.",
+    "Erreur interne.",
+    "Errore interno.",
+    "Error interno."
+  ],
+  "Access denied.": [
+    "Keine Berechtigung.",
+    "Accès refusé.",
+    "Accesso negato.",
+    "Acceso denegado."
+  ],
+  "Not found.": [
+    "Nicht gefunden.",
+    "Introuvable.",
+    "Non trovato.",
+    "No encontrado."
+  ],
+  "Newsletter unavailable.": [
+    "Newsletter nicht verfügbar.",
+    "Newsletter indisponible.",
+    "Newsletter non disponibile.",
+    "Boletín no disponible."
+  ],
+  "Invalid JSON.": [
+    "Ungültiges JSON.",
+    "JSON invalide.",
+    "JSON non valido.",
+    "JSON no válido."
+  ],
+  "Could not load asset.": [
+    "Ressource konnte nicht geladen werden.",
+    "Chargement impossible (ressource).",
+    "Impossibile caricare risorsa.",
+    "No se pudo cargar recurso."
+  ],
+  "Could not load template.": [
+    "Vorlage konnte nicht geladen werden.",
+    "Chargement impossible (modèle).",
+    "Impossibile caricare modello.",
+    "No se pudo cargar plantilla."
+  ],
+  "Could not render page.": [
+    "Seite konnte nicht angezeigt werden.",
+    "Affichage impossible (page).",
+    "Impossibile visualizzare pagina.",
+    "No se pudo mostrar página."
+  ],
+  "No recipients with confirmed consent.": [
+    "Keine Empfänger mit bestätigter Einwilligung.",
+    "Aucun destinataire avec consentement confirmé.",
+    "Nessun destinatario con consenso confermato.",
+    "No hay destinatarios con consentimiento confirmado."
+  ],
+  "SMTP is not configured.": [
+    "SMTP ist nicht konfiguriert.",
+    "SMTP non configuré.",
+    "SMTP non configurato.",
+    "SMTP sin configurar."
+  ],
+  "Specify a delivery time.": [
+    "Bitte einen Versandzeitpunkt angeben.",
+    "Indiquez une heure d’envoi.",
+    "Indica un orario di invio.",
+    "Indica la hora de envío."
+  ],
+  "Confirm the risk of duplicates.": [
+    "Bitte das Duplikatrisiko bestätigen.",
+    "Confirmez le risque de doublons.",
+    "Conferma il rischio di duplicati.",
+    "Confirma el riesgo de duplicados."
+  ],
+  "Invalid document ID.": [
+    "Ungültige Dokument-ID.",
+    "Identifiant de document invalide.",
+    "ID documento non valido.",
+    "ID de documento no válido."
+  ],
+  "Select an email document and object class.": [
+    "Bitte E-Mail-Dokument und Objektklasse wählen.",
+    "Sélectionnez un e-mail et une classe d’objet.",
+    "Seleziona un documento email e una classe di oggetti.",
+    "Selecciona un documento de correo y una clase de objeto."
+  ],
+  "The email document is unpublished.": [
+    "Das E-Mail-Dokument ist nicht veröffentlicht.",
+    "E-mail non publié.",
+    "Documento email non pubblicato.",
+    "Documento de correo sin publicar."
+  ],
+  "Select a non-localized email field.": [
+    "Bitte ein nicht lokalisiertes E-Mail-Feld wählen.",
+    "Choisissez un champ e-mail non localisé.",
+    "Seleziona un campo email non localizzato.",
+    "Elige un campo de correo sin localizar."
+  ],
+  "Schedule delivery within the next year.": [
+    "Der Versandzeitpunkt muss in der Zukunft liegen (höchstens ein Jahr).",
+    "Planifiez l’envoi dans les douze prochains mois.",
+    "Pianifica l’invio entro i prossimi dodici mesi.",
+    "Programa el envío en los próximos doce meses."
+  ],
+  "Recipients changed. Reload the preview.": [
+    "Die Empfängerliste hat sich geändert. Bitte die Vorschau neu laden.",
+    "Destinataires modifiés. Rechargez l’aperçu.",
+    "Destinatari modificati. Ricarica l’anteprima.",
+    "Destinatarios modificados. Recarga la vista previa."
+  ],
+  "The template needs exactly one unsubscribe link ({{ .Data.UnsubscribeURL }}).": [
+    "Die E-Mail-Vorlage braucht genau einen Abmeldelink ({{ .Data.UnsubscribeURL }}).",
+    "Le modèle exige un seul lien de désinscription ({{ .Data.UnsubscribeURL }}).",
+    "Il modello richiede un solo link di disiscrizione ({{ .Data.UnsubscribeURL }}).",
+    "La plantilla requiere un único enlace de baja ({{ .Data.UnsubscribeURL }})."
+  ],
+  "Only failed emails from paused or completed campaigns can be retried.": [
+    "Erneut senden geht nur bei fehlgeschlagenen Mails einer pausierten oder abgeschlossenen Kampagne.",
+    "Seuls les envois échoués de campagnes suspendues ou terminées peuvent être relancés.",
+    "Puoi ritentare solo invii falliti di campagne sospese o concluse.",
+    "Solo se pueden reintentar envíos fallidos de campañas pausadas o finalizadas."
+  ],
+  "Consent text missing or too long.": [
+    "Der Einwilligungstext fehlt oder ist zu lang.",
+    "Texte de consentement absent ou trop long.",
+    "Testo del consenso mancante o troppo lungo.",
+    "Texto de consentimiento ausente o demasiado largo."
+  ],
+  "Mail redirection active. Only the debug address can subscribe.": [
+    "Mail-Umleitung aktiv: anmelden kann sich nur die Debug-Adresse.",
+    "Redirection active. Seule l’adresse de débogage peut s’inscrire.",
+    "Reindirizzamento attivo. Solo l’indirizzo di debug può iscriversi.",
+    "Redirección activa. Solo puede suscribirse la dirección de depuración."
+  ],
+  "Publish the confirmation email on this site.": [
+    "Die Bestätigungs-E-Mail muss auf dieser Website veröffentlicht sein.",
+    "Publiez l’e-mail de confirmation sur ce site.",
+    "Pubblica l’email di conferma su questo sito.",
+    "Publica el correo de confirmación en este sitio."
+  ],
+  "Invalid link.": [
+    "Link ungültig.",
+    "Lien invalide.",
+    "Link non valido.",
+    "Enlace no válido."
+  ],
+  "Invalid email address.": [
+    "Ungültige E-Mail-Adresse.",
+    "Adresse e-mail invalide.",
+    "Indirizzo email non valido.",
+    "Correo electrónico no válido."
+  ],
+  "Email links require a primary site domain.": [
+    "Die Website braucht eine Hauptdomain für die Links in der E-Mail.",
+    "Les liens exigent un domaine principal.",
+    "I link richiedono un dominio principale.",
+    "Los enlaces requieren un dominio principal."
+  ],
+  "Daily emails must be between 0 (unlimited) and 10000000.": [
+    "Mails pro Tag: 0 (kein Limit) bis 10000000.",
+    "Envois par jour entre 0 (illimité) et 10000000.",
+    "Invii al giorno tra 0 (illimitati) e 10000000.",
+    "Envíos diarios entre 0 (sin límite) y 10000000."
+  ],
+  "Consecutive errors must be between 1 and 1000.": [
+    "Fehler in Folge: 1 bis 1000.",
+    "Erreurs consécutives entre 1 et 1000.",
+    "Errori consecutivi tra 1 e 1000.",
+    "Errores consecutivos entre 1 y 1000."
+  ],
+  "Unknown time zone. Try Europe/Zurich.": [
+    "Zeitzone unbekannt, z. B. Europe/Zurich.",
+    "Fuseau inconnu. Essayez Europe/Zurich.",
+    "Fuso sconosciuto. Prova Europe/Zurich.",
+    "Zona desconocida. Prueba Europe/Zurich."
+  ],
+  "Use HH:MM and end after the start time.": [
+    "Versandfenster: Beginn und Ende als HH:MM, das Ende nach dem Beginn.",
+    "Utilisez HH:MM avec une fin après le début.",
+    "Usa HH:MM con fine dopo l’inizio.",
+    "Usa HH:MM con fin posterior al inicio."
+  ],
+  "No recipients selected.": [
+    "Keine Empfänger ausgewählt.",
+    "Aucun destinataire sélectionné.",
+    "Nessun destinatario selezionato.",
+    "No se seleccionaron destinatarios."
+  ],
+  "The email needs exactly one unsubscribe link.": [
+    "Die E-Mail braucht genau einen Abmeldelink.",
+    "Un seul lien de désinscription est requis.",
+    "Serve un solo link di disiscrizione.",
+    "Se requiere un único enlace de baja."
+  ],
+  "Consent changed. Reload the preview.": [
+    "Eine Einwilligung hat sich geändert. Bitte die Vorschau neu laden.",
+    "Consentement modifié. Rechargez l’aperçu.",
+    "Consenso modificato. Ricarica l’anteprima.",
+    "Consentimiento modificado. Recarga la vista previa."
+  ],
+  "Only running campaigns can be paused.": [
+    "Nur eine laufende Kampagne lässt sich pausieren.",
+    "Seules les campagnes en cours peuvent être suspendues.",
+    "Puoi sospendere solo campagne attive.",
+    "Solo se pueden pausar campañas activas."
+  ],
+  "Cannot resume campaign.": [
+    "Die Kampagne lässt sich nicht fortsetzen.",
+    "Reprise impossible.",
+    "Impossibile riprendere la campagna.",
+    "No se puede reanudar la campaña."
+  ],
+  "Cannot schedule campaign.": [
+    "Die Kampagne lässt sich nicht planen.",
+    "Planification impossible.",
+    "Impossibile pianificare la campagna.",
+    "No se puede programar la campaña."
+  ],
+  "Campaign not scheduled.": [
+    "Die Kampagne ist nicht geplant.",
+    "Campagne non planifiée.",
+    "Campagna non pianificata.",
+    "Campaña sin programar."
+  ],
+  "Campaign already ended.": [
+    "Die Kampagne ist bereits beendet.",
+    "Campagne déjà terminée.",
+    "Campagna già terminata.",
+    "Campaña finalizada."
+  ],
+  "Hourly emails must be between 1 and {max}.": [
+    "Mails pro Stunde: 1 bis {max}.",
+    "Envois par heure entre 1 et {max}.",
+    "Invii orari tra 1 e {max}.",
+    "Envíos por hora entre 1 y {max}."
   ]
 }

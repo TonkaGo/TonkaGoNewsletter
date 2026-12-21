@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/tonkago/tonkago/bundle"
+	"github.com/tonkago/tonkago/i18n"
 )
 
 const apiPrefix = "/admin/plugins/newsletter/api"
@@ -64,22 +65,22 @@ func writeJSON(w http.ResponseWriter, status int, value any) {
 
 // writeError uses the error envelope of the core admin API.
 func writeError(w http.ResponseWriter, r *http.Request, err error) {
-	status, code, message := http.StatusInternalServerError, "internal", "Interner Fehler."
+	status, code, message := http.StatusInternalServerError, "internal", "Internal error."
 	switch {
 	case errors.Is(err, bundle.ErrForbidden):
-		status, code, message = http.StatusForbidden, "forbidden", "Keine Berechtigung dafür."
+		status, code, message = http.StatusForbidden, "forbidden", "Access denied."
 	case errors.Is(err, bundle.ErrNotFound):
-		status, code, message = http.StatusNotFound, "not_found", "Nicht gefunden."
+		status, code, message = http.StatusNotFound, "not_found", "Not found."
 	case errors.Is(err, bundle.ErrConflict):
 		status, code, message = http.StatusConflict, "conflict", messageAfter(err, bundle.ErrConflict)
 	case errors.Is(err, bundle.ErrInvalid):
 		status, code, message = http.StatusBadRequest, "bad_request", messageAfter(err, bundle.ErrInvalid)
 	case errors.Is(err, errNoHost):
-		status, code, message = http.StatusServiceUnavailable, "unavailable", "Newsletter ist nicht verfügbar (Core zu alt?)."
+		status, code, message = http.StatusServiceUnavailable, "unavailable", "Newsletter unavailable."
 	default:
 		slog.ErrorContext(r.Context(), "newsletter request failed", "error", err)
 	}
-	writeJSON(w, status, map[string]any{"error": map[string]string{"code": code, "message": message}})
+	writeJSON(w, status, map[string]any{"error": map[string]string{"code": code, "message": i18n.Format(bundle.Translator(r)(message), map[string]any{"max": maxHourlyLimit})}})
 }
 
 // messageAfter cuts the technical prefix up to the sentinel text.
@@ -92,7 +93,7 @@ func messageAfter(err, sentinel error) string {
 
 func readJSON(r *http.Request, target any) error {
 	if err := json.NewDecoder(r.Body).Decode(target); err != nil {
-		return invalid("Ungültiges JSON.")
+		return invalid("Invalid JSON.")
 	}
 	return nil
 }
@@ -172,7 +173,7 @@ func apiCampaigns(s *service, access bundle.Access, r *http.Request) (any, error
 	if raw := r.URL.Query().Get("document"); raw != "" {
 		var err error
 		if documentID, err = strconv.ParseInt(raw, 10, 64); err != nil || documentID < 1 {
-			return nil, invalid("Ungültige Dokument-ID.")
+			return nil, invalid("Invalid document ID.")
 		}
 	}
 	return s.campaigns(r.Context(), access, documentID)

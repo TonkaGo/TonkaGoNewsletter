@@ -48,16 +48,16 @@ func conflict(message string) error {
 
 func (s Settings) validate() error {
 	if s.HourlyLimit < 1 || s.HourlyLimit > maxHourlyLimit {
-		return invalid("Mails pro Stunde: 1 bis %d.", maxHourlyLimit)
+		return invalid("Hourly emails must be between 1 and {max}.")
 	}
 	if s.DailyLimit < 0 || s.DailyLimit > 10_000_000 {
-		return invalid("Mails pro Tag: 0 (kein Limit) bis 10000000.")
+		return invalid("Daily emails must be between 0 (unlimited) and 10000000.")
 	}
 	if s.FailureLimit < 1 || s.FailureLimit > 1000 {
-		return invalid("Fehler in Folge: 1 bis 1000.")
+		return invalid("Consecutive errors must be between 1 and 1000.")
 	}
 	if _, err := time.LoadLocation(s.Timezone); err != nil || s.Timezone == "" {
-		return invalid("Zeitzone unbekannt, z. B. Europe/Zurich.")
+		return invalid("Unknown time zone. Try Europe/Zurich.")
 	}
 	if s.WindowFrom == "" && s.WindowTo == "" {
 		return nil
@@ -65,7 +65,7 @@ func (s Settings) validate() error {
 	from, okFrom := clockMinutes(s.WindowFrom)
 	to, okTo := clockMinutes(s.WindowTo)
 	if !okFrom || !okTo || from >= to {
-		return invalid("Versandfenster: Beginn und Ende als HH:MM, das Ende nach dem Beginn.")
+		return invalid("Use HH:MM and end after the start time.")
 	}
 	return nil
 }

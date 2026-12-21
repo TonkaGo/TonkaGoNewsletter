@@ -37,7 +37,7 @@ func (b *newsletterBundle) serveAdmin(w http.ResponseWriter, r *http.Request) {
 		case "admin.js", "admin.css":
 			data, err := fs.ReadFile(newsletteradmin.Files, "static/"+name)
 			if err != nil {
-				http.Error(w, "failed to load newsletter asset", http.StatusInternalServerError)
+				http.Error(w, bundle.Translator(r)("Could not load asset."), http.StatusInternalServerError)
 				return
 			}
 			if strings.HasSuffix(name, ".css") {
@@ -77,12 +77,12 @@ func (b *newsletterBundle) serveAdmin(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.New("layout.html").Funcs(template.FuncMap{"t": t, "lang": lang}).ParseFS(newsletteradmin.Files,
 		"templates/layout.html", "templates/"+section+".html")
 	if err != nil {
-		http.Error(w, "failed to load newsletter template", http.StatusInternalServerError)
+		http.Error(w, bundle.Translator(r)("Could not load template."), http.StatusInternalServerError)
 		return
 	}
 	var output bytes.Buffer
 	if err := tmpl.ExecuteTemplate(&output, "layout.html", map[string]any{"Version": BundleManifest.Version}); err != nil {
-		http.Error(w, "failed to render newsletter page", http.StatusInternalServerError)
+		http.Error(w, bundle.Translator(r)("Could not render page."), http.StatusInternalServerError)
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")

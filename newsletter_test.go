@@ -624,7 +624,7 @@ func TestAdminAPI(t *testing.T) {
 		t.Fatalf("cancel = %d %v", code, result)
 	}
 	code, result := call("POST", "/campaigns/1/cancel", nil)
-	if code != 409 || result["error"].(map[string]any)["message"] != "Die Kampagne ist bereits beendet." {
+	if code != 409 || result["error"].(map[string]any)["message"] != "Campaign already ended." || adminLabels["Campaign already ended."][0] != "Die Kampagne ist bereits beendet." {
 		t.Fatalf("second cancel = %d %v", code, result)
 	}
 	if code, _ := call("POST", "/campaigns/99/pause", nil); code != 404 {
