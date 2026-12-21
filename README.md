@@ -167,3 +167,5 @@ PolyForm Shield 1.0.0, see [LICENSE](LICENSE). The name "TonkaGo" is a trademark
 ## Bundle translations
 
 Run `tonkago translations install` after installing or updating bundles. This adds missing entries and keeps saved edits. In Studio, open **Translations**, select `studio`, then choose **Bundle · newsletter**. Edit a cell, save and reload the affected view. The explicit `--overwrite` option resets existing catalog entries across bundles and Core.
+
+The bundle embeds `translations/studio.json`. Each English key maps to German, French, Italian and Spanish, in that order. Rebuild the application after changing the files. Studio labels follow the user profile language across sites. Site content and access rights are managed independently.

@@ -1,5 +1,10 @@
 package tonkagonewsletter
 
+import (
+	_ "embed"
+	"encoding/json"
+)
+
 // Labels supplies editable Studio texts independently of site languages.
 func (*newsletterBundle) Labels() map[string]map[string]string {
 	out := map[string]map[string]string{"de": {}, "fr": {}, "it": {}, "es": {}}
@@ -12,82 +17,14 @@ func (*newsletterBundle) Labels() map[string]map[string]string {
 }
 
 // English source -> German, French, Italian and Spanish.
-var adminLabels = map[string][4]string{
-	": immediately or at a time. Content and recipients are then recorded.": {": sofort oder zu einem Zeitpunkt. Inhalt und Empfänger sind ab dann festgehalten.", ": immédiatement ou à la fois. Le contenu et les destinataires sont alors enregistrés.", ": immediatamente o alla volta. I contenuti e i destinatari vengono poi registrati.", ": inmediatamente o en un momento. El contenido y los destinatarios se registran."},
-	"All email documents": {"Alle E-Mail-Dokumente", "Tous les documents par courriel", "Tutti i documenti e-mail", "Todos los documentos de correo electrónico"},
-	"Applies to all campaigns together. The mails go out individually and evenly, never as a push. Start with a new sender address slowly (e.g. 50 per hour, 500 per day) and increase the pace over a few weeks.": {"Gilt für alle Kampagnen zusammen. Die Mails gehen einzeln und in gleichmässigem Abstand hinaus, nie als Stoss. Starte mit einer neuen Absenderadresse langsam (z. B. 50 pro Stunde, 500 pro Tag) und steigere das Tempo über einige Wochen.", "S'applique à toutes les campagnes ensemble. Les mails sortent individuellement et uniformément, jamais comme une poussée. Commencez par une nouvelle adresse d'expéditeur lentement (par exemple 50 par heure, 500 par jour) et augmentez le rythme sur quelques semaines.", "Inizia con un nuovo indirizzo di mittente lentamente (ad esempio 50 all'ora, 500 al giorno) e aumenta il ritmo in poche settimane.", "Se aplica a todas las campañas juntas. Los correos salen de forma individual e uniforme, nunca como un empujón. Comience con una nueva dirección del remitente lentamente (por ejemplo, 50 por hora, 500 por día) y aumente el ritmo durante algunas semanas."},
-	"At a scheduled time": {"Zu einem Zeitpunkt", "À l'heure prévue", "In un momento programmato", "En un momento programado"},
-	"Both times empty: around the clock. Outside the window, the mails are waiting.": {"Beide Zeiten leer: rund um die Uhr. Ausserhalb des Fensters warten die Mails.", "Les deux fois vides: autour de l'horloge. En dehors de la fenêtre, les mails attendent.", "Entrambe le volte vuote: intorno all'orologio. Fuori dalla finestra, le mail sono in attesa.", "Ambas veces vacías: alrededor del reloj. Fuera de la ventana, los correos están esperando."},
-	"Campaign": {"Kampagne", "Campagne", "Campagna", "Campaña"},
-	"Campaign pause after so many errors in a row": {"Kampagne pausieren nach so vielen Fehlern in Folge", "La campagne s'arrête après tant d'erreurs dans une rangée", "La campagna si ferma dopo tanti errori di fila", "Pausa de campaña después de tantos errores seguidos"},
-	"Campaigns":       {"Kampagnen", "Campagnes", "Campagne", "Campañas"},
-	"Cancel":          {"Abbrechen", "Annuler", "Annulla", "Cancelar"},
-	"Cancel schedule": {"Planung aufheben", "Annuler l'horaire", "Annullare la pianificazione", "Programa de cancelación"},
-	"Content and recipients are held at the time of creation. Anyone who unsubscribes until dispatch receives no mail.": {"Inhalt und Empfänger werden beim Anlegen festgehalten. Wer sich bis zum Versand abmeldet, bekommt keine Mail.", "Le contenu et les destinataires sont conservés au moment de la création. Toute personne qui se désabonnera jusqu'à ce que l'expédition ne reçoit pas de courrier.", "I contenuti e i destinatari sono tenuti al momento della creazione. Chiunque cancella fino a quando la spedizione non riceve posta.", "El contenido y los destinatarios se celebran en el momento de la creación. Cualquier persona que se suscribe hasta el envío no recibe ningún correo."},
-	"Create and publish (document type “E-mail”, e.g. with the template)":                                               {"anlegen und veröffentlichen (Dokumenttyp „E-Mail“, z. B. mit der Vorlage", "Créez et publiez (type de document : E-mail, par exemple avec le modèle)", "Creare e pubblicare (documento tipo “E-mail”, ad esempio con il modello)", "Crear y publicar (tipo de documento “E-mail”, por ejemplo con la plantilla)"},
-	"Current delivery":      {"Aktueller Versand", "Livraison actuelle", "Consegna attuale", "Entrega actual"},
-	"Delivery":              {"Versand", "Envoi", "Invio", "Envío"},
-	"Delivery time":         {"Versandzeitpunkt", "Délai de livraison", "Tempi di consegna", "Plazo de entrega"},
-	"Duplicate addresses (": {"Doppelte Adressen (", "Adresses en double (", "indirizzi duplicati (", "Direcciones duplicadas"},
-	"Duplicate risk confirmed (a mail with unclear result may have already arrived)": {"Duplikatrisiko bestätigt (eine Mail mit unklarem Ergebnis kann bereits angekommen sein)", "Le risque dupliqué est confirmé (un courrier dont le résultat n'est pas clair peut être déjà arrivé)", "Duplicato rischio confermato (una mail con risultato non chiaro può essere già arrivato)", "Riesgo duplicado confirmado (un correo con resultado poco claro puede haber llegado ya)"},
-	"E-mail": {"E-Mail", "E-mail", "E-mail", "Correo"},
-	"Each mail has the log-out button for Gmail, Yahoo and Apple Mail (List Unsubscribe).": {"Jede Mail trägt den Abmeldeknopf für Gmail, Yahoo und Apple Mail (List-Unsubscribe). Dafür muss die Website über", "Chaque mail a le bouton de déconnectation pour Gmail, Yahoo et Apple Mail (Liste Désabonnement).", "Ogni posta ha il pulsante di accesso per Gmail, Yahoo e Apple Mail (List Unsubscribe).", "Cada correo tiene el botón de salida para Gmail, Yahoo y Apple Mail (List Unsubscribe)."},
-	"Email deliverability":             {"Damit die Mails ankommen", "Livraison par courriel", "Consegna e-mail", "Entrega de correo electrónico"},
-	"Email document":                   {"E-Mail-Dokument", "Document de courriel", "Documento di e-mail", "Documento electrónico"},
-	"Email field":                      {"E-Mail-Feld", "Champ de courriel", "Campo e-mail", "Campo de email"},
-	"Excluded (":                       {"Ausgeschlossen (", "Exclusions (", "Escluso (", "Excluido ("},
-	"Immediately":                      {"Sofort", "Immédiatement", "Immediatamente", "Inmediato"},
-	"Load preview":                     {"Vorschau laden", "Charger l'aperçu", "Anteprima del carico", "Previsualización de carga"},
-	"Mails from a campaign":            {"Mails einer Kampagne", "Mails d'une campagne", "Mails da una campagna", "Correos de una campaña"},
-	"Mails in 24 hours (0 = no limit)": {"Mails in 24 Stunden (0 = kein Limit)", "Mails en 24 heures (0 = aucune limite)", "Mails in 24 ore (0 = nessun limite)", "Correos en 24 horas (0 = sin límite)"},
-	"Mails per hour":                   {"Mails pro Stunde", "Courriers par heure", "Mails all'ora", "Correos por hora"},
-	"Manage newsletters":               {"Newsletter verwalten", "Gérer les newsletters", "Gestire le newsletter", "Gestionar boletines"},
-	"Newsletter":                       {"Newsletter", "Newsletter", "Newsletter", "Boletín"},
-	"Newsletter: subscriptions, recipients, scheduled campaigns and throttled sending": {"Newsletter: Anmeldungen, Empfänger, geplante Kampagnen und begrenzter Versand", "Newsletter : abonnements, destinataires, campagnes programmées et envoi throttlé", "Newsletter: abbonamenti, destinatari, campagne programmate e invio accelerato", "Newsletter: suscripciones, destinatarios, campañas programadas y envío acelerado"},
-	"Object":                         {"Objekt", "Objet", "Oggetto", "Objeto"},
-	"Object class":                   {"Objektklasse", "Classe d'objet", "Classe di oggetti", "Clase de objetos"},
-	"Object filter (JSON, optional)": {"Objekt-Filter (JSON, optional)", "Filtre objet (JSON, optionnel)", "Filtro oggetti (JSON, opzionale)", "Filtro de objetos (JSON, opcional)"},
-	"Objects":                        {"Objekte", "Objets", "Oggetti", "Objetos"},
-	"Only Monday to Friday":          {"Nur Montag bis Freitag", "Du lundi au vendredi", "Solo lunedì a venerdì", "Sólo de lunes a viernes"},
-	"Open object":                    {"Objekt öffnen", "Ouvrir l'objet", "Oggetto aperto", "Objeto abierto"},
-	"Overview":                       {"Übersicht", "Vue générale", "Panoramica", "Resumen"},
-	"Path":                           {"Pfad", "Chemin", "Percorso", "Ruta"},
-	"Pause":                          {"Pausieren", "Suspendre", "Pausa", "Pausar"},
-	"Preview":                        {"Vorschau", "Aperçu", "Anteprima", "Vista previa"},
-	"Progress":                       {"Fortschritt", "Progrès accomplis", "Progressi", "Progresos"},
-	"Published only":                 {"nur veröffentlichte", "Publiée uniquement", "Pubblicato solo", "Publicado sólo"},
-	"Queue":                          {"Warteschlange", "File d'attente", "Coda", "Cola"},
-	"Reason":                         {"Grund", "Motifs", "Motivazione", "Razón"},
-	"Recipients":                     {"Empfänger", "Destinataires", "Destinatari", "Destinatarios"},
-	"Recipients (":                   {"Empfänger (", "Bénéficiaires (", "Recipienti", "Recipientes ("},
-	"Recipients have confirmed their registration (Brick “Newsletter Registration” or their own form).": {"Die Empfänger haben ihre Anmeldung bestätigt (Brick „Newsletter-Anmeldung“ oder ein eigenes Formular).", "Les récipiendaires ont confirmé leur inscription (Inscription au bulletin Brick ou leur propre formulaire).", "I destinatari hanno confermato la loro registrazione (Brick “Newsletter Registration” o il proprio modulo).", "Los destinatarios han confirmado su registro (Brick “Newsletter Registration” o su propio formulario)."},
-	"Refresh":              {"Aktualisieren", "Actualiser", "Aggiorna", "Actualizar"},
-	"Requirements":         {"Voraussetzungen", "Besoins", "Requisiti", "Necesidades"},
-	"Resume":               {"Fortsetzen", "Reprendre", "Riprendi", "Reanudar"},
-	"SMTP is configured (": {"SMTP ist konfiguriert (", "SMTP est configuré (", "SMTP è configurato (", "SMTP está configurado ("},
-	"Save":                 {"Speichern", "Enregistrer", "Salva", "Guardar"},
-	"Schedule":             {"Planen", "Planifier", "Pianifica", "Programar"},
-	"Select recipients":    {"Empfänger auswählen", "Sélection des destinataires", "Seleziona i destinatari", "Select recipients"},
-	"Select: Object class with e-mail field, filter if necessary. The preview shows who gets the mail and who doesn't.": {"auswählen: Objektklasse mit E-Mail-Feld, bei Bedarf mit Filter. Die Vorschau zeigt, wer die Mail bekommt und wer nicht.", "Sélectionnez : Classe objet avec champ e-mail, filtrez si nécessaire. L'aperçu montre qui reçoit le courriel et qui ne le fait pas.", "Seleziona: Classe oggetti con campo e-mail, filtra se necessario. L'anteprima mostra chi riceve la posta e chi non lo fa.", "Seleccione: Clase de objetos con campo de correo electrónico, filtrar si es necesario. La vista previa muestra quién recibe el correo y quién no lo hace."},
-	"Send again":   {"Erneut senden", "Envoyer à nouveau", "Inviare di nuovo", "Enviar de nuevo"},
-	"Send from":    {"Versenden ab", "Envoyer depuis", "Invia da", "Enviar desde"},
-	"Sending rate": {"Versandtempo", "Taux d'envoi", "Tasso di invio", "Tasa de envío"},
-	"Set up for the sender domain (DNS entries, check with the mail provider). without them, mass mails end up almost certainly in spam.": {"für die Absenderdomain einrichten (DNS-Einträge, beim Mailanbieter nachsehen). Ohne sie landen Massenmails fast sicher im Spam.", "Configuration pour le domaine de l'expéditeur (entrées DNS, vérifier avec le fournisseur de messagerie). Sans eux, les mass mails finissent presque certainement dans le spam.", "Impostare per il dominio del mittente (le voci DNS, controllare con il fornitore di posta). senza di loro, le mail di massa finiscono quasi certamente nello spam.", "Configuración para el dominio del remitente (entradas DNS, cheque con el proveedor de correo). sin ellos, los correos masivos terminan casi sin duda en spam."},
-	"Start now":         {"Jetzt starten", "Démarrer maintenant", "Avvia ora", "Iniciar ahora"},
-	"Start or schedule": {"Starten oder planen", "Début ou calendrier", "Avvio o orario", "Inicio o horario"},
-	"The limits of your mail provider apply additionally. Set the pace here lower than allowed there.":             {"Die Limits deines Mailanbieters gelten zusätzlich. Stelle das Tempo hier tiefer ein als dort erlaubt.", "Les limites de votre fournisseur de courrier s'appliquent également. Réglez ici le rythme plus bas que autorisé là-bas.", "I limiti del vostro fornitore di posta si applicano inoltre. Impostare il ritmo qui più basso che consentito lì.", "Los límites de su proveedor de correo se aplican adicionalmente. Establece el ritmo aquí más bajo de lo permitido allí."},
-	"The preview only reads objects that you have access to and checks the consent of the email document website.": {"Die Vorschau liest nur Objekte, auf die du Zugriff hast, und prüft die Einwilligungen der Website des E-Mail-Dokuments. Es wird nichts gesendet.", "L'aperçu ne lit que les objets auxquels vous avez accès et vérifie le consentement du site Web du document de courriel.", "L'anteprima legge solo gli oggetti a cui hai accesso e controlla il consenso del sito web del documento di posta elettronica.", "La vista previa sólo lee objetos a los que tiene acceso y verifica el consentimiento del sitio web del documento de correo electrónico."},
-	"The shipping speed matches your mail provider (tab \"shipping\").":                                            {"Das Versandtempo passt zu deinem Mailanbieter (Tab „Versand“).", "La vitesse d'expédition correspond à votre fournisseur de courrier (onglet « expédition »).", "La velocità di spedizione corrisponde al tuo fornitore di posta (tab \"shipping\").", "La velocidad de envío coincide con su proveedor de correo (tab \"shipping\")."},
-	"The website of the e-mail document has a main domain, it is in the unsubscribe links.":                        {"Die Website des E-Mail-Dokuments hat eine Hauptdomain, sie steht in den Abmeldelinks.", "Le site web du document e-mail a un domaine principal, il est dans les liens de désabonnement.", "Il sito web del documento e-mail ha un dominio principale, è nei link di cancellazione.", "El sitio web del documento de correo electrónico tiene un dominio principal, está en los enlaces de suscripción."},
-	"Time zone": {"Zeitzone", "Fuseau horaire", "Zona di tempo", "Zona horaria"},
-	"Track: pause, resume, reschedule or cancel.": {"verfolgen: pausieren, fortsetzen, neu planen oder abbrechen. Unter „Warteschlange“ siehst du jede einzelne Mail.", "Piste : pause, reprise, rééchelonnement ou annulation.", "Traccia: pausa, curriculum, riprogrammazione o cancellazione.", "Pista: pausa, reanudación, reprogramación o cancelación."},
-	"Unpublished only":  {"nur unveröffentlichte", "Non publié seulement", "Solo inedito", "Inédito sólo"},
-	"View messages":     {"Mails ansehen", "Affichage des messages", "Visualizza i messaggi", "Ver mensajes"},
-	"Workflow":          {"Ablauf", "Workflow", "Workflow", "Flujo de trabajo"},
-	"for this to work.": {"erreichbar sein.", "pour que ça marche.", "perché questo funzioni.", "para que esto funcione."},
-	"until":             {"bis", "jusqu'à", "fino a quando", "hasta"},
-	"– Choose class –":  {"– Klasse wählen –", "– Choisir la classe –", "– Scegli la classe –", "– Escoge la clase –"},
-	"– Loading –":       {"– laden –", "– Chargement –", "– Caricamento –", "– Carga –"},
-", with the subject and sender set).":{", Betreff und Absender gesetzt).",", avec le sujet et l'expéditeur ensemble).",", con l'oggetto e il set del mittente).",", con el tema y conjunto del remitente)."},
-"SPF, DKIM and DMARC":{"SPF, DKIM und DMARC","SPF, DKIM et DMARC","SPF, DKIM e DMARC","SPF, DKIM y DMARC"},
-}
+//
+//go:embed translations/studio.json
+var adminLabelsJSON []byte
+
+var adminLabels = func() map[string][4]string {
+	var rows map[string][4]string
+	if err := json.Unmarshal(adminLabelsJSON, &rows); err != nil {
+		panic(err)
+	}
+	return rows
+}()
