@@ -35,7 +35,7 @@ func (b *newsletterBundle) newAPI() http.Handler {
 				return
 			}
 			r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
-			result, err := handler(service, access, r)
+			result, err := handler(service, access.ForSitePermission(permissionManage), r)
 			if err != nil {
 				writeError(w, r, err)
 				return
@@ -254,6 +254,9 @@ func apiSettings(s *service, access bundle.Access, r *http.Request) (any, error)
 }
 
 func apiSaveSettings(s *service, access bundle.Access, r *http.Request) (any, error) {
+	if !access.HasSite(permissionManage, 0) {
+		return nil, bundle.ErrForbidden
+	}
 	var settings Settings
 	if err := readJSON(r, &settings); err != nil {
 		return nil, err

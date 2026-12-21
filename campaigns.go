@@ -80,6 +80,9 @@ func (s *service) preview(ctx context.Context, access bundle.Access, chosen sele
 	if err := s.may(ctx, access, bundle.KindDocument, document.Path, bundle.RightView, bundle.RightPublish); err != nil {
 		return result, nil, err
 	}
+	if !access.HasSite(permissionManage, document.SiteID) {
+		return result, nil, bundle.ErrForbidden
+	}
 	if !document.Published || document.SiteID < 1 {
 		return result, nil, invalid("Das E-Mail-Dokument ist nicht veröffentlicht.")
 	}
@@ -256,7 +259,7 @@ func (s *service) authorize(ctx context.Context, access bundle.Access, item *cam
 	if access.IsAdmin() {
 		return nil
 	}
-	if item.DocumentID == nil {
+	if !access.HasSite(permissionManage, item.SiteID) || item.DocumentID == nil {
 		return bundle.ErrForbidden
 	}
 	document, err := s.host.MailDocument(ctx, access, *item.DocumentID)
