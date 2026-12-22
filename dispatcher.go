@@ -124,6 +124,10 @@ func (s *service) send(ctx context.Context, item claimed, settings Settings) (bo
 // deliver checks the consent once more, inserts the final unsubscribe
 // token and sends the stored mail.
 func (s *service) deliver(ctx context.Context, item claimed) (status string, logID int64, message string, err error) {
+	actor, allowed := s.dispatchAccess(ctx, item)
+	if !allowed {
+		return "failed", 0, "Delivery permission or mail profile unavailable.", nil
+	}
 	token, digest, err := newToken()
 	if err != nil {
 		return "", 0, "", err
@@ -140,7 +144,7 @@ func (s *service) deliver(ctx context.Context, item claimed) (status string, log
 	if !ok {
 		return "failed", 0, "unsubscribe link missing", nil
 	}
-	mail := bundle.RenderedMail{
+	mail := bundle.RenderedMail{SiteID: item.SiteID, Profile: item.Profile, Access: actor,
 		From: item.Sender, To: item.Recipient, ReplyTo: item.ReplyTo, Subject: item.Subject,
 		HTML: html, ListUnsubscribe: link.String(),
 		Data: map[string]any{"campaign": item.CampaignID, "delivery": item.ID},

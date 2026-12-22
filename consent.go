@@ -75,6 +75,10 @@ func (s subscriber) Subscribe(ctx context.Context, input site.NewsletterSubscrip
 	if err != nil {
 		return err
 	}
+	profile, err := s.service.routeProfile(ctx, host.SystemAccess("newsletter confirmation"), s.siteID, "")
+	if err != nil {
+		return err
+	}
 	created, err := s.service.store.RequestConsent(ctx, s.siteID, email, input.ConsentText, digest, confirmationLifetime)
 	if err != nil || !created {
 		return err
@@ -84,7 +88,7 @@ func (s subscriber) Subscribe(ctx context.Context, input site.NewsletterSubscrip
 		data = map[string]any{}
 	}
 	data["ConfirmationURL"] = link
-	message := site.EmailMessage{DocumentID: document.ID, Recipients: []string{email}, Data: data}
+	message := site.EmailMessage{Profile: profile, DocumentID: document.ID, Recipients: []string{email}, Data: data}
 	s.service.confirmations.Go(func() {
 		s.service.confirmationSlots <- struct{}{}
 		defer func() { <-s.service.confirmationSlots }()

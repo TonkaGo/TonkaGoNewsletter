@@ -18,6 +18,7 @@ import (
 // selection is the audience of a campaign: the objects of one class with
 // an e-mail field, optionally filtered.
 type selection struct {
+	Profile    string          `json:"smtp_profile"`
 	DocumentID int64           `json:"document_id"`
 	ClassID    int64           `json:"class_id"`
 	EmailField string          `json:"email_field"`
@@ -44,6 +45,7 @@ type duplicate struct {
 
 // preview is the checked audience; nothing is sent.
 type preview struct {
+	Profile    string
 	SiteID     int64
 	Recipients []recipient
 	Excluded   []objectRef
@@ -87,6 +89,10 @@ func (s *service) preview(ctx context.Context, access bundle.Access, chosen sele
 		return result, nil, invalid("The email document is unpublished.")
 	}
 	result.SiteID = document.SiteID
+	result.Profile, err = s.routeProfile(ctx, access, result.SiteID, chosen.Profile)
+	if err != nil {
+		return result, nil, err
+	}
 	class, err := s.host.ClassDetail(ctx, access, chosen.ClassID)
 	if err != nil {
 		return result, nil, err
@@ -217,7 +223,7 @@ func (s *service) start(ctx context.Context, access bundle.Access, chosen select
 			Sender: document.From, ReplyTo: document.ReplyTo, Subject: subject, HTML: html, Placeholder: token,
 		})
 	}
-	id, err := s.store.Create(ctx, audience.SiteID, document.ID, access.UserID(), sendAt, snapshots)
+	id, err := s.store.Create(ctx, audience.SiteID, document.ID, access.UserID(), sendAt, snapshots, audience.Profile)
 	if err != nil {
 		return 0, err
 	}

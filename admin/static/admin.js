@@ -145,7 +145,7 @@
     if (!classID) throw new Error("Bitte eine Objektklasse wählen.");
     const emailField = element("email-field").value;
     if (!emailField) throw new Error("Bitte ein E-Mail-Feld wählen.");
-    const selection = { document_id: documentID, class_id: classID, email_field: emailField };
+    const selection = { smtp_profile: element("smtp-profile").value, document_id: documentID, class_id: classID, email_field: emailField };
     const published = element("published").value;
     if (published) selection.published = published === "true";
     const raw = element("data-filter").value.trim();
@@ -212,11 +212,44 @@
     }
   }
 
+  let profileRequest = 0;
+  async function updateProfiles(save) {
+    const requestID = ++profileRequest;
+    const document_id = Number(element("document-id").value);
+    const select = element("smtp-profile");
+    const key = select.value;
+    select.length = 2;
+    select.value = "";
+    element("smtp-wrap").hidden = element("smtp-save").hidden = true;
+    invalidatePreview();
+    if (!document_id) return;
+    const body = {document_id};
+    if (save) body.save = key === "@site" ? "" : key;
+    const result = await post("/profiles", body);
+    if (requestID !== profileRequest) return;
+    const names = result.profiles || [];
+    if (names.length < 2) return;
+    for (const name of names) select.appendChild(option(name, name));
+    const inherit = select.options[0];
+    if (!inherit.dataset.label) inherit.dataset.label = inherit.textContent;
+    inherit.textContent = inherit.dataset.label + (names.includes(result.current) ? " · " + result.current : "");
+    element("smtp-wrap").hidden = false;
+    element("smtp-save").hidden = !result.admin;
+    element("smtp-save").disabled = true;
+  }
+
   async function initRecipients() {
     const [classes] = await Promise.all([
       request("/admin/api/v1/classes"),
       fillDocuments(element("document-id"), "– E-Mail-Dokument wählen –"),
     ]);
+    element("document-id").addEventListener("change", () => updateProfiles(false).catch(fail));
+    element("smtp-profile").addEventListener("change", () => {
+      invalidatePreview();
+      element("smtp-save").disabled = !element("smtp-profile").value;
+    });
+    element("smtp-save").addEventListener("click", () => updateProfiles(true).catch(fail));
+    await updateProfiles(false);
     const select = element("class-id");
     select.textContent = "";
     select.appendChild(option("", "– Klasse wählen –"));

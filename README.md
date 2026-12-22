@@ -207,3 +207,21 @@ email content in Email documents and audience records in CMS objects.
 Use the campaign object for inspection. Editing its counters cannot trigger a
 send. The delivery queue, consent history and tokens require transactional
 storage. Removing a bundle does not delete that history.
+
+## SMTP selection and permissions
+
+With Core beta.4 configure named transports and grant the relevant
+`smtp.send.<name>` permission plus `newsletters.manage` on the website.
+Select a published Email document in the recipients view. When at least two
+profiles are available, choose a profile or inherit the newsletter default.
+Administrators can save a default for this website. Select **Use website
+setting** and save to clear it. Confirmation emails use the newsletter
+preference and otherwise the website setting.
+
+Preview and confirm after changing a profile. Each campaign stores the
+resolved name. Scheduled sends and retries use that name and recheck the
+creator's current permissions. Missing permissions, an inactive account,
+a missing document or a revoked profile prevent delivery. Review the queue
+and restore permissions before retrying. Finish legacy campaigns before
+enabling named transports. They have no pinned name. The regular Studio
+document test send uses the website profile.

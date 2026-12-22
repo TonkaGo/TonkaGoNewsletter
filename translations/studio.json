@@ -718,5 +718,29 @@
     "Rechargez et réessayez.",
     "Ricarica e riprova.",
     "Recarga y vuelve a intentarlo."
+  ],
+  "SMTP server": [
+    "SMTP-Server",
+    "Serveur SMTP",
+    "Server SMTP",
+    "Servidor SMTP"
+  ],
+  "Newsletter default": [
+    "Newsletter-Standard",
+    "Par défaut pour la newsletter",
+    "Predefinito newsletter",
+    "Predeterminado del boletín"
+  ],
+  "Use website setting": [
+    "Website-Einstellung verwenden",
+    "Utiliser le réglage du site",
+    "Usa impostazione del sito",
+    "Usar configuración del sitio"
+  ],
+  "Save as newsletter default for this website": [
+    "Als Newsletter-Standard für diese Website speichern",
+    "Enregistrer par défaut pour les newsletters de ce site",
+    "Salva come predefinito per le newsletter di questo sito",
+    "Guardar por defecto para los boletines de este sitio"
   ]
 }

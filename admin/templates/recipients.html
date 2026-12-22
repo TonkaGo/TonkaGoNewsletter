@@ -8,6 +8,10 @@
       <label class="studio-field"><span>{{ t "Email document" }}</span>
         <select id="document-id" required><option value="">{{ t "– Loading –" }}</option></select>
       </label>
+      <label class="studio-field" id="smtp-wrap" hidden><span>{{ t "SMTP server" }}</span>
+        <select id="smtp-profile"><option value="">{{ t "Newsletter default" }}</option><option value="@site">{{ t "Use website setting" }}</option></select>
+      </label>
+      <button type="button" class="studio-button" hidden id="smtp-save">{{ t "Save as newsletter default for this website" }}</button>
       <label class="studio-field"><span>{{ t "Object class" }}</span>
         <select id="class-id" required><option value="">{{ t "– Loading –" }}</option></select>
       </label>

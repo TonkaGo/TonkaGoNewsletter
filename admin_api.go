@@ -45,6 +45,7 @@ func (b *newsletterBundle) newAPI() http.Handler {
 		})
 	}
 	route("GET /documents", b.apiDocuments)
+	route("POST /profiles", apiProfiles)
 	route("POST /preview", apiPreview)
 	route("GET /campaigns", apiCampaigns)
 	route("POST /campaigns", apiStart)

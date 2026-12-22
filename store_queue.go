@@ -80,7 +80,7 @@ func scanCampaign(row pgx.Row) (campaign, error) {
 
 // Create stores the campaign with every frozen mail in one transaction:
 // running without sendAt, otherwise scheduled.
-func (s store) Create(ctx context.Context, siteID, documentID, userID int64, sendAt *time.Time, snapshots []snapshot) (int64, error) {
+func (s store) Create(ctx context.Context, siteID, documentID, userID int64, sendAt *time.Time, snapshots []snapshot, profile string) (int64, error) {
 	if len(snapshots) == 0 {
 		return 0, invalid("No recipients selected.")
 	}
@@ -90,8 +90,8 @@ func (s store) Create(ctx context.Context, siteID, documentID, userID int64, sen
 		if sendAt != nil {
 			status = statusScheduled
 		}
-		if err := tx.QueryRow(ctx, `INSERT INTO newsletter_campaigns (site_id, document_id, created_by, status, scheduled_at)
-			VALUES ($1, $2, $3, $4, $5) RETURNING id`, siteID, documentID, userID, status, sendAt).Scan(&id); err != nil {
+		if err := tx.QueryRow(ctx, `INSERT INTO newsletter_campaigns (site_id, document_id, created_by, status, scheduled_at,smtp_profile)
+			VALUES ($1, $2, $3, $4, $5,$6) RETURNING id`, siteID, documentID, userID, status, sendAt, profile).Scan(&id); err != nil {
 			return fmt.Errorf("create newsletter campaign: %w", err)
 		}
 		for _, item := range snapshots {
@@ -307,6 +307,8 @@ func (s store) idList(ctx context.Context, sql string) ([]int64, error) {
 
 // claimed is one delivery reserved for sending.
 type claimed struct {
+	SiteID, OwnerID int64
+	Profile         string
 	snapshot
 	ID         int64
 	CampaignID int64
@@ -333,11 +335,11 @@ func (s store) Claim(ctx context.Context, settings Settings, lease time.Duration
 			return fmt.Errorf("lock newsletter throttle: %w", err)
 		}
 		next := claimed{Token: token}
-		err := tx.QueryRow(ctx, `SELECT delivery.id, delivery.campaign_id, campaign.document_id FROM newsletter_deliveries AS delivery
+		err := tx.QueryRow(ctx, `SELECT delivery.id, delivery.campaign_id, campaign.document_id,campaign.site_id,COALESCE(campaign.created_by,0),campaign.smtp_profile FROM newsletter_deliveries AS delivery
 			JOIN newsletter_campaigns AS campaign ON campaign.id = delivery.campaign_id
 			WHERE campaign.status = 'running' AND delivery.status = 'pending' AND NOT EXISTS (
 				SELECT 1 FROM newsletter_deliveries WHERE campaign_id = campaign.id AND status = 'sending')
-			ORDER BY delivery.id LIMIT 1 FOR UPDATE OF delivery, campaign SKIP LOCKED`).Scan(&next.ID, &next.CampaignID, &next.DocumentID)
+			ORDER BY delivery.id LIMIT 1 FOR UPDATE OF delivery, campaign SKIP LOCKED`).Scan(&next.ID, &next.CampaignID, &next.DocumentID, &next.SiteID, &next.OwnerID, &next.Profile)
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil
 		}

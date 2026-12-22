@@ -19,7 +19,7 @@ import (
 var BundleManifest = tonkago.BundleManifest{
 	Key:             "newsletter",
 	Name:            "TonkaGoNewsletter",
-	Version:         "0.2.0-beta.2",
+	Version:         "0.2.0-beta.4",
 	Description:     "Newsletter: subscriptions, recipients, scheduled campaigns and throttled sending",
 	StudioModule:    "/studio-module.js",
 	Permissions:     []string{permissionManage},
@@ -41,6 +41,7 @@ var BundleManifest = tonkago.BundleManifest{
 		{Method: "GET", Path: "/admin/plugins/newsletter/queue"},
 		{Method: "GET", Path: "/admin/plugins/newsletter/settings"},
 		{Method: "GET", Path: apiPrefix + "/documents"},
+		{Method: "POST", Path: apiPrefix + "/profiles"},
 		{Method: "POST", Path: apiPrefix + "/preview"},
 		{Method: "GET", Path: apiPrefix + "/campaigns"},
 		{Method: "POST", Path: apiPrefix + "/campaigns"},

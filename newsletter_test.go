@@ -699,3 +699,42 @@ func TestUnsubscribeLink(t *testing.T) {
 		t.Errorf("missing domain = %v", err)
 	}
 }
+
+type profileHost struct {
+	coreHost
+	actor      bundle.Access
+	defaultKey string
+	revoked    bool
+}
+
+func (h *profileHost) UserAccess(context.Context, int64) (bundle.Access, error) { return h.actor, nil }
+func (h *profileHost) MailProfiles(context.Context, bundle.Access, int64) ([]string, error) {
+	return []string{"main", "bulk"}, nil
+}
+func (h *profileHost) MailProfile(_ context.Context, _ bundle.Access, _ int64, key string) (string, error) {
+	if h.revoked {
+		return "", bundle.ErrForbidden
+	}
+	if key == "" {
+		return h.defaultKey, nil
+	}
+	return key, nil
+}
+func TestCampaignProfilePinAndRevocation(t *testing.T) {
+	for _, revoked := range []bool{false, true} {
+		f := newFixture(t, "test@example.test")
+		f.fast()
+		h := &profileHost{coreHost: f.service.host, actor: f.admin, defaultKey: "bulk"}
+		f.service.host = h
+		f.start(nil)
+		h.defaultKey = "main"
+		h.revoked = revoked
+		f.dispatch()
+		if revoked && len(f.sent) != 0 {
+			t.Fatal("sent after permission was revoked")
+		}
+		if !revoked && (len(f.sent) != 1 || f.sent[0].Profile != "bulk") {
+			t.Fatal("did not keep the original transport")
+		}
+	}
+}
