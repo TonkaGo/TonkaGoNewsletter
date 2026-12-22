@@ -5,8 +5,8 @@ import (
 	"net/mail"
 	"strings"
 
-	"github.com/tonkago/tonkago/site"
-	"github.com/tonkago/tonkago/site/form"
+	"github.com/TonkaGo/TonkaGoCore/site"
+	"github.com/TonkaGo/TonkaGoCore/site/form"
 )
 
 // DefaultConsentText is shown (and stored as consent) when the editor

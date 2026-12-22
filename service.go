@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tonkago/tonkago/bundle"
-	"github.com/tonkago/tonkago/site"
+	"github.com/TonkaGo/TonkaGoCore/bundle"
+	"github.com/TonkaGo/TonkaGoCore/site"
 )
 
 const permissionManage = "newsletters.manage"

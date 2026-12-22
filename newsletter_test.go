@@ -17,9 +17,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tonkago/tonkago/bundle"
-	"github.com/tonkago/tonkago/bundle/bundletest"
-	"github.com/tonkago/tonkago/site"
+	"github.com/TonkaGo/TonkaGoCore/bundle"
+	"github.com/TonkaGo/TonkaGoCore/bundle/bundletest"
+	"github.com/TonkaGo/TonkaGoCore/site"
 
 	"github.com/TonkaGo/TonkaGoNewsletter/migrations"
 )

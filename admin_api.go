@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tonkago/tonkago/bundle"
-	"github.com/tonkago/tonkago/i18n"
+	"github.com/TonkaGo/TonkaGoCore/bundle"
+	"github.com/TonkaGo/TonkaGoCore/i18n"
 )
 
 const apiPrefix = "/admin/plugins/newsletter/api"

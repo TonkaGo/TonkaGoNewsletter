@@ -3,8 +3,8 @@ module github.com/TonkaGo/TonkaGoNewsletter
 go 1.27.5
 
 require (
+	github.com/TonkaGo/TonkaGoCore v0.2.0-beta.1
 	github.com/jackc/pgx/v5 v5.12.0
-	github.com/tonkago/tonkago v0.1.0
 	golang.org/x/net v0.62.0
 )
 
@@ -40,5 +40,3 @@ require (
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 )
-
-replace github.com/tonkago/tonkago => ../tonkago

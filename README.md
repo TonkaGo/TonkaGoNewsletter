@@ -37,8 +37,7 @@ tonkago.Run(os.Args[1:], os.Stdout,
 )
 ```
 
-For a local checkout next to the project, in `go.mod`:
-`replace github.com/TonkaGo/TonkaGoNewsletter => ../TonkaGoNewsletter`
+Install with `go get github.com/TonkaGo/TonkaGoNewsletter@v0.2.0-beta.1`.
 
 The migrations run at startup. After that **Newsletter** appears in the studio under
 **Communication**. It needs the right "Newsletter verwalten" (manage newsletters,

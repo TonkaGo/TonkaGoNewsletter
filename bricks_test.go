@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tonkago/tonkago/bundle"
+	"github.com/TonkaGo/TonkaGoCore/bundle"
 )
 
 // The newsletter-signup brick ships inside the bundle binary; the

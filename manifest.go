@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/tonkago/tonkago"
-	"github.com/tonkago/tonkago/bundle"
-	"github.com/tonkago/tonkago/site"
+	"github.com/TonkaGo/TonkaGoCore"
+	"github.com/TonkaGo/TonkaGoCore/bundle"
+	"github.com/TonkaGo/TonkaGoCore/site"
 
 	"github.com/TonkaGo/TonkaGoNewsletter/migrations"
 )
@@ -19,7 +19,7 @@ import (
 var BundleManifest = tonkago.BundleManifest{
 	Key:             "newsletter",
 	Name:            "TonkaGoNewsletter",
-	Version:         "0.2.0",
+	Version:         "0.2.0-beta.1",
 	Description:     "Newsletter: subscriptions, recipients, scheduled campaigns and throttled sending",
 	StudioModule:    "/studio-module.js",
 	Permissions:     []string{permissionManage},

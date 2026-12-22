@@ -9,7 +9,7 @@ import (
 	"time"
 	_ "time/tzdata" // time zones without a system database (slim images)
 
-	"github.com/tonkago/tonkago/bundle"
+	"github.com/TonkaGo/TonkaGoCore/bundle"
 )
 
 const (

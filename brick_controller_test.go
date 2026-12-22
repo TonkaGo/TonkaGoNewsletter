@@ -6,9 +6,9 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/tonkago/tonkago/bundle"
-	"github.com/tonkago/tonkago/site"
-	"github.com/tonkago/tonkago/site/form"
+	"github.com/TonkaGo/TonkaGoCore/bundle"
+	"github.com/TonkaGo/TonkaGoCore/site"
+	"github.com/TonkaGo/TonkaGoCore/site/form"
 )
 
 type fakeSubscriber struct {

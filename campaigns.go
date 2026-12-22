@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tonkago/tonkago/bundle"
+	"github.com/TonkaGo/TonkaGoCore/bundle"
 )
 
 // selection is the audience of a campaign: the objects of one class with
