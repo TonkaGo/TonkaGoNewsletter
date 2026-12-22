@@ -45,7 +45,7 @@ The migrations run at startup. After that **Newsletter** appears in the studio u
 
 | Requirement | Why |
 |---|---|
-| `TONKAGO_SMTP_*` | sending |
+| [Named SMTP profiles](https://tonkago.github.io/TonkaGoDocs/Core/emails/#named-transports) or a single shared `TONKAGO_SMTP_HOST` | Configure delivery before starting a campaign. Named profiles replace the single-server connection. |
 | Main domain of the site | used in the confirmation and unsubscribe links |
 | `TONKAGO_PUBLIC_SCHEME` | protocol of the links, default `https`, locally `http` |
 | `TONKAGO_NEWSLETTER_HOURLY_LIMIT` | default of the hourly limit (60); `0` turns sending off |
@@ -141,12 +141,12 @@ only in the tables, which are authoritative.
 
 ## Verify delivery locally
 
-1. Configure the primary site domain and point SMTP at Mailpit in the local demo.
+1. Configure the primary site domain in an isolated test installation. For the single-server Mailpit override, make sure no named profile file is active.
 2. Publish an [email document](docs/email-templates.md) and send a preview to a test address.
 3. Use a list with one confirmed test subscriber. Check the campaign schedule, sending window and hourly limit before starting the campaign.
 4. Inspect the message in Mailpit, including the rendered links. Compare the campaign counters with the Studio email log.
 
-If the queue does not advance, check whether the campaign is paused and whether the next sending window has opened. A zero hourly limit disables delivery. A preview only exercises rendering and SMTP.
+If the queue does not advance, check whether the campaign is paused and whether the next sending window has opened. A zero hourly limit disables delivery. The recipient preview checks eligibility and consent without sending mail. A Studio document test uses the website profile, which can differ from the campaign profile.
 
 ## Tests
 
