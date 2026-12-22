@@ -192,3 +192,7 @@ service responses can retain their original language.
 ## Error handling
 
 Studio delivery history hides raw mail server errors, including previously stored failures. A delivery with unknown status may already have reached its recipient. Check the mail log before retrying. Validation and conflict responses expose only catalog messages.
+
+## Integration
+
+[Lifecycle events and payloads](docs/events.md)

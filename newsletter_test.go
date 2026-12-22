@@ -252,9 +252,9 @@ func TestCampaignSendsFrozenMails(t *testing.T) {
 	if item.Status != statusCompleted || item.Counts["sent"] != 2 {
 		t.Fatalf("campaign = %+v", item)
 	}
-	f.wantEvents("campaign.started", "campaign.completed")
-	if f.data[1]["sent"] != 2 || f.data[1]["campaign_id"] != id {
-		t.Fatalf("event data = %v", f.data[1])
+	f.wantEvents("campaign.started", "delivery.sent", "delivery.sent", "campaign.completed")
+	if f.data[3]["sent"] != 2 || f.data[3]["campaign_id"] != id {
+		t.Fatalf("event data = %v", f.data[3])
 	}
 	// The mirror object follows.
 	object, err := f.GetObject(t.Context(), f.admin, *item.MirrorObjectID)
@@ -332,7 +332,7 @@ func TestScheduledCampaign(t *testing.T) {
 	if len(f.sent) != 1 || f.state(id).Status != statusCompleted {
 		t.Fatalf("sent = %d, campaign = %+v", len(f.sent), f.state(id))
 	}
-	f.wantEvents("campaign.scheduled", "campaign.paused", "campaign.scheduled", "campaign.started", "campaign.completed")
+	f.wantEvents("campaign.scheduled", "campaign.paused", "campaign.scheduled", "campaign.started", "delivery.sent", "campaign.completed")
 }
 
 func TestCancelDiscardsUnsentMails(t *testing.T) {
@@ -354,7 +354,7 @@ func TestCancelDiscardsUnsentMails(t *testing.T) {
 			t.Fatalf("%s after cancel = %v", action, err)
 		}
 	}
-	f.wantEvents("campaign.started", "campaign.cancelled")
+	f.wantEvents("campaign.started", "delivery.sent", "campaign.cancelled")
 }
 
 func TestFailuresPauseAndRetry(t *testing.T) {
@@ -375,7 +375,7 @@ func TestFailuresPauseAndRetry(t *testing.T) {
 	if item.Status != statusPaused || item.PauseReason != reasonFailures || item.Counts["sent"] != 1 || item.Counts["failed"] != 2 || item.Counts["unknown"] != 1 {
 		t.Fatalf("campaign = %+v", item)
 	}
-	f.wantEvents("campaign.started", "campaign.failed")
+	f.wantEvents("campaign.started", "delivery.failed", "delivery.sent", "delivery.failed", "delivery.unknown", "campaign.failed")
 	// Retry needs the acknowledgement and waits for the resume.
 	f.sendErr = nil
 	ctx := t.Context()

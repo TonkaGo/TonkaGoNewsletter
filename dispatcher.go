@@ -107,6 +107,11 @@ func (s *service) send(ctx context.Context, item claimed, settings Settings) (bo
 	if err != nil {
 		return false, err
 	}
+	if status == "sent" || status == "failed" || status == "unknown" {
+		if err := s.host.EmitEvent(finishCtx, "newsletter.delivery."+status, map[string]any{"campaign_id": item.CampaignID, "delivery_id": item.ID}); err != nil {
+			slog.WarnContext(finishCtx, "Delivery event unavailable", "delivery", item.ID)
+		}
+	}
 	switch state {
 	case statusPaused:
 		s.campaignChanged(finishCtx, item.CampaignID, "failed")
