@@ -196,3 +196,14 @@ Studio delivery history hides raw mail server errors, including previously store
 ## Integration
 
 [Lifecycle events and payloads](docs/events.md)
+
+## Database ownership
+
+Migration 930000 installs the campaign class and delivery tables before
+the schedule and consent migrations. Core beta.3 requires this version
+for new installations. Existing tables and IDs are retained. Run the bundle
+migration explicitly when automatic migrations are disabled. Keep the
+email content in Email documents and audience records in CMS objects.
+Use the campaign object for inspection. Editing its counters cannot trigger a
+send. The delivery queue, consent history and tokens require transactional
+storage. Removing a bundle does not delete that history.
