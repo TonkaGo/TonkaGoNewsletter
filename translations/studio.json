@@ -742,5 +742,179 @@
     "Enregistrer par défaut pour les newsletters de ce site",
     "Salva come predefinito per le newsletter di questo sito",
     "Guardar por defecto para los boletines de este sitio"
+  ],
+  "All": [
+    "alle",
+    "Tous",
+    "Tutti",
+    "Todos"
+  ],
+  "Cancelled": [
+    "abgebrochen",
+    "Annulée",
+    "Annullata",
+    "Cancelada"
+  ],
+  "Completed": [
+    "abgeschlossen",
+    "Terminée",
+    "Completata",
+    "Completada"
+  ],
+  "Created": [
+    "angelegt",
+    "Création",
+    "Creazione",
+    "Creación"
+  ],
+  "Deleted": [
+    "gelöscht",
+    "Supprimé",
+    "Eliminato",
+    "Eliminado"
+  ],
+  "Document": [
+    "Dokument",
+    "Document",
+    "Documento",
+    "Documento"
+  ],
+  "Draft": [
+    "Entwurf",
+    "Brouillon",
+    "Bozza",
+    "Borrador"
+  ],
+  "Emails per hour": [
+    "E-Mails pro Stunde",
+    "E-mails par heure",
+    "Email all’ora",
+    "Correos por hora"
+  ],
+  "Estimated duration": [
+    "Geschätzte Dauer",
+    "Durée estimée",
+    "Durata stimata",
+    "Duración estimada"
+  ],
+  "Failed": [
+    "fehlgeschlagen",
+    "Échec",
+    "Errore",
+    "Error"
+  ],
+  "Invalid email address": [
+    "keine gültige E-Mail-Adresse",
+    "Adresse e-mail invalide",
+    "Indirizzo non valido",
+    "Correo no válido"
+  ],
+  "No campaigns yet. Start in Recipients.": [
+    "Noch keine Kampagnen. Im Tab „Empfänger“ legst du die erste an.",
+    "Aucune campagne. Ouvrez Destinataires.",
+    "Nessuna campagna. Apri Destinatari.",
+    "Sin campañas. Abre Destinatarios."
+  ],
+  "No confirmed consent": [
+    "keine bestätigte Einwilligung",
+    "Consentement non confirmé",
+    "Consenso non confermato",
+    "Consentimiento sin confirmar"
+  ],
+  "None": [
+    "– keine –",
+    "Aucun",
+    "Nessuno",
+    "Ninguno"
+  ],
+  "Paused": [
+    "pausiert",
+    "En pause",
+    "In pausa",
+    "En pausa"
+  ],
+  "Pending": [
+    "wartet",
+    "En attente",
+    "In attesa",
+    "Pendiente"
+  ],
+  "Preview loaded. Check the list before starting the campaign.": [
+    "Vorschau geladen. Prüfe die Liste, bevor du die Kampagne startest.",
+    "Aperçu chargé. Vérifiez la liste avant de lancer la campagne.",
+    "Anteprima caricata. Verifica la lista prima di avviare la campagna.",
+    "Vista previa cargada. Revisa la lista antes de iniciar la campaña."
+  ],
+  "Running": [
+    "läuft",
+    "En cours",
+    "In corso",
+    "En curso"
+  ],
+  "Schedule delivery": [
+    "Versand planen",
+    "Planifier l’envoi",
+    "Pianifica invio",
+    "Programar envío"
+  ],
+  "Scheduled": [
+    "geplant",
+    "Planifiée",
+    "Programmata",
+    "Programada"
+  ],
+  "Scheduled for": [
+    "Versand ab",
+    "Envoi prévu le",
+    "Invio previsto per",
+    "Envío previsto para"
+  ],
+  "Select class": [
+    "– Klasse wählen –",
+    "Choisir une classe",
+    "Scegli classe",
+    "Elegir clase"
+  ],
+  "Select email document": [
+    "– E-Mail-Dokument wählen –",
+    "Choisir un document e-mail",
+    "Scegli documento email",
+    "Elegir documento de correo"
+  ],
+  "Sending": [
+    "wird gesendet",
+    "Envoi",
+    "Invio",
+    "Enviando"
+  ],
+  "Sent": [
+    "gesendet",
+    "Envoyé",
+    "Inviato",
+    "Enviado"
+  ],
+  "Skipped": [
+    "übersprungen",
+    "Ignoré",
+    "Ignorato",
+    "Omitido"
+  ],
+  "Unknown": [
+    "unklar",
+    "Inconnu",
+    "Sconosciuto",
+    "Desconocido"
+  ],
+  "Unpublished": [
+    "unveröffentlicht",
+    "Non publié",
+    "Non pubblicato",
+    "Sin publicar"
+  ],
+  "Updated": [
+    "geändert",
+    "Modification",
+    "Modifica",
+    "Actualización"
   ]
 }

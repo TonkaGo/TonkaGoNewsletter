@@ -7,16 +7,17 @@
   const API = "/admin/plugins/newsletter/api";
   const state = { csrf: null, fingerprint: null };
 
+  const labels = document.getElementById("newsletter-labels").dataset;
   const STATUS = {
-    draft: "Entwurf", scheduled: "geplant", running: "läuft", paused: "pausiert", completed: "abgeschlossen", cancelled: "abgebrochen",
-    pending: "wartet", sending: "wird gesendet", sent: "gesendet", failed: "fehlgeschlagen", unknown: "unklar", skipped: "übersprungen",
+    draft: labels.draft, scheduled: labels.scheduled, running: labels.running, paused: labels.paused, completed: labels.completed, cancelled: labels.cancelled,
+    pending: labels.pending, sending: labels.sending, sent: labels.sent, failed: labels.failed, unknown: labels.unknown, skipped: labels.skipped,
   };
   const REASON = {
     manual: "von Hand pausiert", unscheduled: "Planung aufgehoben", failures: "zu viele Fehler in Folge",
     failed: "Versand fehlgeschlagen", unknown: "Ergebnis unklar",
     "send interrupted": "Versand unterbrochen", "explicit retry": "erneuter Versand vorgemerkt",
   };
-  const EXCLUDED = { invalid_email: "keine gültige E-Mail-Adresse", unconfirmed_consent: "keine bestätigte Einwilligung" };
+  const EXCLUDED = { invalid_email: labels.invalid, unconfirmed_consent: labels.missing };
 
   function element(id) {
     return document.getElementById(id);
@@ -59,15 +60,15 @@
   function formatTime(value) {
     if (!value) return "–";
     const date = new Date(value);
-    return isNaN(date) ? value : date.toLocaleString("de-CH", { dateStyle: "medium", timeStyle: "short" });
+    return isNaN(date) ? value : date.toLocaleString(document.documentElement.lang, { dateStyle: "medium", timeStyle: "short" });
   }
 
   // Lower bound of the sending time at the hourly limit.
   function duration(mails, perHour) {
     const minutes = Math.ceil((mails / perHour) * 60);
-    if (minutes < 60) return "etwa " + Math.max(1, minutes) + " Minuten";
-    const hours = minutes / 60;
-    return hours < 48 ? "etwa " + Math.round(hours) + " Stunden" : "etwa " + Math.round(hours / 24) + " Tage";
+    const [amount, unit] = minutes < 60 ? [minutes, "minute"]
+      : minutes < 2880 ? [Math.round(minutes / 60), "hour"] : [Math.round(minutes / 1440), "day"];
+    return new Intl.NumberFormat(document.documentElement.lang, { style: "unit", unit, unitDisplay: "long" }).format(Math.max(1, amount));
   }
 
   function badge(status) {
@@ -98,7 +99,7 @@
       const cell = body.insertRow().insertCell();
       cell.colSpan = table.tHead.rows[0].cells.length;
       cell.className = "empty";
-      cell.textContent = "– keine –";
+      cell.textContent = labels.empty;
       return;
     }
     for (const item of rows) {
@@ -130,7 +131,7 @@
     select.textContent = "";
     select.appendChild(option("", placeholder));
     for (const item of documents) {
-      select.appendChild(option(item.id, item.path + " (#" + item.id + (item.published ? ")" : ", unveröffentlicht)")));
+      select.appendChild(option(item.id, item.path + " (#" + item.id + (item.published ? ")" : ", " + labels.unpublished + ")")));
     }
     const wanted = queryNumber("document");
     if (wanted && documents.some((item) => item.id === wanted)) select.value = wanted;
@@ -185,8 +186,9 @@
     element("excluded-count").textContent = preview.excluded.length;
     element("duplicate-count").textContent = preview.duplicates.length;
     element("preview-summary").textContent = count
-      ? count + " Empfänger · Versanddauer bei " + preview.hourly_limit + " Mails pro Stunde: " + duration(count, preview.hourly_limit)
-      : "Keine Empfänger mit bestätigter Einwilligung.";
+      ? labels.recipients + " · " + count + " · " + labels.limit + " · " + preview.hourly_limit +
+        " · " + labels.estimate + " · " + duration(count, preview.hourly_limit)
+      : labels.noConsent;
     fillTable(element("recipients-table"), preview.recipients, (item) => ["#" + item.object_id, item.path, item.email]);
     fillTable(element("excluded-table"), preview.excluded, (item) => ["#" + item.object_id, item.path, EXCLUDED[item.reason] || item.reason]);
     fillTable(element("duplicates-table"), preview.duplicates, (item) => [item.email, item.objects.map((object) => "#" + object.object_id + " " + object.path).join(", ")]);
@@ -195,7 +197,7 @@
 
   async function previewRecipients() {
     renderPreview(await post("/preview", readSelection()));
-    notice("Vorschau geladen. Prüfe die Liste, bevor du die Kampagne startest.", "success");
+    notice(labels.preview, "success");
   }
 
   async function startCampaign() {
@@ -241,7 +243,7 @@
   async function initRecipients() {
     const [classes] = await Promise.all([
       request("/admin/api/v1/classes"),
-      fillDocuments(element("document-id"), "– E-Mail-Dokument wählen –"),
+      fillDocuments(element("document-id"), labels.selectDocument),
     ]);
     element("document-id").addEventListener("change", () => updateProfiles(false).catch(fail));
     element("smtp-profile").addEventListener("change", () => {
@@ -252,7 +254,7 @@
     await updateProfiles(false);
     const select = element("class-id");
     select.textContent = "";
-    select.appendChild(option("", "– Klasse wählen –"));
+    select.appendChild(option("", labels.selectClass));
     for (const item of classes) select.appendChild(option(item.id, item.name + " (" + item.key + ")"));
     select.addEventListener("change", () => {
       invalidatePreview();
@@ -273,7 +275,7 @@
       radio.addEventListener("change", () => {
         const later = radio.value === "later";
         element("send-at").disabled = !later;
-        element("start-campaign").textContent = later ? "Versand planen" : "Jetzt starten";
+        element("start-campaign").textContent = later ? labels.schedule : labels.start;
       });
     }
     element("start-form").addEventListener("submit", (event) => {
@@ -300,9 +302,9 @@
     if (campaign.pause_reason && is("paused")) {
       find(".pause-reason").textContent = REASON[campaign.pause_reason] || campaign.pause_reason;
     }
-    find(".meta").textContent = "Dokument " + (campaign.document_id ? "#" + campaign.document_id : "gelöscht") +
-      " · angelegt " + formatTime(campaign.created_at) + " · geändert " + formatTime(campaign.updated_at);
-    if (is("scheduled")) find(".schedule-info").textContent = "Versand ab " + formatTime(campaign.scheduled_at);
+    find(".meta").textContent = labels.document + " " + (campaign.document_id ? "#" + campaign.document_id : labels.deleted) +
+      " · " + labels.created + " " + formatTime(campaign.created_at) + " · " + labels.updated + " " + formatTime(campaign.updated_at);
+    if (is("scheduled")) find(".schedule-info").textContent = labels.scheduledFor + " " + formatTime(campaign.scheduled_at);
     const counts = campaign.counts || {};
     const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
     const done = total - (counts.pending || 0) - (counts.sending || 0);
@@ -316,14 +318,14 @@
       if (!visible) { button.remove(); return; }
       button.addEventListener("click", handler);
     };
-    show(".action-pause", is("running"), () => runAction(campaign.id, "pause", null, "pausiert"));
-    show(".action-resume", is("paused", "scheduled"), () => runAction(campaign.id, "resume", null, "läuft"));
-    if (is("scheduled")) find(".action-resume").textContent = "Jetzt starten";
+    show(".action-pause", is("running"), () => runAction(campaign.id, "pause", null, labels.paused));
+    show(".action-resume", is("paused", "scheduled"), () => runAction(campaign.id, "resume", null, labels.running));
+    if (is("scheduled")) find(".action-resume").textContent = labels.start;
     show(".action-unschedule", is("scheduled"), () => runAction(campaign.id, "unschedule", null, "ist nicht mehr geplant"));
     show(".action-cancel", is("draft", "scheduled", "running", "paused"), () => {
       const open = counts.pending || 0;
       if (!window.confirm("Kampagne #" + campaign.id + " abbrechen? " + open + " noch nicht versendete Mails werden verworfen. Das lässt sich nicht rückgängig machen.")) return;
-      runAction(campaign.id, "cancel", null, "abgebrochen");
+      runAction(campaign.id, "cancel", null, labels.cancelled);
     });
     const schedule = find(".schedule-form");
     if (is("paused", "scheduled")) {
@@ -334,7 +336,7 @@
       schedule.addEventListener("submit", (event) => {
         event.preventDefault();
         try {
-          runAction(campaign.id, "schedule", { send_at: sendAt(input) }, "geplant");
+          runAction(campaign.id, "schedule", { send_at: sendAt(input) }, labels.scheduled);
         } catch (error) {
           fail(error);
         }
@@ -353,13 +355,13 @@
     const campaigns = await api("/campaigns" + (documentID ? "?document=" + documentID : ""));
     const list = element("campaign-list");
     list.textContent = "";
-    if (!campaigns.length) list.appendChild(emptyNote("Noch keine Kampagnen. Im Tab „Empfänger“ legst du die erste an."));
+    if (!campaigns.length) list.appendChild(emptyNote(labels.none));
     for (const campaign of campaigns) list.appendChild(campaignCard(campaign));
     return campaigns;
   }
 
   async function initCampaigns() {
-    await fillDocuments(element("document-id"), "Alle E-Mail-Dokumente");
+    await fillDocuments(element("document-id"), labels.allDocuments);
     element("document-id").addEventListener("change", () => loadCampaigns().catch(fail));
     element("refresh").addEventListener("click", () => loadCampaigns().catch(fail));
     const campaigns = await loadCampaigns();

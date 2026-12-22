@@ -1,8 +1,10 @@
 package tonkagonewsletter
 
 import (
+	"bytes"
 	"html/template"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -25,6 +27,34 @@ func TestAdminPageCatalog(t *testing.T) {
 		for _, lang := range []string{"de", "fr", "it", "es"} {
 			if labels[lang][key] == "" {
 				t.Fatal(key, lang)
+			}
+		}
+	}
+}
+
+func TestNewsletterDynamicLabels(t *testing.T) {
+	for _, lang := range []string{"en", "de", "fr", "it", "es"} {
+		labels := (&newsletterBundle{}).Labels()[lang]
+		translate := func(s string) string {
+			if lang == "en" {
+				return s
+			}
+			if labels[s] == "" {
+				t.Errorf("missing %s label %q", lang, s)
+			}
+			return labels[s]
+		}
+		view, err := template.New("layout.html").Funcs(template.FuncMap{"t": translate, "lang": func() string { return lang }}).ParseFiles("admin/templates/layout.html", "admin/templates/recipients.html")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var out bytes.Buffer
+		if err = view.Execute(&out, map[string]string{"Version": "test"}); err != nil {
+			t.Fatal(err)
+		}
+		for _, attr := range []string{`data-unpublished="` + translate("Unpublished") + `"`, `data-no-consent="` + translate("No recipients with confirmed consent.") + `"`} {
+			if !strings.Contains(out.String(), attr) {
+				t.Errorf("missing %s", attr)
 			}
 		}
 	}

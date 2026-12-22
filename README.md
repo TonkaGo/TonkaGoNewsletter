@@ -225,3 +225,10 @@ a missing document or a revoked profile prevent delivery. Review the queue
 and restore permissions before retrying. Finish legacy campaigns before
 enabling named transports. They have no pinned name. The regular Studio
 document test send uses the website profile.
+
+## Recipient preview language
+
+The recipient picker, consent summary and campaign status labels use
+the Studio profile language. Edit the bundle entries in Studio translations
+to change their wording. Reload the page after changing a translation.
+A preview checks the selected website and never sends mail.

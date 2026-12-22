@@ -17,6 +17,39 @@
   </header>
   <div id="notice" class="plugin-notice is-info" role="status" hidden></div>
   <main class="plugin-body"><div class="studio-page">{{ template "content" . }}</div></main>
+  <div hidden id="newsletter-labels"
+  data-draft="{{ t "Draft" }}"
+  data-scheduled="{{ t "Scheduled" }}"
+  data-running="{{ t "Running" }}"
+  data-paused="{{ t "Paused" }}"
+  data-completed="{{ t "Completed" }}"
+  data-cancelled="{{ t "Cancelled" }}"
+  data-pending="{{ t "Pending" }}"
+  data-sending="{{ t "Sending" }}"
+  data-sent="{{ t "Sent" }}"
+  data-failed="{{ t "Failed" }}"
+  data-unknown="{{ t "Unknown" }}"
+  data-skipped="{{ t "Skipped" }}"
+  data-missing="{{ t "No confirmed consent" }}"
+  data-invalid="{{ t "Invalid email address" }}"
+  data-empty="{{ t "None" }}"
+  data-select-document="{{ t "Select email document" }}"
+  data-select-class="{{ t "Select class" }}"
+  data-all-documents="{{ t "All email documents" }}"
+  data-no-consent="{{ t "No recipients with confirmed consent." }}"
+  data-preview="{{ t "Preview loaded. Check the list before starting the campaign." }}"
+  data-schedule="{{ t "Schedule delivery" }}"
+  data-start="{{ t "Start now" }}"
+  data-unpublished="{{ t "Unpublished" }}"
+  data-document="{{ t "Document" }}"
+  data-created="{{ t "Created" }}"
+  data-updated="{{ t "Updated" }}"
+  data-deleted="{{ t "Deleted" }}"
+  data-scheduled-for="{{ t "Scheduled for" }}"
+  data-estimate="{{ t "Estimated duration" }}"
+  data-limit="{{ t "Emails per hour" }}"
+  data-recipients="{{ t "Recipients" }}"
+  data-none="{{ t "No campaigns yet. Start in Recipients." }}"></div>
   <script src="/admin/plugins/newsletter/static/admin.js"></script>
 </body>
 </html>
