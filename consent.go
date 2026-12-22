@@ -128,7 +128,7 @@ func publicLanguage(r *http.Request) string {
 			return code
 		}
 	}
-	return "de"
+	return "en"
 }
 
 var publicPage = template.Must(template.New("public").Parse(`<!doctype html>
