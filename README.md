@@ -163,31 +163,16 @@ Its variables are listed at the top of the script.
 
 PolyForm Shield 1.0.0, see [LICENSE](LICENSE). The name "TonkaGo" is a trademark, see [TRADEMARK.md](TRADEMARK.md).
 
-## Bundle translations
+## Texts and Studio controls
 
-Run `tonkago translations install` after installing or updating bundles. This adds missing entries and keeps saved edits. In Studio, open **Translations**, select `studio`, then choose **Bundle · newsletter**. Edit a cell, save and reload the affected view. The explicit `--overwrite` option resets existing catalog entries across bundles and Core.
-
-The bundle embeds `translations/studio.json`. Each English key maps to German, French, Italian and Spanish, in that order. Rebuild the application after changing the files. Studio labels follow the user profile language across sites. Site content and access rights are managed independently.
+The texts are delivered in five languages and appear in Studio under **Translations** as **Bundle · newsletter**.
+[Bundle translations](https://tonkago.github.io/TonkaGoDocs/Core/bundles/#bundle-translations) explains how to install and edit them.
+Update Studio together with this bundle, because the pages use its
+[controls](https://tonkago.github.io/TonkaGoDocs/Studio/sdk-ui/#controls-in-bundle-pages).
 
 ## Website roles
 
 Scoped `newsletters.manage` requires access to the campaign site and the email document. Existing recipient object checks and publication rights still apply. Confirm that the email document belongs to the intended site. Saving shared delivery settings requires an unrestricted management grant.
-
-## Shared Studio controls
-
-The campaign queue uses the Studio campaign selector. Recipient, exclusion and duplicate previews use sortable grids. Preview and settings forms use Studio submit buttons with native browser validation. Sorting a preview leaves the recipient fingerprint, consent checks and send order unchanged.
-
-The [Studio iframe controls](https://github.com/TonkaGo/TonkaGoStudio/blob/main/docs/sdk-ui.md#controls-in-bundle-pages) load from the installed Studio build. Update Studio alongside this bundle to enable them. Older installations keep the HTML controls. No new permission or database migration is required.
-
-## Studio error messages
-
-The bundle ships Studio messages in `translations/studio.json`. Each English
-label maps to German, French, Italian and Spanish, in that order. Rebuild the
-host and run `tonkago translations install` to add missing entries. Existing
-Studio edits survive this command. Edit the bundle’s entries in Studio under
-Translations. Keep any named placeholders unchanged. The signed-in user’s
-language determines the message language. Technical diagnostics and external
-service responses can retain their original language.
 
 ## Error handling
 
