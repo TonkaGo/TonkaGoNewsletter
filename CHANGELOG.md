@@ -12,3 +12,7 @@ Added [lifecycle events](docs/events.md).
 
 - Newsletter previews and the campaign status use the Studio translations.
 - The public confirmation and unsubscribe pages fall back to English when the browser asks for none of the five languages.
+
+## v0.2.0-beta.6
+
+- All messages of the campaign, queue and settings pages appear in the Studio language. Some were always German.

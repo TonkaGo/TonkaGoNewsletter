@@ -3,6 +3,7 @@ package tonkagonewsletter
 import (
 	"bytes"
 	"html/template"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -56,6 +57,19 @@ func TestNewsletterDynamicLabels(t *testing.T) {
 			if !strings.Contains(out.String(), attr) {
 				t.Errorf("missing %s", attr)
 			}
+		}
+	}
+}
+
+// Visible texts belong into the catalog, not into the script.
+func TestAdminScriptHasNoGermanText(t *testing.T) {
+	script, err := os.ReadFile("admin/static/admin.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for number, line := range strings.Split(string(script), "\n") {
+		if strings.ContainsAny(line, "äöüÄÖÜß") {
+			t.Errorf("admin.js:%d: German text %q", number+1, strings.TrimSpace(line))
 		}
 	}
 }

@@ -14,7 +14,7 @@
   "Applies to all campaigns together. The mails go out individually and evenly, never as a push. Start with a new sender address slowly (e.g. 50 per hour, 500 per day) and increase the pace over a few weeks.": [
     "Gilt für alle Kampagnen zusammen. Die Mails gehen einzeln und in gleichmässigem Abstand hinaus, nie als Stoss. Starte mit einer neuen Absenderadresse langsam (z. B. 50 pro Stunde, 500 pro Tag) und steigere das Tempo über einige Wochen.",
     "S'applique à toutes les campagnes ensemble. Les mails sortent individuellement et uniformément, jamais comme une poussée. Commencez par une nouvelle adresse d'expéditeur lentement (par exemple 50 par heure, 500 par jour) et augmentez le rythme sur quelques semaines.",
-    "Inizia con un nuovo indirizzo di mittente lentamente (ad esempio 50 all'ora, 500 al giorno) e aumenta il ritmo in poche settimane.",
+    "Vale per tutte le campagne insieme. Le mail partono singolarmente e a intervalli regolari, mai tutte in una volta. Inizia con un nuovo indirizzo di mittente lentamente (ad esempio 50 all'ora, 500 al giorno) e aumenta il ritmo in poche settimane.",
     "Se aplica a todas las campañas juntas. Los correos salen de forma individual e uniforme, nunca como un empujón. Comience con una nueva dirección del remitente lentamente (por ejemplo, 50 por hora, 500 por día) y aumente el ritmo durante algunas semanas."
   ],
   "At a scheduled time": [
@@ -916,5 +916,257 @@
     "Modification",
     "Modifica",
     "Actualización"
+  ],
+  "paused manually": [
+    "von Hand pausiert",
+    "mise en pause manuellement",
+    "messa in pausa manualmente",
+    "pausada manualmente"
+  ],
+  "schedule cancelled": [
+    "Planung aufgehoben",
+    "planification annulée",
+    "pianificazione annullata",
+    "programación anulada"
+  ],
+  "too many errors in a row": [
+    "zu viele Fehler in Folge",
+    "trop d’erreurs consécutives",
+    "troppi errori consecutivi",
+    "demasiados errores seguidos"
+  ],
+  "delivery failed": [
+    "Versand fehlgeschlagen",
+    "échec de l’envoi",
+    "invio non riuscito",
+    "envío fallido"
+  ],
+  "result unclear": [
+    "Ergebnis unklar",
+    "résultat incertain",
+    "esito incerto",
+    "resultado incierto"
+  ],
+  "sending interrupted": [
+    "Versand unterbrochen",
+    "envoi interrompu",
+    "invio interrotto",
+    "envío interrumpido"
+  ],
+  "resend queued": [
+    "erneuter Versand vorgemerkt",
+    "nouvel envoi prévu",
+    "nuovo invio in programma",
+    "reenvío pendiente"
+  ],
+  "Not logged in. Please sign in to Studio again and reload this tab.": [
+    "Nicht eingeloggt. Bitte im Studio neu anmelden und diesen Tab neu laden.",
+    "Vous n’êtes pas connecté. Reconnectez-vous au Studio et rechargez cet onglet.",
+    "Accesso non effettuato. Accedi di nuovo allo Studio e ricarica questa scheda.",
+    "No has iniciado sesión. Vuelve a iniciar sesión en Studio y recarga esta pestaña."
+  ],
+  "Please enter a date and time.": [
+    "Bitte Datum und Uhrzeit angeben.",
+    "Veuillez indiquer la date et l’heure.",
+    "Indica data e ora.",
+    "Indica la fecha y la hora."
+  ],
+  "The delivery time must be in the future.": [
+    "Der Versandzeitpunkt muss in der Zukunft liegen.",
+    "L’heure d’envoi doit être dans le futur.",
+    "L’orario di invio deve essere nel futuro.",
+    "La hora de envío debe estar en el futuro."
+  ],
+  "Please select an email document.": [
+    "Bitte ein E-Mail-Dokument wählen.",
+    "Veuillez choisir un document e-mail.",
+    "Scegli un documento e-mail.",
+    "Selecciona un documento de correo electrónico."
+  ],
+  "Please select an object class.": [
+    "Bitte eine Objektklasse wählen.",
+    "Veuillez choisir une classe d’objets.",
+    "Scegli una classe di oggetti.",
+    "Selecciona una clase de objetos."
+  ],
+  "Please select an email field.": [
+    "Bitte ein E-Mail-Feld wählen.",
+    "Veuillez choisir un champ e-mail.",
+    "Scegli un campo e-mail.",
+    "Selecciona un campo de correo electrónico."
+  ],
+  "The object filter is not valid JSON.": [
+    "Der Objekt-Filter ist kein gültiges JSON.",
+    "Le filtre d’objets n’est pas un JSON valide.",
+    "Il filtro oggetti non è un JSON valido.",
+    "El filtro de objetos no es un JSON válido."
+  ],
+  "No email field": [
+    "kein E-Mail-Feld",
+    "aucun champ e-mail",
+    "nessun campo e-mail",
+    "ningún campo de correo"
+  ],
+  "This class has no non-localized field of type email.": [
+    "Diese Klasse hat kein nicht lokalisiertes Feld vom Typ E-Mail.",
+    "Cette classe n’a aucun champ non localisé de type e-mail.",
+    "Questa classe non ha campi non localizzati di tipo e-mail.",
+    "Esta clase no tiene ningún campo no localizado de tipo correo electrónico."
+  ],
+  "Please load the preview first.": [
+    "Bitte zuerst die Vorschau laden.",
+    "Veuillez d’abord charger l’aperçu.",
+    "Carica prima l’anteprima.",
+    "Carga primero la vista previa."
+  ],
+  "Campaign #{id} paused.": [
+    "Kampagne #{id} pausiert.",
+    "Campagne n° {id} mise en pause.",
+    "Campagna n. {id} messa in pausa.",
+    "Campaña n.º {id} pausada."
+  ],
+  "Campaign #{id} is running.": [
+    "Kampagne #{id} läuft.",
+    "La campagne n° {id} est en cours.",
+    "La campagna n. {id} è in corso.",
+    "La campaña n.º {id} está en curso."
+  ],
+  "Campaign #{id} is no longer scheduled.": [
+    "Kampagne #{id} ist nicht mehr geplant.",
+    "La campagne n° {id} n’est plus planifiée.",
+    "La campagna n. {id} non è più pianificata.",
+    "La campaña n.º {id} ya no está programada."
+  ],
+  "Campaign #{id} cancelled.": [
+    "Kampagne #{id} abgebrochen.",
+    "Campagne n° {id} annulée.",
+    "Campagna n. {id} annullata.",
+    "Campaña n.º {id} cancelada."
+  ],
+  "Campaign #{id} scheduled.": [
+    "Kampagne #{id} geplant.",
+    "Campagne n° {id} planifiée.",
+    "Campagna n. {id} pianificata.",
+    "Campaña n.º {id} programada."
+  ],
+  "Cancel campaign #{id}? Unsent mails to be discarded: {count}. This cannot be undone.": [
+    "Kampagne #{id} abbrechen? Noch nicht versendete Mails, die verworfen werden: {count}. Das lässt sich nicht rückgängig machen.",
+    "Annuler la campagne n° {id} ? Mails non envoyés qui seront supprimés : {count}. Cette action est irréversible.",
+    "Annullare la campagna n. {id}? Mail non ancora inviate che verranno scartate: {count}. L’operazione non può essere annullata.",
+    "¿Cancelar la campaña n.º {id}? Correos sin enviar que se descartarán: {count}. Esta acción no se puede deshacer."
+  ],
+  "Change time": [
+    "Zeit ändern",
+    "Modifier l’heure",
+    "Modifica orario",
+    "Cambiar la hora"
+  ],
+  "Campaign scheduled for {time}.": [
+    "Kampagne geplant für {time}.",
+    "Campagne planifiée pour le {time}.",
+    "Campagna pianificata per: {time}.",
+    "Campaña programada para: {time}."
+  ],
+  "Campaign started. The mails are sent one after another in the background.": [
+    "Kampagne gestartet. Die Mails gehen nacheinander im Hintergrund hinaus.",
+    "Campagne lancée. Les mails partent l’un après l’autre en arrière-plan.",
+    "Campagna avviata. Le mail vengono inviate una dopo l’altra in background.",
+    "Campaña iniciada. Los correos se envían uno tras otro en segundo plano."
+  ],
+  "Queued. The mail is sent as soon as you resume the campaign.": [
+    "Vorgemerkt. Die Mail geht hinaus, sobald du die Kampagne fortsetzt.",
+    "Envoi prévu. Le mail partira dès que vous reprendrez la campagne.",
+    "In programma. La mail partirà non appena riprendi la campagna.",
+    "Pendiente. El correo se enviará en cuanto reanude la campaña."
+  ],
+  "created {time}": [
+    "angelegt {time}",
+    "créée le {time}",
+    "creata: {time}",
+    "creada: {time}"
+  ],
+  "sending from {time}": [
+    "Versand ab {time}",
+    "envoi à partir du {time}",
+    "invio a partire da: {time}",
+    "envío a partir de: {time}"
+  ],
+  "No mails.": [
+    "Keine Mails.",
+    "Aucun mail.",
+    "Nessuna mail.",
+    "No hay correos."
+  ],
+  "– Choose campaign –": [
+    "– Kampagne wählen –",
+    "– Choisir une campagne –",
+    "– Scegli campagna –",
+    "– Elegir campaña –"
+  ],
+  "No campaigns yet": [
+    "Noch keine Kampagnen",
+    "Aucune campagne pour l’instant",
+    "Ancora nessuna campagna",
+    "Todavía no hay campañas"
+  ],
+  "Next mail: {time}.": [
+    "Nächste Mail: {time}.",
+    "Prochain mail : {time}.",
+    "Prossima mail: {time}.",
+    "Próximo correo: {time}."
+  ],
+  "Sending has been switched off by the operator (TONKAGO_NEWSLETTER_HOURLY_LIMIT=0).": [
+    "Der Versand ist vom Betreiber ausgeschaltet (TONKAGO_NEWSLETTER_HOURLY_LIMIT=0).",
+    "L’envoi a été désactivé par l’exploitant (TONKAGO_NEWSLETTER_HOURLY_LIMIT=0).",
+    "L’invio è stato disattivato dal gestore (TONKAGO_NEWSLETTER_HOURLY_LIMIT=0).",
+    "El operador ha desactivado el envío (TONKAGO_NEWSLETTER_HOURLY_LIMIT=0)."
+  ],
+  "SMTP is not configured, nothing is sent.": [
+    "SMTP ist nicht konfiguriert, es wird nichts versendet.",
+    "SMTP n’est pas configuré, rien n’est envoyé.",
+    "SMTP non è configurato, non viene inviato nulla.",
+    "SMTP no está configurado, no se envía nada."
+  ],
+  "Mails waiting for the sending window: {count}.": [
+    "Mails, die auf das Versandfenster warten: {count}.",
+    "Mails en attente de la plage d’envoi : {count}.",
+    "Mail in attesa della finestra di invio: {count}.",
+    "Correos a la espera de la franja de envío: {count}."
+  ],
+  "The daily limit is reached. Waiting mails: {count}.": [
+    "Das Tageslimit ist erreicht. Wartende Mails: {count}.",
+    "La limite quotidienne est atteinte. Mails en attente : {count}.",
+    "Il limite giornaliero è stato raggiunto. Mail in attesa: {count}.",
+    "Se ha alcanzado el límite diario. Correos en espera: {count}."
+  ],
+  "Mails in running campaigns: {count}.": [
+    "Mails in laufenden Kampagnen: {count}.",
+    "Mails dans les campagnes en cours : {count}.",
+    "Mail nelle campagne in corso: {count}.",
+    "Correos en campañas en curso: {count}."
+  ],
+  "No mails in the queue.": [
+    "Keine Mails in der Warteschlange.",
+    "Aucun mail dans la file d’attente.",
+    "Nessuna mail in coda.",
+    "No hay correos en la cola."
+  ],
+  "Mails in the last 24 hours: {count}.": [
+    "Mails in den letzten 24 Stunden: {count}.",
+    "Mails au cours des dernières 24 heures : {count}.",
+    "Mail nelle ultime 24 ore: {count}.",
+    "Correos en las últimas 24 horas: {count}."
+  ],
+  "One mail every {interval}. 1000 mails take {duration}.": [
+    "Eine Mail alle {interval}. 1000 Mails dauern {duration}.",
+    "Un mail toutes les {interval}. L’envoi de 1000 mails dure {duration}.",
+    "Una mail ogni {interval}. Per 1000 mail servono {duration}.",
+    "Un correo cada {interval}. Enviar 1000 correos lleva {duration}."
+  ],
+  "Saved.": [
+    "Gespeichert.",
+    "Enregistré.",
+    "Salvato.",
+    "Guardado."
   ]
 }

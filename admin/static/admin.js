@@ -13,11 +13,17 @@
     pending: labels.pending, sending: labels.sending, sent: labels.sent, failed: labels.failed, unknown: labels.unknown, skipped: labels.skipped,
   };
   const REASON = {
-    manual: "von Hand pausiert", unscheduled: "Planung aufgehoben", failures: "zu viele Fehler in Folge",
-    failed: "Versand fehlgeschlagen", unknown: "Ergebnis unklar",
-    "send interrupted": "Versand unterbrochen", "explicit retry": "erneuter Versand vorgemerkt",
+    manual: labels.reasonManual, unscheduled: labels.reasonUnscheduled, failures: labels.reasonFailures,
+    failed: labels.reasonFailed, unknown: labels.reasonUnknown,
+    "send interrupted": labels.reasonInterrupted, "explicit retry": labels.reasonRetry,
   };
   const EXCLUDED = { invalid_email: labels.invalid, unconfirmed_consent: labels.missing };
+
+  // fill replaces the {name} placeholders of a translated sentence.
+  function fill(text, values) {
+    for (const [name, value] of Object.entries(values)) text = text.replaceAll("{" + name + "}", () => value);
+    return text;
+  }
 
   function element(id) {
     return document.getElementById(id);
@@ -45,7 +51,7 @@
     }
     const response = await fetch(url, init);
     if (response.status === 401 || response.redirected) {
-      throw new Error("Nicht eingeloggt. Bitte im Studio neu anmelden und diesen Tab neu laden.");
+      throw new Error(labels.notLoggedIn);
     }
     const data = await response.json().catch(() => null);
     if (!response.ok) {
@@ -116,8 +122,8 @@
   // sendAt reads a datetime-local input as an absolute time.
   function sendAt(input) {
     const date = new Date(input.value);
-    if (!input.value || isNaN(date)) throw new Error("Bitte Datum und Uhrzeit angeben.");
-    if (date <= new Date()) throw new Error("Der Versandzeitpunkt muss in der Zukunft liegen.");
+    if (!input.value || isNaN(date)) throw new Error(labels.needTime);
+    if (date <= new Date()) throw new Error(labels.needFuture);
     return date.toISOString();
   }
 
@@ -141,11 +147,11 @@
 
   function readSelection() {
     const documentID = Number.parseInt(element("document-id").value, 10);
-    if (!documentID) throw new Error("Bitte ein E-Mail-Dokument wählen.");
+    if (!documentID) throw new Error(labels.needDocument);
     const classID = Number.parseInt(element("class-id").value, 10);
-    if (!classID) throw new Error("Bitte eine Objektklasse wählen.");
+    if (!classID) throw new Error(labels.needClass);
     const emailField = element("email-field").value;
-    if (!emailField) throw new Error("Bitte ein E-Mail-Feld wählen.");
+    if (!emailField) throw new Error(labels.needEmailField);
     const selection = { smtp_profile: element("smtp-profile").value, document_id: documentID, class_id: classID, email_field: emailField };
     const published = element("published").value;
     if (published) selection.published = published === "true";
@@ -154,7 +160,7 @@
       try {
         selection.data = JSON.parse(raw);
       } catch {
-        throw new Error("Der Objekt-Filter ist kein gültiges JSON.");
+        throw new Error(labels.badFilter);
       }
     }
     return selection;
@@ -165,8 +171,8 @@
     select.textContent = "";
     const fields = ((definition && definition.fields) || []).filter((field) => field.type === "email" && !field.localized);
     if (!fields.length) {
-      select.appendChild(option("", "kein E-Mail-Feld"));
-      notice("Diese Klasse hat kein nicht lokalisiertes Feld vom Typ E-Mail.", "error");
+      select.appendChild(option("", labels.noEmailField));
+      notice(labels.classWithoutEmail, "error");
       return;
     }
     for (const field of fields) select.appendChild(option(field.name, field.title || field.name));
@@ -201,7 +207,7 @@
   }
 
   async function startCampaign() {
-    if (!state.fingerprint) throw new Error("Bitte zuerst die Vorschau laden.");
+    if (!state.fingerprint) throw new Error(labels.needPreview);
     const later = document.querySelector('input[name="send-mode"]:checked').value === "later";
     const body = Object.assign(readSelection(), { fingerprint: state.fingerprint });
     if (later) body.send_at = sendAt(element("send-at"));
@@ -289,7 +295,7 @@
   function runAction(id, action, body, done) {
     post("/campaigns/" + id + "/" + action, body)
       .then(() => loadCampaigns())
-      .then(() => notice("Kampagne #" + id + " " + done + ".", "success"))
+      .then(() => notice(fill(done, { id }), "success"))
       .catch(fail);
   }
 
@@ -297,7 +303,7 @@
     const card = element("campaign-template").content.cloneNode(true);
     const find = (selector) => card.querySelector(selector);
     const is = (...states) => states.includes(campaign.status);
-    find(".campaign-title").textContent = (campaign.subject || "Kampagne") + " (#" + campaign.id + ")";
+    find(".campaign-title").textContent = (campaign.subject || labels.campaign) + " (#" + campaign.id + ")";
     find(".badge").replaceWith(badge(campaign.status));
     if (campaign.pause_reason && is("paused")) {
       find(".pause-reason").textContent = REASON[campaign.pause_reason] || campaign.pause_reason;
@@ -318,25 +324,25 @@
       if (!visible) { button.remove(); return; }
       button.addEventListener("click", handler);
     };
-    show(".action-pause", is("running"), () => runAction(campaign.id, "pause", null, labels.paused));
-    show(".action-resume", is("paused", "scheduled"), () => runAction(campaign.id, "resume", null, labels.running));
+    show(".action-pause", is("running"), () => runAction(campaign.id, "pause", null, labels.campaignPaused));
+    show(".action-resume", is("paused", "scheduled"), () => runAction(campaign.id, "resume", null, labels.campaignResumed));
     if (is("scheduled")) find(".action-resume").textContent = labels.start;
-    show(".action-unschedule", is("scheduled"), () => runAction(campaign.id, "unschedule", null, "ist nicht mehr geplant"));
+    show(".action-unschedule", is("scheduled"), () => runAction(campaign.id, "unschedule", null, labels.campaignUnscheduled));
     show(".action-cancel", is("draft", "scheduled", "running", "paused"), () => {
       const open = counts.pending || 0;
-      if (!window.confirm("Kampagne #" + campaign.id + " abbrechen? " + open + " noch nicht versendete Mails werden verworfen. Das lässt sich nicht rückgängig machen.")) return;
-      runAction(campaign.id, "cancel", null, labels.cancelled);
+      if (!window.confirm(fill(labels.confirmCancel, { id: campaign.id, count: open }))) return;
+      runAction(campaign.id, "cancel", null, labels.campaignCancelled);
     });
     const schedule = find(".schedule-form");
     if (is("paused", "scheduled")) {
       const input = schedule.querySelector("input");
       const base = campaign.scheduled_at && new Date(campaign.scheduled_at) > new Date() ? new Date(campaign.scheduled_at) : new Date(Date.now() + 3600000);
       input.value = localInput(base);
-      schedule.querySelector("button").textContent = is("scheduled") ? "Zeit ändern" : "Planen";
+      schedule.querySelector("button").textContent = is("scheduled") ? labels.changeTime : labels.plan;
       schedule.addEventListener("submit", (event) => {
         event.preventDefault();
         try {
-          runAction(campaign.id, "schedule", { send_at: sendAt(input) }, labels.scheduled);
+          runAction(campaign.id, "schedule", { send_at: sendAt(input) }, labels.campaignRescheduled);
         } catch (error) {
           fail(error);
         }
@@ -368,8 +374,8 @@
     const created = campaigns.find((item) => item.id === queryNumber("campaign"));
     if (created) {
       notice(created.status === "scheduled"
-        ? "Kampagne geplant für " + formatTime(created.scheduled_at) + "."
-        : "Kampagne gestartet. Die Mails gehen nacheinander im Hintergrund hinaus.", "success");
+        ? fill(labels.campaignPlanned, { time: formatTime(created.scheduled_at) })
+        : labels.campaignStarted, "success");
     }
   }
 
@@ -403,7 +409,7 @@
     button.addEventListener("click", () => {
       post("/campaigns/" + campaign.id + "/deliveries/" + delivery.id + "/retry", { acknowledge_duplicate: true })
         .then(() => loadQueue())
-        .then(() => notice("Vorgemerkt. Die Mail geht hinaus, sobald du die Kampagne fortsetzt.", "success"))
+        .then(() => notice(labels.retryQueued, "success"))
         .catch(fail);
     });
     return card;
@@ -417,11 +423,11 @@
     const campaign = await api("/campaigns/" + id);
     const header = document.createElement("p");
     header.className = "queue-head";
-    header.append(badge(campaign.status), " angelegt " + formatTime(campaign.created_at) +
-      (campaign.status === "scheduled" ? " · Versand ab " + formatTime(campaign.scheduled_at) : "") +
+    header.append(badge(campaign.status), " " + fill(labels.createdAt, { time: formatTime(campaign.created_at) }) +
+      (campaign.status === "scheduled" ? " · " + fill(labels.sendingFrom, { time: formatTime(campaign.scheduled_at) }) : "") +
       (campaign.status === "paused" && campaign.pause_reason ? " · " + (REASON[campaign.pause_reason] || campaign.pause_reason) : ""));
     list.appendChild(header);
-    if (!campaign.deliveries.length) list.appendChild(emptyNote("Keine Mails."));
+    if (!campaign.deliveries.length) list.appendChild(emptyNote(labels.noMails));
     for (const delivery of campaign.deliveries) list.appendChild(deliveryCard(campaign, delivery));
   }
 
@@ -429,7 +435,7 @@
     const select = element("campaign-id");
     const campaigns = await api("/campaigns");
     select.textContent = "";
-    select.appendChild(option("", campaigns.length ? "– Kampagne wählen –" : "Noch keine Kampagnen"));
+    select.appendChild(option("", campaigns.length ? labels.chooseCampaign : labels.noCampaigns));
     for (const item of campaigns) {
       select.appendChild(option(item.id, "#" + item.id + " " + item.subject + " (" + (STATUS[item.status] || item.status) + ")"));
     }
@@ -443,14 +449,15 @@
   // --- sending settings ---
 
   function queueText(queue) {
-    const next = queue.next_send_at ? " Nächste Mail: " + formatTime(queue.next_send_at) + "." : "";
+    const next = queue.next_send_at ? " " + fill(labels.nextMail, { time: formatTime(queue.next_send_at) }) : "";
+    const waiting = (text) => fill(text, { count: queue.pending });
     switch (queue.state) {
-      case "off": return "Der Versand ist vom Betreiber ausgeschaltet (TONKAGO_NEWSLETTER_HOURLY_LIMIT=0).";
-      case "no_smtp": return "SMTP ist nicht konfiguriert, es wird nichts versendet.";
-      case "window": return queue.pending + " Mails warten auf das Versandfenster." + next;
-      case "daily_limit": return queue.pending + " Mails warten: Das Tageslimit ist erreicht.";
-      case "sending": return queue.pending + " Mails in laufenden Kampagnen." + next;
-      default: return "Keine Mails in der Warteschlange.";
+      case "off": return labels.queueOff;
+      case "no_smtp": return labels.queueNoSmtp;
+      case "window": return waiting(labels.queueWindow) + next;
+      case "daily_limit": return waiting(labels.queueDailyLimit);
+      case "sending": return waiting(labels.queueSending) + next;
+      default: return labels.queueEmpty;
     }
   }
 
@@ -464,7 +471,7 @@
     element("timezone").value = settings.timezone;
     element("failure-limit").value = settings.failure_limit;
     element("queue-state").textContent = queueText(data.queue);
-    element("sent-day").textContent = data.queue.sent_day + " Mails in den letzten 24 Stunden.";
+    element("sent-day").textContent = fill(labels.sentDay, { count: data.queue.sent_day });
     describeSpeed();
   }
 
@@ -472,8 +479,9 @@
     const perHour = Number(element("hourly-limit").value);
     if (!(perHour >= 1)) { element("speed-hint").textContent = ""; return; }
     const gap = 3600 / perHour;
-    element("speed-hint").textContent = "Eine Mail alle " + (gap >= 60 ? Math.round(gap / 6) / 10 + " Minuten" : Math.round(gap * 10) / 10 + " Sekunden") +
-      ". 1000 Mails dauern " + duration(1000, perHour) + ".";
+    const [amount, unit] = gap >= 60 ? [gap / 60, "minute"] : [gap, "second"];
+    const interval = new Intl.NumberFormat(document.documentElement.lang, { style: "unit", unit, unitDisplay: "long", maximumFractionDigits: 1 }).format(amount);
+    element("speed-hint").textContent = fill(labels.speed, { interval, duration: duration(1000, perHour) });
   }
 
   async function initSettings() {
@@ -495,7 +503,7 @@
         },
       }).then((data) => {
         renderSettings(data);
-        notice("Gespeichert.", "success");
+        notice(labels.saved, "success");
       }).catch(fail);
     });
     renderSettings(await api("/settings"));
