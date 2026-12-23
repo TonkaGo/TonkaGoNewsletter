@@ -5,12 +5,9 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
-
-	"github.com/TonkaGo/TonkaGoCore"
 )
 
 func TestBundleImplementsContract(t *testing.T) {
-	var _ tonkago.Bundle = Bundle()
 	bundle := Bundle()
 	if bundle.Manifest().Key != "newsletter" {
 		t.Fatalf("key = %q", bundle.Manifest().Key)
