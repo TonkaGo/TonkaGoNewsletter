@@ -16,3 +16,7 @@ Added [lifecycle events](docs/events.md).
 ## v0.2.0-beta.6
 
 - All messages of the campaign, queue and settings pages appear in the Studio language. Some were always German.
+
+## v0.2.0-beta.7
+
+Cancelling a campaign works again inside Studio. Its frame blocks the dialogs of the browser, so the button did nothing before.

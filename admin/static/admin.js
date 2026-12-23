@@ -37,6 +37,28 @@
     box.textContent = message || "";
   }
 
+  // Asks in the dialog of the Studio (bridge action "confirm"). The Studio
+  // shows this page in a frame that blocks window.confirm.
+  function confirmDialog(message) {
+    if (window.parent === window) return Promise.resolve(window.confirm(message));
+    return new Promise((resolve) => {
+      const nonce = Date.now() + "-" + Math.random().toString(36).slice(2);
+      function onReply(event) {
+        const data = event.data;
+        if (event.origin !== window.location.origin || event.source !== window.parent) return;
+        if (!data || data["tonkago-bridge"] !== true || data.reply !== nonce) return;
+        window.removeEventListener("message", onReply);
+        if (!data.ok) notice(data.message || "", "error");
+        resolve(data.ok === true && data.payload === true);
+      }
+      window.addEventListener("message", onReply);
+      window.parent.postMessage({
+        "tonkago-bridge": true, version: 1, action: "confirm", nonce,
+        payload: { message, danger: true },
+      }, window.location.origin);
+    });
+  }
+
   function fail(error) {
     notice(error.message, "error");
   }
@@ -328,9 +350,9 @@
     show(".action-resume", is("paused", "scheduled"), () => runAction(campaign.id, "resume", null, labels.campaignResumed));
     if (is("scheduled")) find(".action-resume").textContent = labels.start;
     show(".action-unschedule", is("scheduled"), () => runAction(campaign.id, "unschedule", null, labels.campaignUnscheduled));
-    show(".action-cancel", is("draft", "scheduled", "running", "paused"), () => {
+    show(".action-cancel", is("draft", "scheduled", "running", "paused"), async () => {
       const open = counts.pending || 0;
-      if (!window.confirm(fill(labels.confirmCancel, { id: campaign.id, count: open }))) return;
+      if (!(await confirmDialog(fill(labels.confirmCancel, { id: campaign.id, count: open })))) return;
       runAction(campaign.id, "cancel", null, labels.campaignCancelled);
     });
     const schedule = find(".schedule-form");

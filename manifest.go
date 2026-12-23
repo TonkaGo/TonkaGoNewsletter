@@ -19,7 +19,7 @@ import (
 var BundleManifest = tonkago.BundleManifest{
 	Key:             "newsletter",
 	Name:            "TonkaGoNewsletter",
-	Version:         "0.2.0-beta.6",
+	Version:         "0.2.0-beta.7",
 	Description:     "Newsletter: subscriptions, recipients, scheduled campaigns and throttled sending",
 	StudioModule:    "/studio-module.js",
 	Permissions:     []string{permissionManage},
