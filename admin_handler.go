@@ -15,6 +15,17 @@ import (
 //go:embed studio-module.js
 var studioModule string
 
+// adminPage is one section of the bundle; Key names its template.
+type adminPage struct{ Key, Label, Icon, Route string }
+
+var adminPages = []adminPage{
+	{"overview", "Overview", "grid_view", "/admin/plugins/newsletter"},
+	{"recipients", "Recipients", "group", "/admin/plugins/newsletter/recipients"},
+	{"campaigns", "Campaigns", "campaign", "/admin/plugins/newsletter/campaigns"},
+	{"queue", "Queue", "outgoing_mail", "/admin/plugins/newsletter/queue"},
+	{"settings", "Delivery", "tune", "/admin/plugins/newsletter/settings"},
+}
+
 // serveAdmin serves the plugin area under /admin/plugins/newsletter: the
 // API (admin_api.go), the native studio module, the static assets and
 // one HTML page per section. The pages load their data from the API.
@@ -55,16 +66,11 @@ func (b *newsletterBundle) serveAdmin(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	section := "overview"
-	switch {
-	case strings.HasPrefix(path, "/admin/plugins/newsletter/recipients"):
-		section = "recipients"
-	case strings.HasPrefix(path, "/admin/plugins/newsletter/campaigns"):
-		section = "campaigns"
-	case strings.HasPrefix(path, "/admin/plugins/newsletter/queue"):
-		section = "queue"
-	case strings.HasPrefix(path, "/admin/plugins/newsletter/settings"):
-		section = "settings"
+	section := adminPages[0].Key
+	for _, page := range adminPages[1:] {
+		if strings.HasPrefix(path, page.Route) {
+			section = page.Key
+		}
 	}
 	t := bundle.Translator(r)
 	lang := func() string {
@@ -81,7 +87,7 @@ func (b *newsletterBundle) serveAdmin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var output bytes.Buffer
-	if err := tmpl.ExecuteTemplate(&output, "layout.html", map[string]any{"Version": BundleManifest.Version}); err != nil {
+	if err := tmpl.ExecuteTemplate(&output, "layout.html", map[string]any{"Section": section, "Pages": adminPages}); err != nil {
 		http.Error(w, bundle.Translator(r)("Could not render page."), http.StatusInternalServerError)
 		return
 	}

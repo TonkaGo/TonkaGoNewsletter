@@ -20,3 +20,7 @@ Added [lifecycle events](docs/events.md).
 ## v0.2.0-beta.7
 
 Cancelling a campaign works again inside Studio. Its frame blocks the dialogs of the browser, so the button did nothing before.
+
+## v0.2.0-beta.8
+
+The pages use the slim tab bar of the Studio editors. Tab names appear on hover, and every tab has its own link. Overview, Recipients, Campaigns, Queue and Delivery are now tabs. Needs the Studio of Skeleton v0.2.0-beta.30 or later.
