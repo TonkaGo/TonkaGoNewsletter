@@ -37,7 +37,7 @@ tonkago.Run(os.Args[1:], os.Stdout,
 )
 ```
 
-Install with `go get github.com/TonkaGo/TonkaGoNewsletter@v0.3.0-beta.1`.
+Install with `go get github.com/TonkaGo/TonkaGoNewsletter@v1.0.0-rc.1`.
 
 The migrations run at startup. After that **Newsletter** appears in the studio under
 **Communication**. It needs the right "Newsletter verwalten" (manage newsletters,
