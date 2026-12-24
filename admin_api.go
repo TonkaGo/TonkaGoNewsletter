@@ -91,7 +91,7 @@ func messageAfter(err, sentinel error) string {
 			return message
 		}
 	}
-	if sentinel == bundle.ErrConflict {
+	if errors.Is(sentinel, bundle.ErrConflict) {
 		return "Please reload and try again."
 	}
 	return "Invalid request."
