@@ -157,8 +157,7 @@ func (s *service) deliver(ctx context.Context, item claimed) (status string, log
 		return "sent", receipt.LogID, "", nil
 	}
 	slog.WarnContext(ctx, "newsletter mail not sent", "campaign", item.CampaignID, "delivery", item.ID, "error", sendErr)
-	var unknown *site.DeliveryUnknown
-	if errors.As(sendErr, &unknown) {
+	if _, ok := errors.AsType[*site.DeliveryUnknown](sendErr); ok {
 		return "unknown", receipt.LogID, sendErr.Error(), nil
 	}
 	return "failed", receipt.LogID, sendErr.Error(), nil

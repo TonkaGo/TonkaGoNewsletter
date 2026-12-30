@@ -37,8 +37,8 @@ type Settings struct {
 }
 
 // invalid is a user error shown in the studio (HTTP 400).
-func invalid(format string, args ...any) error {
-	return fmt.Errorf("%w: %s", bundle.ErrInvalid, fmt.Sprintf(format, args...))
+func invalid(message string) error {
+	return fmt.Errorf("%w: %s", bundle.ErrInvalid, message)
 }
 
 // conflict is a user error after a concurrent change (HTTP 409).

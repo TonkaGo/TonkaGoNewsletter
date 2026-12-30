@@ -50,7 +50,7 @@ func apiProfiles(s *service, access bundle.Access, r *http.Request) (any, error)
 	if err != nil || doc == nil || !access.HasSite(permissionManage, doc.SiteID) {
 		return nil, bundle.ErrForbidden
 	}
-	if err = s.may(ctx, access, bundle.KindDocument, doc.Path, bundle.RightView, bundle.RightPublish); err != nil {
+	if err = s.mayDocument(ctx, access, doc.Path, bundle.RightView, bundle.RightPublish); err != nil {
 		return nil, err
 	}
 	h, ok := s.host.(bundle.MailProfileHost)
@@ -94,7 +94,7 @@ func (s *service) dispatchAccess(ctx context.Context, item claimed) (bundle.Acce
 		return bundle.Access{}, false
 	}
 	doc, err := s.host.MailDocument(ctx, access, *item.DocumentID)
-	if err != nil || doc == nil || doc.SiteID != item.SiteID || !doc.Published || s.may(ctx, access, bundle.KindDocument, doc.Path, bundle.RightView, bundle.RightPublish) != nil {
+	if err != nil || doc == nil || doc.SiteID != item.SiteID || !doc.Published || s.mayDocument(ctx, access, doc.Path, bundle.RightView, bundle.RightPublish) != nil {
 		return bundle.Access{}, false
 	}
 	return access, true

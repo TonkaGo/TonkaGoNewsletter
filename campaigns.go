@@ -79,7 +79,7 @@ func (s *service) preview(ctx context.Context, access bundle.Access, chosen sele
 	if document == nil {
 		return result, nil, bundle.ErrNotFound
 	}
-	if err := s.may(ctx, access, bundle.KindDocument, document.Path, bundle.RightView, bundle.RightPublish); err != nil {
+	if err := s.mayDocument(ctx, access, document.Path, bundle.RightView, bundle.RightPublish); err != nil {
 		return result, nil, err
 	}
 	if !access.HasSite(permissionManage, document.SiteID) {
@@ -279,7 +279,7 @@ func (s *service) authorize(ctx context.Context, access bundle.Access, item *cam
 	if modify {
 		rights = append(rights, bundle.RightPublish)
 	}
-	if err := s.may(ctx, access, bundle.KindDocument, document.Path, rights...); err != nil {
+	if err := s.mayDocument(ctx, access, document.Path, rights...); err != nil {
 		return err
 	}
 	ids, complete, err := s.store.RecipientObjects(ctx, item.ID)

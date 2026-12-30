@@ -121,7 +121,7 @@ var publicMessages = map[string]publicTexts{
 
 // publicLanguage picks the first known language of Accept-Language.
 func publicLanguage(r *http.Request) string {
-	for _, entry := range strings.Split(r.Header.Get("Accept-Language"), ",") {
+	for entry := range strings.SplitSeq(r.Header.Get("Accept-Language"), ",") {
 		code, _, _ := strings.Cut(strings.TrimSpace(entry), ";")
 		code, _, _ = strings.Cut(strings.ToLower(code), "-")
 		if _, ok := publicMessages[code]; ok {
