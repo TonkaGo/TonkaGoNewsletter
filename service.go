@@ -55,10 +55,10 @@ func newService(host bundle.Host) (*service, error) {
 	return &service{host: full, store: store{db: full.DB()}, defaultLimit: envHourlyLimit(), confirmationSlots: make(chan struct{}, 4)}, nil
 }
 
-// may checks a path right; a missing right is ErrForbidden.
-func (s *service) may(ctx context.Context, access bundle.Access, kind, path string, rights ...string) error {
+// mayDocument checks rights on a document path; a missing right is ErrForbidden.
+func (s *service) mayDocument(ctx context.Context, access bundle.Access, path string, rights ...string) error {
 	for _, right := range rights {
-		allowed, err := s.host.Can(ctx, access, kind, path, right)
+		allowed, err := s.host.Can(ctx, access, bundle.KindDocument, path, right)
 		if err != nil {
 			return err
 		}

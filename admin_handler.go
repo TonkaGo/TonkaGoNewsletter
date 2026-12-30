@@ -42,8 +42,7 @@ func (b *newsletterBundle) serveAdmin(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write([]byte(studioModule))
 		return
 	}
-	if strings.HasPrefix(path, "/admin/plugins/newsletter/static/") {
-		name := strings.TrimPrefix(path, "/admin/plugins/newsletter/static/")
+	if name, ok := strings.CutPrefix(path, "/admin/plugins/newsletter/static/"); ok {
 		switch name {
 		case "admin.js", "admin.css":
 			data, err := fs.ReadFile(newsletteradmin.Files, "static/"+name)

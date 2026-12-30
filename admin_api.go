@@ -267,7 +267,7 @@ func settingsResponse(s *service, r *http.Request) (any, error) {
 	return map[string]any{"settings": settings, "queue": queue}, nil
 }
 
-func apiSettings(s *service, access bundle.Access, r *http.Request) (any, error) {
+func apiSettings(s *service, _ bundle.Access, r *http.Request) (any, error) {
 	return settingsResponse(s, r)
 }
 
