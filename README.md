@@ -185,8 +185,7 @@ Studio delivery history hides raw mail server errors, including previously store
 ## Database ownership
 
 Migration 930000 installs the campaign class and delivery tables before
-the schedule and consent migrations. Core beta.3 requires this version
-for new installations. Existing tables and IDs are retained. Run the bundle
+the schedule and consent migrations. Existing tables and IDs are retained. Run the bundle
 migration explicitly when automatic migrations are disabled. Keep the
 email content in Email documents and audience records in CMS objects.
 Use the campaign object for inspection. Editing its counters cannot trigger a
@@ -195,7 +194,7 @@ storage. Removing a bundle does not delete that history.
 
 ## SMTP selection and permissions
 
-With Core beta.4 configure named transports and grant the relevant
+Configure named transports and grant the relevant
 `smtp.send.<name>` permission plus `newsletters.manage` on the website.
 Select a published Email document in the recipients view. When at least two
 profiles are available, choose a profile or inherit the newsletter default.
