@@ -29,15 +29,18 @@ they appear there, with the English meaning in brackets.
 
 ## Installation
 
-```go
-import newsletter "github.com/TonkaGo/TonkaGoNewsletter"
+In a project that started from the [Skeleton](https://github.com/TonkaGo/skeleton):
 
-tonkago.Run(os.Args[1:], os.Stdout,
-	tonkago.WithBundle(newsletter.Bundle()),
-)
+```bash
+tonkago require newsletter
+bash scripts/update.sh
 ```
 
-Install with `go get github.com/TonkaGo/TonkaGoNewsletter@v1.202612.0`.
+The [project tool](https://github.com/TonkaGo/TonkaGoCore/blob/main/docs/project-tool.md) adds the matching version, registers the bundle and prepares
+its database.
+
+Without this tool, register `newsletter.Bundle()` from
+`github.com/TonkaGo/TonkaGoNewsletter` with `tonkago.WithBundle` and run `tonkago translations install`.
 
 The migrations run at startup. After that **Newsletter** appears in the studio under
 **Communication**. It needs the right "Newsletter verwalten" (manage newsletters,
@@ -45,7 +48,7 @@ The migrations run at startup. After that **Newsletter** appears in the studio u
 
 | Requirement | Why |
 |---|---|
-| [Named SMTP profiles](https://tonkago.github.io/TonkaGoDocs/Core/emails/#named-transports) or a single shared `TONKAGO_SMTP_HOST` | Configure delivery before starting a campaign. Named profiles replace the single-server connection. |
+| [Named SMTP profiles](https://docs.tonkago.com/Core/emails/#named-transports) or a single shared `TONKAGO_SMTP_HOST` | Configure delivery before starting a campaign. Named profiles replace the single-server connection. |
 | Main domain of the site | used in the confirmation and unsubscribe links |
 | `TONKAGO_PUBLIC_SCHEME` | protocol of the links, default `https`, locally `http` |
 | `TONKAGO_NEWSLETTER_HOURLY_LIMIT` | default of the hourly limit (60); `0` turns sending off |
@@ -166,9 +169,9 @@ PolyForm Shield 1.0.0, see [LICENSE](LICENSE). The name "TonkaGo" is a trademark
 ## Texts and Studio controls
 
 The texts are delivered in five languages and appear in Studio under **Translations** as **Bundle · newsletter**.
-[Bundle translations](https://tonkago.github.io/TonkaGoDocs/Core/bundles/#bundle-translations) explains how to install and edit them.
+[Bundle translations](https://docs.tonkago.com/Core/bundles/#bundle-translations) explains how to install and edit them.
 Update Studio together with this bundle, because the pages use its
-[controls](https://tonkago.github.io/TonkaGoDocs/Studio/sdk-ui/#controls-in-bundle-pages).
+[controls](https://docs.tonkago.com/Studio/sdk-ui/#controls-in-bundle-pages).
 
 ## Website roles
 
