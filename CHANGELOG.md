@@ -1,4 +1,4 @@
-## Unreleased
+## 2026.12.1
 
 - The selects for recipients and campaigns use the component of the Studio. A missing required entry is explained at the field.
 
